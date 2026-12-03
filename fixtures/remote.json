@@ -6,6 +6,12 @@
       "url": "https://github.com/cozgur/maestro-triage/releases/download/fixtures-history-r2/history-android-api34-maestro-2.13.0-r2.tar.gz",
       "sha256": "a68975b86a736e62232f8b923a027c348b33a35d19b2b3836f94d2c53d1e732e",
       "root": "history-android-api34-maestro-2.13.0"
+    },
+    {
+      "name": "ios",
+      "url": "https://github.com/cozgur/maestro-triage/releases/download/fixtures-ios-r1/ios-sim-ios18.5-maestro-2.13.0-r1.tar.gz",
+      "sha256": "40e3b36c12b116d499b6ef41583ee9b7a09dd41db979f100cb4f8166b783b4e9",
+      "root": "ios-sim-ios18.5-maestro-2.13.0"
     }
   ]
 }

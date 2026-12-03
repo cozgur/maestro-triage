@@ -36,7 +36,14 @@ pinned version):
 - History run [47067677965](https://github.com/cozgur/maestro-triage/actions/runs/47067677965)
   (commit 1a37afe): the same plus `conditional-step` and `with-hook`; release
   asset [fixtures-history-r2](https://github.com/cozgur/maestro-triage/releases/tag/fixtures-history-r2),
-  the one tests use now. Confirms
+  the one tests use now.
+- iOS run [47071076621](https://github.com/cozgur/maestro-triage/actions/runs/47071076621)
+  (CP3, commit 575915a): Maestro 2.13.0 on macos-15 (Xcode 16.4), iPhone 16
+  simulator with iOS 18.5, system Settings app, 3 sessions × 4 flows
+  ([ci/flows/ios](../ci/flows/ios)); release asset
+  [fixtures-ios-r1](https://github.com/cozgur/maestro-triage/releases/tag/fixtures-ios-r1).
+  Bundle layout, manifest kinds, `commands.json` shape, step file names and
+  error messages are the same as on Android. Confirms
   that a `${...}` expression stays as written in the unevaluated `command`
   and is resolved in `evaluatedCommand` (basis of step identity vs
   signature target).
@@ -194,7 +201,7 @@ seq depth command                 status
 | 5.2 | **The local CLI writes device logs** (the "worker/cloud only" comments in `BL`/`SCH` are out of date). Android: `logs/device-logcat.txt`, DEVICE_LOG, `metadata.source = "emulator"`. | ✅ | `AD` |
 | 5.3 | Android logcat is device-wide (all processes), cleared at flow start and dumped at flow end (`logcat -v time -d`). Size seen: 0.14–4.9 MB per flow (60 flows in the committed corpora, 92 MB before trimming). Lines have no year. | ✅ | `AD` |
 | 5.4 | `source = "emulator"` is hard-coded for every Android device, physical ones included. | 📄 ⚠️ | `AD` |
-| 5.5 | iOS: `device-simulator.log` (`source = "simulator"`) and `device-xctest.log` (`source = "xctest"`). | 📄 | `ID`, `DAF` |
+| 5.5 | iOS: `logs/device-simulator.log` (`source = "simulator"`, up to 13 MB per flow) and `logs/device-xctest.log` (`source = "xctest"`), both listed as DEVICE_LOG. On iOS the session folder under `--test-output-dir` also holds `xctest_runner_<time>.log` next to the flow folders. | ✅ iOS 18.5 | `ID`, `DAF` |
 | 5.6 | Crash and ANR: `logs/crash-report.txt` (CRASH_REPORT), `logs/anr-report.txt` (ANR_REPORT), with `metadata.message`. Not observed. | 📄 | `AG`, `DAF` |
 
 ## 6. Output directory and retention
@@ -228,7 +235,7 @@ seq depth command                 status
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 9.1 | Platform: DEVICE_LOG `metadata.source` (`emulator` → Android; `simulator`/`xctest` → iOS). | ✅ Android / 📄 iOS | `AD`, `ID` |
+| 9.1 | Platform: DEVICE_LOG `metadata.source` (`emulator` → Android; `simulator`/`xctest` → iOS). | ✅ Android and iOS | `AD`, `ID` |
 | 9.2 | Device id: `MAESTRO_DEVICE_UDID` in the `defineVariablesCommand` env (`emulator-5554`), and the session log line `Selected device …`. | ✅ | `ENVK` |
 | 9.3 | Shard: `MAESTRO_SHARD_ID` / `MAESTRO_SHARD_INDEX` in the same env (always set; `1`/`0` when not sharded). | ✅ | `ENVK` |
 | 9.4 | App id: from `applyConfigurationCommand.config.appId` and `launchAppCommand.appId`. | ✅ | — |
@@ -244,11 +251,11 @@ Support claims cover only these rows.
 |-------------|-----------------|----------|----------|--------|
 | 2.13.0 | v1 | Android (emulator API 34) | runs 47008904335, 47009559426, 47014117495 | ✅ |
 | 2.7.0 | v1 | Android (emulator API 34) | run 47014117495 | ✅ |
-| 2.7.0, 2.13.0 | v1 | iOS | — | not tested |
+| 2.13.0 | v1 | iOS (iPhone 16 simulator, iOS 18.5, Xcode 16.4) | run 47071076621 | ✅ |
+| 2.7.0 | v1 | iOS | — | not tested |
 
 ## 11. Open points (not blocking CP0)
 
-- iOS output: source only until the CP3 macOS corpus.
 - Crash, ANR, `--analyze`, sharding: not observed yet.
 - Versions between 2.7.0 and 2.13.0 were not run; they are not claimed.
 - The emulator and system image revisions are not pinned, so a regenerated
