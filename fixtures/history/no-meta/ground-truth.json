@@ -1,0 +1,77 @@
+{
+  "$comment": "Expected results by design for the history corpus (ci/flows/history, 8 sessions, session N = Nth session folder in time order). Two variants: with-meta (run-meta.json per session; sessions 1-4 build-a, 5-8 build-b; same device) and no-meta (no run-meta.json). See README.md.",
+  "sessions": 8,
+  "resurfaceAfterAbsentSessions": 3,
+  "builds": { "build-a": [1, 2, 3, 4], "build-b": [5, 6, 7, 8] },
+  "flows": {
+    "stable-pass": {
+      "failures": {},
+      "health": { "with-meta": "consistent", "no-meta": "consistent" }
+    },
+    "always-fails": {
+      "failures": { "1": "A", "2": "A", "3": "A", "4": "A", "5": "A", "6": "A", "7": "A", "8": "A" },
+      "health": { "with-meta": "consistent", "no-meta": "consistent" }
+    },
+    "resurfacing": {
+      "failures": { "1": "A", "2": "A", "8": "A" },
+      "health": { "with-meta": "flaky", "no-meta": "mixed-outcomes" }
+    },
+    "new-failure": {
+      "failures": { "8": "A" },
+      "health": { "with-meta": "flaky", "no-meta": "mixed-outcomes" }
+    },
+    "intermittent": {
+      "failures": { "2": "A", "5": "A", "7": "A" },
+      "health": { "with-meta": "flaky", "no-meta": "mixed-outcomes" }
+    },
+    "build-break": {
+      "failures": { "5": "A", "6": "A", "7": "A", "8": "A" },
+      "health": { "with-meta": "mixed-outcomes", "no-meta": "mixed-outcomes" }
+    },
+    "recovers-on-retry": {
+      "failures": {},
+      "recoveredOnRetry": [3, 6],
+      "health": { "with-meta": "consistent", "no-meta": "consistent" }
+    },
+    "hotspot": {
+      "failures": { "2": "A", "4": "A", "6": "B" },
+      "health": { "with-meta": "flaky", "no-meta": "mixed-outcomes" }
+    },
+    "grows-a-step": {
+      "failures": { "7": "A" },
+      "definitionChangedAt": [5],
+      "health": { "with-meta": "flaky", "no-meta": "mixed-outcomes" }
+    }
+  },
+  "failingSteps": {
+    "always-fails/A": { "commandType": "tapOnElement", "target": "text=\"Seeded always missing\"", "class": "element-not-found" },
+    "resurfacing/A": { "commandType": "tapOnElement", "target": "text=\"Seeded resurfacing element\"", "class": "element-not-found" },
+    "new-failure/A": { "commandType": "assertCondition", "target": "visible text=\"Seeded new failure\"", "class": "assertion-failed" },
+    "intermittent/A": { "commandType": "assertCondition", "target": "visible text=\"Seeded intermittent\"", "class": "assertion-failed" },
+    "build-break/A": { "commandType": "assertCondition", "target": "visible text=\"Seeded build regression\"", "class": "assertion-failed" },
+    "hotspot/A": { "commandType": "assertCondition", "target": "visible text=\"Seeded hotspot A\"", "class": "assertion-failed" },
+    "hotspot/B": { "commandType": "assertCondition", "target": "visible text=\"Seeded hotspot B\"", "class": "assertion-failed" },
+    "grows-a-step/A": { "commandType": "assertCondition", "target": "visible text=\"Seeded new step miss\"", "class": "assertion-failed" }
+  },
+  "signatureStatus": {
+    "always-fails/A": "recurring",
+    "resurfacing/A": "resurfaced",
+    "new-failure/A": "new",
+    "intermittent/A": "recurring",
+    "build-break/A": "recurring",
+    "hotspot/A": "recurring",
+    "hotspot/B": "new",
+    "grows-a-step/A": "new"
+  },
+  "hotspots": {
+    "hotspot": [
+      { "step": 2, "reached": 8, "failed": 2 },
+      { "step": 3, "reached": 6, "failed": 1 },
+      { "step": 4, "reached": 5, "failed": 0 }
+    ],
+    "grows-a-step": [
+      { "step": 3, "reached": 4, "failed": 1 }
+    ]
+  },
+  "$hotspotStep": "step = 1-based position among the flow's top-level YAML steps (launchApp = 1)."
+}

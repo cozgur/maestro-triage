@@ -29,6 +29,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Accuracy table (README up to date, no mismatches)
+        run: node scripts/ci/accuracy.ts --check
       - name: Check committed corpora
         run: |
           for c in fixtures/corpus/*/; do

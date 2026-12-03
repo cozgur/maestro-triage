@@ -26,6 +26,14 @@ pinned version):
   flows, with run-meta.json. Adds `no-name`, `repeat-loop`,
   `nested-runflow`, `retry-exhausted` and `secret-input`. Flows:
   [ci/flows/corpus](../ci/flows/corpus).
+- History run [47021321395](https://github.com/cozgur/maestro-triage/actions/runs/47021321395)
+  (CP2, commit c09c2ad): Maestro 2.13.0, 8 sessions × 9 flows, with and
+  without run-meta.json; results chosen by design with `-e SESSION=<n>`
+  ([ci/flows/history](../ci/flows/history)), committed in
+  [fixtures/history](../fixtures/history) with 50-line log trims. Confirms
+  that a `${...}` expression stays as written in the unevaluated `command`
+  and is resolved in `evaluatedCommand` (basis of step identity vs
+  signature target).
 
 The run 47014117495 corpora are committed at
 [fixtures/corpus/android-api34-maestro-2.13.0](../fixtures/corpus/android-api34-maestro-2.13.0)

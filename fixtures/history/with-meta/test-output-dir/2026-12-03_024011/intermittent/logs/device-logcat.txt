@@ -1,0 +1,101 @@
+--------- beginning of main
+12-03 02:41:15.500 I/Icing   ( 6147): Indexing com.google.android.gms-apps from com.google.android.gms
+12-03 02:41:15.501 I/Icing   ( 6147): Indexing done com.google.android.gms-apps
+--------- beginning of system
+12-03 02:41:15.572 D/ActivityManager(  524): freezing 1668 com.google.android.youtube
+12-03 02:41:15.583 D/PackageManager(  524): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-03 02:41:15.583 D/PackageManager(  524): Clear ephemeral installer activity
+12-03 02:41:15.606 D/PackageManager(  524): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-03 02:41:15.607 D/PackageManager(  524): Clear ephemeral installer activity
+12-03 02:41:16.473 D/ActivityManager(  524): sync unfroze 1501 com.google.android.ext.services for 6
+12-03 02:41:16.550 D/EGL_emulation( 7745): app_time_stats: avg=312.44ms min=2.48ms max=1253.67ms count=5
+12-03 02:41:16.593 I/InputReader(  524): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-03 02:41:16.594 D/CarrierSvcBindHelper( 1053): onPackageModified: com.google.android.contacts
+12-03 02:41:16.594 I/PermissionControllerServiceImpl(  838): Updating user sensitive for uid 10154
+12-03 02:41:16.596 D/StylusManager(  836): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-03 02:41:16.603 V/MediaPlayerList( 1029): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-03 02:41:16.603 V/MediaPlayerList( 1029): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-03 02:41:16.603 D/CarrierSvcBindHelper( 1053): No carrier app for: 0
+12-03 02:41:16.603 D/ControlsListingControllerImpl(  836): ServiceConfig reloaded, count: 0
+12-03 02:41:16.622 D/StylusManager(  836): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-03 02:41:16.625 D/StylusManager(  836): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-03 02:41:16.625 D/StylusManager(  836): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-03 02:41:16.635 D/ImsResolver( 1053): maybeAddedImsService, packageName: com.google.android.contacts
+12-03 02:41:16.635 D/StylusManager(  836): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-03 02:41:16.635 D/StylusManager(  836): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-03 02:41:16.636 D/StylusManager(  836): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-03 02:41:16.638 D/StylusManager(  836): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-03 02:41:16.638 D/StylusManager(  836): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-03 02:41:16.639 D/StylusManager(  836): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-03 02:41:16.641 D/StylusManager(  836): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-03 02:41:16.660 W/System  ( 1053): A resource failed to call AbstractCursor.close. 
+12-03 02:41:16.660 W/System  ( 1053): A resource failed to call AbstractCursor.close. 
+12-03 02:41:16.660 W/System  ( 1053): A resource failed to call AbstractCursor.close. 
+12-03 02:41:16.660 W/System  ( 1053): A resource failed to call AbstractCursor.close. 
+12-03 02:41:16.670 D/ActivityManager(  524): sync unfroze 1663 com.google.android.apps.youtube.music for 6
+12-03 02:41:16.724 D/ConnectivityService(  524): requestNetwork for uid/pid:10156/1663 activeRequest: null callbackRequest: 142 [NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-03 02:41:16.728 D/ConnectivityService(  524): NetReassign [143 : null → 100] [c 0] [a 3] [i 0]
+12-03 02:41:16.728 E/system_server(  524): No package ID 7f found for resource ID 0x7f080107.
+12-03 02:41:16.729 E/system_server(  524): No package ID 7f found for resource ID 0x7f150560.
+12-03 02:41:16.736 D/WifiNetworkFactory(  524): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-03 02:41:16.736 D/UntrustedWifiNetworkFactory(  524): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-03 02:41:16.736 D/OemPaidWifiNetworkFactory(  524): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-03 02:41:16.736 D/MultiInternetWifiNetworkFactory(  524): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-03 02:41:16.740 I/AiAiEcho( 1600): AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-03 02:41:16.742 I/AiAiEcho( 1600): AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-03 02:41:16.742 I/AiAiEcho( 1600): AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-03 02:41:16.929 W/YouTubeMusic( 1663): Invalid playback type; streaming data is not playable
+12-03 02:41:16.933 E/Widget.RecentlyPlayed( 1663): Filling bundle but recently played items are EMPTY.
+12-03 02:41:16.945 E/PhenotypeFlagCommitter( 6147): Retrieving snapshot for com.google.android.gms.playlog.uploader failed
+12-03 02:41:16.945 E/PhenotypeFlagCommitter( 6147): java.util.concurrent.TimeoutException: Timed out waiting for Task
+[maestro-triage fixture: 3113 lines trimmed, see NOTES.md]
+12-03 02:41:21.622 I/BugleRcsProvisioning( 4419): scheduleProvisioning using legacy code path
+12-03 02:41:21.622 W/BugleRcsEngine( 4419): [50] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-03 02:41:21.622 I/BugleRcsProvisioning( 4419): RcsProvisioningTrigger: DR is active, initializing DR provisioning. DUAL_REG
+12-03 02:41:21.622 I/Bugle   ( 4419): RcsAvailabilityUtilForProvisioningEngineV2: onCsLibPhenotypeUpdated
+12-03 02:41:21.623 W/BugleRcsEngine( 4419): [80] brcu.d: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+12-03 02:41:21.623 I/BugleRcsEngine( 4419): [80] brnl.e: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-03 02:41:21.624 I/BugleRcsEngine( 4419): [80] zzm.run: Skipping provisioning scheduling since RCS is disabled
+12-03 02:41:21.630 W/BugleRcsEngine( 4419): [80] bpxc.w: Unable to send diagnostic log
+12-03 02:41:21.631 I/BugleRcsEngine( 4419): [50] bptz.run: SystemBindingManager: SystemBinding enabled: true
+12-03 02:41:21.810 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8616 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 02:41:21.631 I/BugleRcsEngine( 4419): [50] bpua.b: System Binding updated
+12-03 02:41:21.631 W/BugleRcsEngine( 4419): [81] bpxc.w: Unable to send diagnostic log
+12-03 02:41:21.633 I/NamespaceManager( 6148): Package com.android.refreshratecontrol name not found! Using module version.
+12-03 02:41:21.633 I/NamespaceManager( 6148): Package com.google.oslo name not found! Using module version.
+12-03 02:41:21.633 I/NamespaceManager( 6148): Package com.android.media name not found! Using module version.
+12-03 02:41:21.633 I/NamespaceManager( 6148): Package com.android.media.swcodec name not found! Using module version.
+12-03 02:41:21.633 I/NamespaceManager( 6148): Package com.android.appsearch name not found! Using module version.
+12-03 02:41:21.634 I/NamespaceManager( 6148): Package com.android.neuralnetworks name not found! Using module version.
+12-03 02:41:21.634 I/NamespaceManager( 6148): Package com.android.media name not found! Using module version.
+12-03 02:41:21.634 I/NamespaceManager( 6148): Package 1 name not found! Using module version.
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): Update for unknown DeviceConfig package com.google.android.gms.kidssettings#com.google.android.gms [CONTEXT service_id=204 ]
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): bwix: No package exists for config package: com.google.android.gms.kidssettings#com.google.android.gms
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 02:41:21.634 W/PhenotypeConfigurationU( 6148): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 02:41:21.635 W/BatteryPhenotypeCommitListener( 5708): dump configurations:
+12-03 02:41:21.635 W/BatteryPhenotypeCommitListener( 5708): 	isFeatureEnabled:true
+12-03 02:41:21.635 W/BatteryPhenotypeCommitListener( 5708): 	dataFetchInterval:60
+12-03 02:41:21.635 W/BatteryPhenotypeCommitListener( 5708): 	dataRetentionDays:9
+12-03 02:41:21.635 W/BatteryPhenotypeCommitListener( 5708): 	grantExactAlarmPermission:true
+12-03 02:41:21.635 W/BatteryPhenotypeCommitListener( 5708): has 1 listeners
+12-03 02:41:21.636 I/AiAiEcho( 1600): Settings changed for uri: content://settings/secure/incompatible_charger_warning_disabled
+12-03 02:41:21.636 I/AiAiEcho( 1600): Predicting[0]: 
+12-03 02:41:21.636 I/AiAiEcho( 1600): EchoTargets: 
+12-03 02:41:21.636 I/AiAiEcho( 1600): Filtered by AiAi flag check: 
+12-03 02:41:21.636 I/AiAiEcho( 1600): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-03 02:41:21.636 I/A       ( 1665): Refusing EXCLUSIVE task 21, it is already pending. Try again in 341 seconds.
+12-03 02:41:21.637 I/AiAiEcho( 1600): Predicting[0]: 
+12-03 02:41:21.637 I/AiAiEcho( 1600): EchoTargets: 
+12-03 02:41:21.637 I/AiAiEcho( 1600): Filtered by AiAi flag check: 
+12-03 02:41:21.638 I/AiAiEcho( 1600): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-03 02:41:21.643 I/NamespaceManager( 6148): Package com.android.refreshratecontrol name not found! Using module version.

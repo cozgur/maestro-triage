@@ -1,0 +1,101 @@
+--------- beginning of main
+12-03 02:44:08.569 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.WRITE_EXTERNAL_STORAGE for package com.android.settings
+12-03 02:44:08.583 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_PHONE_STATE for package com.android.settings
+12-03 02:44:08.597 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_EXTERNAL_STORAGE for package com.android.settings
+12-03 02:44:08.655 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_MEDIA_IMAGES for package com.android.settings
+12-03 02:44:08.670 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_MEDIA_VIDEO for package com.android.settings
+12-03 02:44:08.684 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_MEDIA_AUDIO for package com.android.settings
+12-03 02:44:08.802 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.BLUETOOTH_ADVERTISE for package com.android.settings
+12-03 02:44:08.816 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.BLUETOOTH_CONNECT for package com.android.settings
+12-03 02:44:08.830 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.BLUETOOTH_SCAN for package com.android.settings
+12-03 02:44:08.889 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.CALL_PHONE for package com.android.settings
+12-03 02:44:08.978 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_CONTACTS for package com.android.settings
+12-03 02:44:08.993 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.WRITE_CONTACTS for package com.android.settings
+12-03 02:44:09.032 D/EGL_emulation(22825): app_time_stats: avg=310.54ms min=2.42ms max=1317.37ms count=5
+12-03 02:44:09.205 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_PHONE_NUMBERS for package com.android.settings
+12-03 02:44:09.242 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.ACCESS_FINE_LOCATION for package com.android.settings
+12-03 02:44:09.949 D/StatusBarIconController(  829): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-03 02:44:10.155 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.CAMERA for package com.android.settings
+12-03 02:44:10.300 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.POST_NOTIFICATIONS for package com.android.settings
+--------- beginning of system
+12-03 02:44:10.455 I/ActivityManager(  519): Force stopping com.android.settings appid=1000 user=0: from pid 23549
+12-03 02:44:10.455 I/ActivityManager(  519): Killing 22825:com.android.settings/1000 (adj 0): stop com.android.settings due to from pid 23549
+12-03 02:44:10.459 W/ActivityTaskManager(  519): Force removing ActivityRecord{a2f24f u0 com.android.settings/.Settings t29 f}}: app died, no saved state
+12-03 02:44:10.459 V/WindowManagerShell(  829): Transition requested: android.os.BinderProxy@d0ed3f7 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=29 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.android.settings cmp=com.android.settings/.Settings } baseActivity=null topActivity=null origActivity=ComponentInfo{com.android.settings/com.android.settings.Settings} realActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} numActivities=0 lastActiveTime=275085 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@befb264} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 02:44:10.462 D/BtGatt.ScanManager( 1015): uid 10131 isForeground true scanMode -1
+12-03 02:44:10.462 D/BtGatt.ScanManager( 1015): uid 10131 isForeground true scanMode -1
+12-03 02:44:10.462 I/libprocessgroup(  519): Successfully killed process cgroup uid 1000 pid 22825 in 6ms
+12-03 02:44:10.467 W/AppSearchIcing(  519): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-03 02:44:10.469 D/OneSearchSuggestProvider( 1084): Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=85, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@404989f
+12-03 02:44:10.469 I/Zygote  (  336): Process 22825 exited due to signal 9 (Killed)
+12-03 02:44:10.469 I/WindowManager(  519): WIN DEATH: Window{463f02a u0 com.android.settings/com.android.settings.Settings}
+12-03 02:44:10.469 W/InputManager-JNI(  519): Input channel object '463f02a com.android.settings/com.android.settings.Settings (client)' was disposed without first being removed with the input manager!
+12-03 02:44:10.470 I/ImeTracker(  519): com.android.settings:f0387575: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-03 02:44:10.470 I/ImeTracker(  519): com.android.settings:f0387575: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 02:44:10.473 I/AiAiEcho( 1592): Predicting[0]: 
+12-03 02:44:10.473 I/AiAiEcho( 1592): EchoTargets: 
+12-03 02:44:10.473 I/AiAiEcho( 1592): Filtered by AiAi flag check: 
+12-03 02:44:10.473 I/AiAiEcho( 1592): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-03 02:44:10.473 I/AiAiEcho( 1592): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-03 02:44:10.475 D/CarrierSvcBindHelper( 1039): onHandleForceStop: [com.android.settings]
+12-03 02:44:10.476 D/CarrierSvcBindHelper( 1039): No carrier app for: 0
+12-03 02:44:10.478 D/BtGatt.ScanManager( 1015): uid 10131 isForeground true scanMode -1
+12-03 02:44:10.478 D/BtGatt.ScanManager( 1015): uid 10131 isForeground true scanMode -1
+12-03 02:44:10.478 W/ProcessStats(  519): Tracking association SourceState{2263808 com.google.android.googlequicksearchbox:search/10132 BTop #11715} whose proc state 2 is better than process ProcessState{d4b0072 com.google.android.googlequicksearchbox:interactor/10132 pkg=com.google.android.googlequicksearchbox} proc state 4 (619 skipped)
+12-03 02:44:10.479 V/ActivityManager(  519): Got obituary of 22825:com.android.settings
+12-03 02:44:10.489 W/WindowManager(  519): Failed to deliver inset control state change to w=Window{463f02a u0 com.android.settings/com.android.settings.Settings EXITING}
+12-03 02:44:10.489 W/WindowManager(  519): android.os.DeadObjectException
+12-03 02:44:10.489 W/WindowManager(  519): 	at android.os.BinderProxy.transactNative(Native Method)
+12-03 02:44:10.489 W/WindowManager(  519): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-03 02:44:10.489 W/WindowManager(  519): 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+[maestro-triage fixture: 1164 lines trimmed, see NOTES.md]
+12-03 02:44:13.791 D/Maestro (19846): View hierarchy received in 37 ms
+12-03 02:44:13.900 D/CarrierSvcBindHelper( 1039): onPackageModified: com.android.settings
+12-03 02:44:13.901 D/CarrierSvcBindHelper( 1039): No carrier app for: 0
+12-03 02:44:13.903 V/MediaPlayerList( 1015): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-03 02:44:13.905 I/InputReader(  519): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-03 02:44:14.163 I/init    (    0): starting service 'idmap2d'...
+12-03 02:44:13.910 V/MediaPlayerList( 1015): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-03 02:44:13.910 I/PermissionControllerServiceImpl(  831): Updating user sensitive for uid 1000
+12-03 02:44:13.911 W/TileUtils(23563): Found com.google.android.gms.auth.proximity.multidevice.SettingsMaterialNextActivity for intent Intent { act=com.android.settings.action.IA_SETTINGS } missing metadata 
+12-03 02:44:13.912 D/ControlsListingControllerImpl(  829): ServiceConfig reloaded, count: 0
+12-03 02:44:13.913 D/StylusManager(  829): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-03 02:44:13.914 I/RoleService(  519): Granting default roles...
+12-03 02:44:13.918 D/StylusManager(  829): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-03 02:44:13.918 D/StylusManager(  829): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-03 02:44:13.918 D/StylusManager(  829): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-03 02:44:13.919 D/StylusManager(  829): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-03 02:44:13.919 D/StylusManager(  829): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-03 02:44:13.919 D/StylusManager(  829): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-03 02:44:13.919 D/StylusManager(  829): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-03 02:44:13.919 D/StylusManager(  829): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-03 02:44:13.919 D/StylusManager(  829): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-03 02:44:13.919 D/StylusManager(  829): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-03 02:44:13.921 E/system_server(  519): No package ID 7f found for resource ID 0x7f0202f5.
+12-03 02:44:13.921 E/system_server(  519): No package ID 7f found for resource ID 0x7f041721.
+12-03 02:44:13.921 E/system_server(  519): No package ID 7f found for resource ID 0x7f0202f4.
+12-03 02:44:13.921 E/system_server(  519): No package ID 7f found for resource ID 0x7f040768.
+12-03 02:44:13.921 E/system_server(  519): No package ID 7f found for resource ID 0x7f0202f3.
+12-03 02:44:13.921 E/system_server(  519): No package ID 7f found for resource ID 0x7f040f6f.
+12-03 02:44:13.924 D/ImsResolver( 1039): maybeAddedImsService, packageName: com.android.settings
+12-03 02:44:14.186 I/init    (    0): ... started service 'idmap2d' has pid 23632
+12-03 02:44:14.188 I/init    (    0): Control message: Processed ctl.start for 'idmap2d' from pid: 519 (system_server)
+12-03 02:44:13.934 I/AiAiEcho( 1592): AppFetcherImpl onPackageChanged com.android.settings.
+12-03 02:44:13.935 I/AiAiEcho( 1592): AppIndexer Package:[com.android.settings] UserProfile:[0] Enabled:[true].
+12-03 02:44:13.935 I/AiAiEcho( 1592): AppFetcherImplV2 updateApps package:[com.android.settings], userId:[0], reason:[package is updated.].
+12-03 02:44:13.939 I/idmap2d (23632): Starting
+12-03 02:44:13.943 E/RoleControllerServiceImpl(  831): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-03 02:44:13.946 I/Role    (  831): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-03 02:44:13.946 E/RoleControllerServiceImpl(  831): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-03 02:44:13.946 W/Role    (  831): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-03 02:44:14.048 D/Maestro (19846): Requesting view hierarchy
+12-03 02:44:14.049 W/QueryController(19846): Could not detect idle state.
+12-03 02:44:14.049 W/QueryController(19846): Could not detect idle state.
+12-03 02:44:14.058 I/Maestro (19846): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@301b8; boundsInParent: Rect(0, 0 - 0, 28); boundsInScreen: Rect(72, 38 - 72, 66); boundsInWindow: Rect(72, 38 - 72, 66); packageName: com.android.settings; className: android.widget.TextView; text: Network & internet; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 02:44:14.059 I/Maestro (19846): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4a9e9; boundsInParent: Rect(0, 0 - 0, 56); boundsInScreen: Rect(320, 24 - 320, 80); boundsInWindow: Rect(320, 24 - 320, 80); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 02:44:14.070 I/Maestro (19846): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@41782; boundsInParent: Rect(0, 0 - 48, 32); boundsInScreen: Rect(24, 644 - 72, 640); boundsInWindow: Rect(24, 644 - 72, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.settings:id/icon_frame; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 02:44:14.071 I/Maestro (19846): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@42686; boundsInParent: Rect(0, 0 - 20, 19); boundsInScreen: Rect(72, 665 - 92, 640); boundsInWindow: Rect(72, 665 - 92, 640); packageName: com.android.settings; className: android.widget.TextView; text: Off; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/summary; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 02:44:14.071 I/Maestro (19846): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@42e08; boundsInParent: Rect(0, 0 - 320, 79); boundsInScreen: Rect(0, 700 - 320, 640); boundsInWindow: Rect(0, 700 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 02:44:14.072 I/Maestro (19846): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@45392; boundsInParent: Rect(0, 0 - 320, 60); boundsInScreen: Rect(0, 779 - 320, 640); boundsInWindow: Rect(0, 779 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 02:44:14.082 D/Maestro (19846): View hierarchy received in 34 ms
+12-03 02:44:14.402 I/logd    (    0): logdr: UID=2000 GID=2000 PID=23636 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
