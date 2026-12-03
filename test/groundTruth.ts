@@ -74,7 +74,7 @@ export function compare(gt: GroundTruth, variant: string, analysis: Analysis, lo
         add("failure class", `${name} session ${s}`, want.class, e?.failureClass ?? "missing");
       }
     }
-    add("flow health", name, exp.health[variant], flow?.health ?? "missing", exp.health[variant] !== "consistent");
+    add("flow health", name, exp.health[variant], flow?.health ?? "missing", exp.health[variant] !== "passing");
     const changes = exp.definitionChangedAt ?? [];
     add("definition change", name, changes, flow?.definitionChanges.map((c) => c.session) ?? "missing", changes.length > 0);
     // Nothing beyond the designed findings: no failure leaks into a passed execution, every failure is in one hotspot.

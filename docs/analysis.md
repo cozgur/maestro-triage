@@ -21,7 +21,7 @@ Kept strictly apart:
 | **flaky flow** | a flow identity | Both outcomes within one comparable group: same `buildId`, same platform, same `deviceModel` and `osVersion` (run-meta.json). Requires a `buildId`. The evidence names the build and the sessions. |
 | **changed with build** | a flow identity | Every run has a build id, each comparable group has one outcome, and the outcome differs between builds. Named by the build since which the latest outcome holds ("failing since build-b"). |
 | **mixed outcomes** | a flow identity | Both outcomes, but some runs have no build id, so neither flaky nor changed-with-build can be claimed. |
-| **consistent** | a flow identity | One outcome in every execution. |
+| **passing** / **failing** | a flow identity | The same outcome in every execution. |
 
 A flow that recovered on retry is not flaky by that fact alone; the report
 shows the recoveries next to the health label.

@@ -20,8 +20,8 @@
     "stable-pass": {
       "failures": {},
       "health": {
-        "with-meta": "consistent",
-        "no-meta": "consistent"
+        "with-meta": "passing",
+        "no-meta": "passing"
       }
     },
     "always-fails": {
@@ -36,8 +36,8 @@
         "8": "A"
       },
       "health": {
-        "with-meta": "consistent",
-        "no-meta": "consistent"
+        "with-meta": "failing",
+        "no-meta": "failing"
       }
     },
     "resurfacing": {
@@ -90,8 +90,8 @@
         6
       ],
       "health": {
-        "with-meta": "consistent",
-        "no-meta": "consistent"
+        "with-meta": "passing",
+        "no-meta": "passing"
       }
     },
     "hotspot": {
@@ -120,8 +120,8 @@
     "conditional-step": {
       "failures": {},
       "health": {
-        "with-meta": "consistent",
-        "no-meta": "consistent"
+        "with-meta": "passing",
+        "no-meta": "passing"
       }
     },
     "with-hook": {

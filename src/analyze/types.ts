@@ -5,11 +5,11 @@
 //   changed with build - one outcome within each build, different between
 //                        builds (every run has a build id)
 //   mixed outcomes     - both outcomes, but no build info to tell more
-//   consistent         - one outcome in every execution
+//   passing / failing  - the same outcome in every execution
 import type { Platform } from "../model.ts";
 import type { FailureClass } from "./classify.ts";
 
-export type Health = "consistent" | "flaky" | "changed-with-build" | "mixed-outcomes";
+export type Health = "passing" | "failing" | "flaky" | "changed-with-build" | "mixed-outcomes";
 export type SignatureStatus = "new" | "recurring" | "resurfaced" | "inactive";
 
 export interface AnalysedSession {

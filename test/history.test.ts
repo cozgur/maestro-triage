@@ -71,7 +71,7 @@ test("mixed outcomes: the same pattern without run-meta.json is never called fla
 test("recovered on retry is per execution and does not make a flow flaky", () => {
   for (const variant of variants) {
     const f = flow(run(variant).analysis, "recovers-on-retry");
-    assert.equal(f.health, "consistent");
+    assert.equal(f.health, "passing");
     assert.deepEqual(f.executions.filter((e) => e.recoveredOnRetry).map((e) => e.session), [3, 6]);
   }
 });

@@ -25,6 +25,8 @@ export interface GridSession {
   id: string;
   label: string;
   buildId: string | null;
+  /** buildId shortened for display (full value in a title attribute). */
+  buildShort: string | null;
   /** A different build id than the previous session in the grid. */
   buildBoundary: boolean;
 }
@@ -75,6 +77,10 @@ export interface FlowView {
   suiteLabel: string | null;
   health: FlowHealth["health"];
   allPassed: boolean;
+  /** red: failing now (failed every run, failing since a build); amber: flaky or mixed; none otherwise. */
+  tone: "red" | "amber" | "none";
+  /** Attention order: 0 failing since a build … 6 passed every run. */
+  rank: number;
   /** Short label: "flaky", "failing since build-b", "mixed outcomes", "failed every run", "passed every run". */
   label: string;
   /** Why the label: the rule's evidence (full text). */
@@ -153,6 +159,12 @@ export const TERMS = [
   { term: "matched by name and file name", meaning: "runs are grouped across sessions by flow name and file name, not by path." },
 ];
 
+const BUILD_CHARS = 12;
+/** Long build ids are cut with an ellipsis; callers keep the full id in a title. */
+export function shortBuild(id: string): string {
+  return id.length > BUILD_CHARS ? `${id.slice(0, BUILD_CHARS - 1)}…` : id;
+}
+
 /** "2026-12-03T08:42:06" → "2026-12-03 08:42". */
 function short(local: string | null): string | null {
   return local === null ? null : `${local.slice(0, 10)} ${local.slice(11, 16)}`;
@@ -175,9 +187,11 @@ export function messageIsRedundant(target: string, message: string): boolean {
 function flowDetailShort(f: FlowHealth): string | null {
   if (f.health === "flaky") {
     const m = /^both outcomes on build (\S+) \([^)]*\): (.*)$/.exec(f.healthEvidence);
-    return m ? `on ${m[1]}: ${m[2]}` : null;
+    return m ? `on ${shortBuild(m[1]!)}: ${m[2]}` : null;
   }
-  if (f.health === "changed-with-build") return f.healthEvidence.replace(/^\w+ since build \S+: /, "");
+  if (f.health === "changed-with-build") {
+    return f.healthEvidence.replace(/^\w+ since build \S+: /, "").replace(/(^|, )(\S+) (passed|failed)/g, (_m, sep: string, id: string, o: string) => `${sep}${shortBuild(id)} ${o}`);
+  }
   if (f.health === "mixed-outcomes") return "runs without a build id";
   return null;
 }
@@ -185,10 +199,25 @@ function flowDetailShort(f: FlowHealth): string | null {
 function flowLabel(f: FlowHealth): string {
   if (f.health === "flaky") return "flaky";
   if (f.health === "changed-with-build" && f.changedWithBuild) {
-    return `${f.changedWithBuild.outcome === "failed" ? "failing" : "passing"} since ${f.changedWithBuild.since}`;
+    return `${f.changedWithBuild.outcome === "failed" ? "failing" : "passing"} since ${shortBuild(f.changedWithBuild.since)}`;
   }
   if (f.health === "mixed-outcomes") return "mixed outcomes";
-  return f.failed === 0 ? "passed every run" : "failed every run";
+  return f.health === "passing" ? "passed every run" : "failed every run";
+}
+
+/**
+ * What needs attention first: failing since a build, failed every run, flaky,
+ * mixed outcomes, passing since a build, passes only with retries, passed
+ * every run.
+ */
+function attention(f: FlowHealth): { rank: number; tone: FlowView["tone"] } {
+  if (f.health === "changed-with-build") {
+    return f.changedWithBuild?.outcome === "failed" ? { rank: 0, tone: "red" } : { rank: 4, tone: "none" };
+  }
+  if (f.health === "failing") return { rank: 1, tone: "red" };
+  if (f.health === "flaky") return { rank: 2, tone: "amber" };
+  if (f.health === "mixed-outcomes") return { rank: 3, tone: "amber" };
+  return f.recoveredOnRetry > 0 ? { rank: 5, tone: "none" } : { rank: 6, tone: "none" };
 }
 
 export function buildView(
@@ -210,6 +239,7 @@ export function buildView(
     id: s.id,
     label: short(s.startedAtLocal) ?? s.id,
     buildId: s.buildId,
+    buildShort: s.buildId === null ? null : shortBuild(s.buildId),
     buildBoundary: i > 0 && s.buildId !== null && gridSessions[i - 1]!.buildId !== null && s.buildId !== gridSessions[i - 1]!.buildId,
   }));
   const ranIn = (flowIds: string[]): Set<number> =>
@@ -278,6 +308,7 @@ export function buildView(
       suiteLabel: f.identity.suiteLabel,
       health: f.health,
       allPassed: f.failed === 0,
+      ...attention(f),
       label: flowLabel(f),
       detail: f.healthEvidence,
       detailShort: flowDetailShort(f),
@@ -295,11 +326,9 @@ export function buildView(
       warnings: analysis.warnings.filter((w) => w.flow === f.id).length,
     };
   });
-  const order: Record<FlowHealth["health"], number> = { flaky: 0, "changed-with-build": 1, "mixed-outcomes": 2, consistent: 3 };
   flows.sort(
     (a, b) =>
-      Number(a.allPassed) - Number(b.allPassed) ||
-      order[a.health] - order[b.health] ||
+      a.rank - b.rank ||
       b.failed - a.failed ||
       (a.displayName < b.displayName ? -1 : a.displayName > b.displayName ? 1 : 0),
   );
@@ -339,7 +368,12 @@ export function buildView(
     ...(flaky > 0 ? [{ label: "flaky flows", value: String(flaky), failure: true }] : []),
     ...(analysis.signatures.length > 0 ? [{ label: "signatures", value: String(analysis.signatures.length), failure: false }] : []),
   ];
+  const failingSince = new Map<string, number>();
+  for (const f of analysis.flows) {
+    if (f.changedWithBuild?.outcome === "failed") failingSince.set(f.changedWithBuild.since, (failingSince.get(f.changedWithBuild.since) ?? 0) + 1);
+  }
   const minorParts = [
+    ...[...failingSince.entries()].map(([b, n]) => `${plural(n, "flow")} failing since ${shortBuild(b)}`),
     t.recoveredOnRetry > 0 ? `${plural(t.recoveredOnRetry, "run")} recovered on retry (inferred)` : null,
     t.warnedSteps > 0 ? `${plural(t.warnedSteps, "warned step")} (optional steps that failed)` : null,
   ].filter((x): x is string => x !== null);

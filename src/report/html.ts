@@ -57,16 +57,21 @@ body:has(#pf-android:checked) .p-ios:not(.p-android),body:has(#pf-ios:checked) .
 .builds span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-left:2px solid var(--fg);padding-left:3px}
 .sig{display:grid;grid-template-columns:24px 44px 96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .sig.inactive{opacity:.55}.rank{color:var(--muted);text-align:right}.count{font-weight:600;text-align:right}
-.share{font-size:12px;color:var(--muted)}.share i{display:block;height:6px;border-radius:3px;background:var(--bar);margin-bottom:2px}
+.share{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.share i{display:block;height:6px;border-radius:3px;background:var(--bar);margin-bottom:2px}
+.colhead{font-size:11px;color:var(--muted);white-space:nowrap}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:9px;padding:0 6px;font-size:11px;margin-right:3px;color:var(--muted)}
-.tag.flaky{color:var(--red);border-color:var(--red)}.tag.changed{color:var(--amber);border-color:var(--amber)}
+.tag.red{color:var(--red);border-color:var(--red)}.tag.amber{color:var(--amber);border-color:var(--amber)}
 .flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);gap:12px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .flow .name b{overflow-wrap:anywhere}
 .hot{display:grid;grid-template-columns:minmax(0,1fr) 64px 70px;gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:center}
 .hot .rate{font-variant-numeric:tabular-nums;text-align:right}
 .ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
 .ev figure{margin:0;background:var(--card);border-radius:8px;padding:8px;display:flex;gap:8px;align-items:flex-start}
-.ev img{width:140px;height:180px;flex:none;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px}
+.ev img{width:140px;height:180px;flex:none;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;cursor:zoom-in}
+.zoom{position:absolute;opacity:0;pointer-events:none}.ev label{flex:none;display:block}
+.zoom:checked+label{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.zoom:checked+label img{width:auto;height:auto;max-width:92vw;max-height:92vh;object-fit:contain;cursor:zoom-out}
+.zoom:focus-visible+label img{outline:2px solid var(--fg);outline-offset:2px}
 .ev figcaption{font-size:12px;min-width:0}
 details summary{cursor:pointer}a{color:inherit}
 footer{border-top:1px solid var(--line);margin-top:28px;padding-top:10px}
@@ -107,14 +112,14 @@ function presenceCells(grid: GridSession[], cells: PresenceCell[]): string {
 function gridHead(grid: GridSession[]): string {
   const numbers = `<span class="cells head">${grid.map((g) => `<span title="${e(sessionTitle(g))}">${g.index}</span>`).join("")}</span>`;
   if (!grid.some((g) => g.buildId !== null)) return numbers;
-  const segments: { build: string; span: number }[] = [];
+  const segments: { build: string; short: string; span: number }[] = [];
   for (const g of grid) {
     const last = segments[segments.length - 1];
     if (last && last.build === (g.buildId ?? "")) last.span++;
-    else segments.push({ build: g.buildId ?? "", span: 1 });
+    else segments.push({ build: g.buildId ?? "", short: g.buildShort ?? "", span: 1 });
   }
   const builds = `<span class="builds" style="grid-template-columns:${segments.map((s) => `${s.span * 16 + (s.span - 1) * 2}px`).join(" ")}">${segments
-    .map((s) => `<span title="build ${e(s.build)}">${e(s.build)}</span>`)
+    .map((s) => `<span title="build ${e(s.build)}">${e(s.short)}</span>`)
     .join("")}</span>`;
   return `${builds}<br>${numbers}`;
 }
@@ -125,7 +130,7 @@ function signatureRow(s: SignatureView, grid: GridSession[], maxShare: number): 
   const flows = s.flows.length === 1 ? e(s.flows[0]!) : `${s.flows.length} flows`;
   return `<div class="sig ${platformClass}${s.active ? "" : " inactive"}" title="${e(s.countText)}">
 <span class="rank">${s.rank}</span><span class="count">${s.count}×</span>
-<span class="share"><i style="width:${Math.max(4, Math.round((s.sharePercent / maxShare) * 100))}%"></i>${s.sharePercent}% of failures</span>
+<span class="share" title="${e(`${s.sharePercent}% of failures`)}"><i style="width:${Math.max(4, Math.round((s.sharePercent / maxShare) * 100))}%"></i>${s.sharePercent}%</span>
 <div class="main"><code>${e(s.command)}</code> ${e(s.target)}${s.message ? `<div class="small muted"><code>${e(s.message)}</code></div>` : ""}
 <div class="small">${classes}<span class="tag" title="${e(s.statusTitle)}">${e(s.status)}</span><span class="muted">${flows}</span> · <a href="#ev-${e(s.id)}">evidence</a></div></div>
 <div class="presence">${presenceCells(grid, s.presence)}</div>
@@ -133,7 +138,7 @@ function signatureRow(s: SignatureView, grid: GridSession[], maxShare: number): 
 }
 
 function flowRow(f: FlowView, grid: GridSession[]): string {
-  const cls = f.health === "flaky" ? "flaky" : f.health === "changed-with-build" || f.health === "mixed-outcomes" ? "changed" : "";
+  const cls = f.tone === "none" ? "" : f.tone;
   const notes = [
     f.recovered > 0 ? `recovered on retry in ${f.recovered} of ${f.runs} runs (inferred)` : null,
     ...f.definitionChanges,
@@ -152,7 +157,7 @@ function evidenceCard(ev: EvidenceView, s: SignatureView, roots: readonly string
   const img = image(roots, ev.root, ev.screenshot);
   const files = [ev.screenshot, ev.hierarchy, ...ev.logs].filter((x): x is string => x !== null);
   return `<figure id="ev-${e(ev.signatureId)}" class="${s.platforms.map((p) => `p-${e(p)}`).join(" ")}">
-${img ? `<img alt="Screenshot of the failing step of signature ${ev.rank}" src="${img}">` : ""}
+${img ? `<input type="checkbox" class="zoom" id="zoom-${e(ev.signatureId)}" aria-label="Enlarge the screenshot of signature ${ev.rank}"><label for="zoom-${e(ev.signatureId)}" title="Click to enlarge, click again to close"><img alt="Screenshot of the failing step of signature ${ev.rank}" src="${img}"></label>` : ""}
 <figcaption><b>${ev.rank}.</b> <code>${e(ev.command)}</code> ${e(ev.target)}<br><span class="muted">session ${e(ev.session)} · step ${ev.step}</span>
 ${files.length > 0 ? `<details><summary class="muted">files</summary><code>${e(ev.flowFolder)}</code><ul>${files.map((f) => `<li><code>${e(f)}</code></li>`).join("")}</ul></details>` : ""}
 </figcaption></figure>`;
@@ -167,8 +172,8 @@ export function renderHtml(v: ReportView, roots: readonly string[]): string {
       ? `<p class="filter small">Show: <label><input type="radio" name="pf" id="pf-all" checked> all</label><label><input type="radio" name="pf" id="pf-android"> Android</label><label><input type="radio" name="pf" id="pf-ios"> iOS</label><span class="muted">(the numbers above cover all platforms; use <code>--platform</code> for per-platform numbers)</span></p>`
       : "";
   const maxShare = Math.max(1, ...v.signatures.map((s) => s.sharePercent));
-  const unstable = v.flows.filter((f) => !f.allPassed || f.recovered > 0);
-  const passing = v.flows.filter((f) => f.allPassed && f.recovered === 0);
+  const unstable = v.flows.filter((f) => f.rank < 6);
+  const passing = v.flows.filter((f) => f.rank === 6);
   const sigById = new Map(v.signatures.map((s) => [s.id, s]));
   const gridNote = `<p class="small muted">Last ${v.grid.length} sessions, oldest first. ✓ passed · ✗ failed · ↻ passed after a retry recovered · empty: did not run. A line marks a build change. Flows are matched across sessions by name and file name.</p>`;
 
@@ -198,7 +203,7 @@ ${filter}
 
 <h2>Failure signatures</h2>
 <p class="small muted">Ranked by count, inactive ones last. A signature is the failing command, its target and the normalized message; a shared signature is not a shared root cause. Per session: ● seen · ○ not seen · empty: the flow did not run.</p>
-${v.signatures.length === 0 ? "<p>No failures.</p>" : `<div class="sig" style="border-top:0"><span></span><span></span><span></span><span></span><div class="presence">${gridHead(v.grid)}</div></div>\n${v.signatures.map((s) => signatureRow(s, v.grid, maxShare)).join("\n")}`}
+${v.signatures.length === 0 ? "<p>No failures.</p>" : `<div class="sig" style="border-top:0;align-items:end"><span></span><span class="colhead count">count</span><span class="colhead share">share of failures</span><span></span><div class="presence">${gridHead(v.grid)}</div></div>\n${v.signatures.map((s) => signatureRow(s, v.grid, maxShare)).join("\n")}`}
 
 <h2>Flow stability</h2>
 ${gridNote}

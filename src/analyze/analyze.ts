@@ -72,7 +72,7 @@ function health(execs: Exec[]): HealthResult {
   const failed = execs.filter((e) => e.flow.outcome === "failed");
   if (passed.length === 0 || failed.length === 0) {
     return {
-      health: "consistent",
+      health: failed.length === 0 ? "passing" : "failing",
       evidence: `${failed.length === 0 ? "passed" : "failed"} in all ${execs.length} runs`,
       changedWithBuild: null,
     };

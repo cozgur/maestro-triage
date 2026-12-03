@@ -83,7 +83,7 @@ test("an exhausted retry fails at its last attempt; the step identity folds atte
 test("recovered on retry is reported per execution, not as flaky", () => {
   const a = run(join(fixture("corpus", "android-api34-maestro-2.13.0"), "test-output-dir"));
   const f = a.flows.find((x) => x.identity.flowName === "passes-on-retry")!;
-  assert.equal(f.health, "consistent");
+  assert.equal(f.health, "passing");
   assert.equal(f.recoveredOnRetry, 3);
   assert.ok(f.executions.every((e) => e.recoveredOnRetry && e.outcome === "passed"));
 });

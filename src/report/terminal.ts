@@ -3,7 +3,7 @@
 import type { ReportView, RunCell } from "./view.ts";
 
 const TOP_SIGNATURES = 5;
-const TOP_FLOWS = 6;
+const TOP_FLOWS = 8;
 const TOP_HOTSPOTS = 5;
 
 /** Artifact-derived text must not drive the terminal: control characters (ESC etc.) become "?". */
@@ -75,7 +75,7 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
     if (v.signatures.length > TOP_SIGNATURES) out.push(dim(`    + ${v.signatures.length - TOP_SIGNATURES} more in the HTML report`));
   }
 
-  const unstable = v.flows.filter((f) => !f.allPassed || f.recovered > 0);
+  const unstable = v.flows.filter((f) => f.rank < 6);
   const passing = v.flows.length - unstable.length;
   if (unstable.length > 0) {
     out.push("", bold("Flows") + dim(" (last 10 runs, oldest first: ✓ passed ✗ failed ↻ recovered on retry; matched by name and file name)"));
@@ -83,7 +83,7 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
     const width = Math.min(28, Math.max(...shown.map((f) => f.displayName.length)));
     for (const f of shown) {
       const strip = f.recent.map(glyph).join("") + " ".repeat(Math.max(0, 10 - f.recent.length));
-      const label = f.health === "flaky" ? red(f.label) : f.health === "consistent" ? dim(f.label) : yellow(f.label);
+      const label = f.tone === "red" ? red(f.label) : f.tone === "amber" ? yellow(f.label) : dim(f.label);
       const extra = [
         v.platforms.length > 1 ? f.platform : null,
         f.recovered > 0 ? `recovered on retry ${f.recovered}×` : null,

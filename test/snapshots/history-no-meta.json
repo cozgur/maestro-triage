@@ -75,7 +75,7 @@
         "fileName": "stable-pass"
       },
       "matchedBy": "name+file",
-      "health": "consistent",
+      "health": "passing",
       "healthEvidence": "passed in all 8 runs",
       "changedWithBuild": null,
       "executions": [
@@ -351,7 +351,7 @@
         "fileName": "conditional-step"
       },
       "matchedBy": "name+file",
-      "health": "consistent",
+      "health": "passing",
       "healthEvidence": "passed in all 8 runs",
       "changedWithBuild": null,
       "executions": [
@@ -793,7 +793,7 @@
         "fileName": "recovers-on-retry"
       },
       "matchedBy": "name+file",
-      "health": "consistent",
+      "health": "passing",
       "healthEvidence": "passed in all 8 runs",
       "changedWithBuild": null,
       "executions": [
@@ -966,7 +966,7 @@
         "fileName": "always-fails"
       },
       "matchedBy": "name+file",
-      "health": "consistent",
+      "health": "failing",
       "healthEvidence": "failed in all 8 runs",
       "changedWithBuild": null,
       "executions": [
