@@ -8,6 +8,8 @@ import { extname, join } from "node:path";
 import type { EvidenceView, FlowView, GridSession, PresenceCell, ReportView, RunCell, SignatureView } from "./view.ts";
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+/** Total budget for embedded screenshots; later ones are left out (their paths stay). */
+const MAX_TOTAL_IMAGE_BYTES = 24 * 1024 * 1024;
 const MIME: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg" };
 
 export function escapeHtml(text: string): string {
@@ -15,14 +17,16 @@ export function escapeHtml(text: string): string {
 }
 const e = escapeHtml;
 
-function image(roots: readonly string[], root: number, path: string | null): string | null {
+function image(roots: readonly string[], root: number, path: string | null, budget: { left: number }): string | null {
   if (path === null) return null;
   const mime = MIME[extname(path).toLowerCase()];
   const base = roots[root];
   if (!mime || base === undefined) return null;
   try {
     const file = join(base, path); // path is root-relative and was path-checked at ingestion
-    if (statSync(file).size > MAX_IMAGE_BYTES) return null;
+    const size = statSync(file).size;
+    if (size > MAX_IMAGE_BYTES || size > budget.left) return null;
+    budget.left -= size;
     return `data:${mime};base64,${readFileSync(file).toString("base64")}`;
   } catch {
     return null;
@@ -40,7 +44,7 @@ h1{font-size:18px;margin:0}h2{font-size:16px;margin:28px 0 6px}
 code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
 .lead{font-size:24px;font-weight:650;line-height:1.25;margin:14px 0 12px}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
-.tile{background:var(--card);border-radius:8px;padding:8px 14px;min-width:96px}.tile b{display:block;font-size:20px}.tile.fail b{color:var(--red)}
+.tile{background:var(--card);border-radius:8px;padding:8px 14px;min-width:96px}.tile b{display:block;font-size:20px}.tile.red b{color:var(--red)}.tile.amber b{color:var(--amber)}
 .note{margin:4px 0}.warn{color:var(--amber)}
 .filter label{margin-right:12px;cursor:pointer}
 body:has(#pf-android:checked) .p-ios:not(.p-android),body:has(#pf-ios:checked) .p-android:not(.p-ios){display:none}
@@ -55,6 +59,7 @@ body:has(#pf-android:checked) .p-ios:not(.p-android),body:has(#pf-ios:checked) .
 .head span{background:none;color:var(--muted);font-size:9px;height:12px}
 .builds{display:inline-grid;grid-auto-flow:column;gap:2px;font-size:10px;color:var(--muted);vertical-align:bottom}
 .builds span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-left:2px solid var(--fg);padding-left:3px}
+.sig .main,.hot>div,.ev figcaption,.flow .name,.note{overflow-wrap:anywhere;min-width:0}
 .sig{display:grid;grid-template-columns:24px 44px 96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .sig.inactive{opacity:.55}.rank{color:var(--muted);text-align:right}.count{font-weight:600;text-align:right}
 .share{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.share i{display:block;height:6px;border-radius:3px;background:var(--bar);margin-bottom:2px}
@@ -153,8 +158,8 @@ function flowRow(f: FlowView, grid: GridSession[]): string {
 </div>`;
 }
 
-function evidenceCard(ev: EvidenceView, s: SignatureView, roots: readonly string[]): string {
-  const img = image(roots, ev.root, ev.screenshot);
+function evidenceCard(ev: EvidenceView, s: SignatureView, roots: readonly string[], budget: { left: number }): string {
+  const img = image(roots, ev.root, ev.screenshot, budget);
   const files = [ev.screenshot, ev.hierarchy, ...ev.logs].filter((x): x is string => x !== null);
   return `<figure id="ev-${e(ev.signatureId)}" class="${s.platforms.map((p) => `p-${e(p)}`).join(" ")}">
 ${img ? `<input type="checkbox" class="zoom" id="zoom-${e(ev.signatureId)}" aria-label="Enlarge the screenshot of signature ${ev.rank}"><label for="zoom-${e(ev.signatureId)}" title="Click to enlarge, click again to close"><img alt="Screenshot of the failing step of signature ${ev.rank}" src="${img}"></label>` : ""}
@@ -175,6 +180,7 @@ export function renderHtml(v: ReportView, roots: readonly string[]): string {
   const unstable = v.flows.filter((f) => f.rank < 6);
   const passing = v.flows.filter((f) => f.rank === 6);
   const sigById = new Map(v.signatures.map((s) => [s.id, s]));
+  const budget = { left: MAX_TOTAL_IMAGE_BYTES };
   const gridNote = `<p class="small muted">Last ${v.grid.length} sessions, oldest first. ✓ passed · ✗ failed · ↻ passed after a retry recovered · empty: did not run. A line marks a build change. Flows are matched across sessions by name and file name.</p>`;
 
   return `<!DOCTYPE html>
@@ -182,7 +188,7 @@ export function renderHtml(v: ReportView, roots: readonly string[]): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>maestro-triage report</title>
@@ -192,9 +198,9 @@ export function renderHtml(v: ReportView, roots: readonly string[]): string {
 <main>
 <header>
 <h1>maestro-triage report</h1>
-<p class="note muted">${e(range)} · ${r.sessions} sessions · ${r.runs} flow runs${platforms ? ` · ${e(platforms)}` : ""}${v.platformFilter ? ` · only ${e(v.platformFilter)}` : ""}</p>
+<p class="note muted">${e(range)} · ${r.sessions} ${r.sessions === 1 ? "session" : "sessions"} · ${r.runs} ${r.runs === 1 ? "flow run" : "flow runs"}${platforms ? ` · ${e(platforms)}` : ""}${v.platformFilter ? ` · only ${e(v.platformFilter)}` : ""}</p>
 ${v.lead ? `<p class="lead">${e(v.lead)}</p>` : ""}
-<div class="tiles">${v.tiles.map((t) => `<div class="tile${t.failure ? " fail" : ""}"><b>${e(t.value)}</b><span class="small muted">${e(t.label)}</span></div>`).join("")}</div>
+<div class="tiles">${v.tiles.map((t) => `<div class="tile${t.tone === "none" ? "" : ` ${t.tone}`}"><b>${e(t.value)}</b><span class="small muted">${e(t.label)}</span></div>`).join("")}</div>
 ${v.minor ? `<p class="note small muted">${e(v.minor)}</p>` : ""}
 ${r.retentionWarning ? `<p class="note small warn">${e(r.retentionWarning)}</p>` : ""}
 <p class="note small">Before sharing: screenshots may show personal data; <code>--no-screenshots</code> and <code>--no-logs</code> leave them and log paths out.</p>
@@ -226,7 +232,7 @@ ${
 ${
   v.evidence.length > 0
     ? `<h2>Evidence</h2><p class="small muted">Latest occurrence of each signature. Paths are relative to the input folder.</p>\n<div class="ev">${v.evidence
-        .map((ev) => evidenceCard(ev, sigById.get(ev.signatureId)!, roots))
+        .map((ev) => evidenceCard(ev, sigById.get(ev.signatureId)!, roots, budget))
         .join("\n")}</div>`
     : ""
 }

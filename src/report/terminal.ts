@@ -23,6 +23,8 @@ export function ranges(list: number[]): string {
   return out.join(", ");
 }
 
+const count = (n: number, one: string): string => `${n} ${n === 1 ? one : `${one}s`}`;
+
 export interface TerminalOptions {
   colour: boolean;
   verbose: boolean;
@@ -42,7 +44,7 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
 
   const range = r.text ?? "";
   out.push(
-    `${bold(`maestro-triage ${v.tool.version}`)}${range ? ` · ${range}` : ""} · ${r.sessions} sessions · ${r.runs} runs` +
+    `${bold(`maestro-triage ${v.tool.version}`)}${range ? ` · ${range}` : ""} · ${count(r.sessions, "session")} · ${count(r.runs, "run")}` +
       (v.platforms.length > 0 ? ` · ${v.platforms.join(", ")}` : "") +
       (v.platformFilter ? dim(` (only ${v.platformFilter})`) : ""),
   );
@@ -54,7 +56,12 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
   }
   if (v.lead) out.push(bold(v.lead));
   out.push(
-    [...v.tiles.filter((t) => t.label !== "flow runs").map((t) => (t.failure ? red(`${t.value} ${t.label}`) : `${t.value} ${t.label}`)), ...(v.minor ? [v.minor] : [])].join(" · "),
+    [
+      ...v.tiles
+        .filter((t) => !t.label.startsWith("flow run"))
+        .map((t) => (t.tone === "red" ? red(`${t.value} ${t.label}`) : t.tone === "amber" ? yellow(`${t.value} ${t.label}`) : `${t.value} ${t.label}`)),
+      ...(v.minor ? [v.minor] : []),
+    ].join(" · "),
   );
   if (r.retentionWarning) out.push(yellow(r.retentionWarning));
 
@@ -65,7 +72,7 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
       out.push(s.active ? head : dim(head));
       const classes = s.classes.map((x) => (s.classes.length > 1 ? `${x.class} ×${x.count}` : x.class)).join(", ");
       const flows = s.flows.length === 1 ? safe(s.flows[0]!) : `${s.flows.length} flows`;
-      const second = [classes, s.status, flows, `sessions ${ranges(s.sessions)}`, ...(s.message ? [safe(s.message)] : [])].join(" · ");
+      const second = [classes, s.status, flows, `${s.sessions.length === 1 ? "session" : "sessions"} ${ranges(s.sessions)}`, ...(s.message ? [safe(s.message)] : [])].join(" · ");
       out.push(dim(`                  ${cut(second, 100)}`));
       if (o.verbose) {
         const e = s.evidence;
@@ -98,7 +105,7 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
     ].filter((x): x is string => x !== null);
     if (rest.length > 0) out.push(dim(`    ${rest.join(" · ")}`));
   } else if (passing > 0) {
-    out.push("", dim(`All ${passing} flows passed every run.`));
+    out.push("", dim(passing === 1 ? "The flow passed every run." : `All ${passing} flows passed every run.`));
   }
 
   if (v.hotspots.length > 0) {
@@ -109,12 +116,15 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
   }
 
   if (v.ambiguous.length > 0) {
-    out.push("", yellow(`${v.ambiguous.length} runs have an ambiguous identity (same name and file name in one session): shown in the HTML report per session only.`));
+    out.push(yellow(`${v.ambiguous.length} runs have an ambiguous identity (same name and file name in one session): shown in the HTML report per session only.`));
   }
   if (v.notices.length > 0) {
-    out.push("", bold("Notes"));
-    for (const n of v.notices.slice(0, o.verbose ? undefined : 3)) out.push(`  ${safe(n)}`);
-    if (!o.verbose && v.notices.length > 3) out.push(dim(`  + ${v.notices.length - 3} more (--verbose)`));
+    if (o.verbose) {
+      out.push("", bold("Notes"));
+      for (const n of v.notices) out.push(`  ${safe(n)}`);
+    } else {
+      out.push(dim(`${v.notices.length === 1 ? "1 note" : `${v.notices.length} notes`} (incomplete sessions, skipped folders, tolerated oddities): --verbose or the HTML report.`));
+    }
   }
   return out.join("\n") + "\n";
 }

@@ -102,23 +102,37 @@ function health(execs: Exec[]): HealthResult {
       changedWithBuild: null,
     };
   }
-  // Every run has a build id and each comparable group has one outcome: the outcome changed with the build.
-  // Builds in order of their first run; "since" is the first build of the final stretch with the latest outcome.
-  const builds: { build: string; outcome: "passed" | "failed"; runs: number }[] = [];
+  // Every run has a build id and no group shows both outcomes. "Changed with build" needs more:
+  // at least two builds, one outcome per build (across devices too), and builds in contiguous
+  // blocks of sessions (a build that comes back after another makes the order ambiguous).
+  const blocks: { build: string; outcome: "passed" | "failed"; runs: number }[] = [];
+  let consistent = true;
   for (const e of execs) {
     const id = e.run.runMeta!.buildId!;
-    const last = builds.find((b) => b.build === id);
-    if (last) last.runs++;
-    else builds.push({ build: id, outcome: e.flow.outcome, runs: 1 });
+    const last = blocks[blocks.length - 1];
+    if (last && last.build === id) {
+      if (last.outcome !== e.flow.outcome) consistent = false;
+      last.runs++;
+    } else {
+      if (blocks.some((x) => x.build === id)) consistent = false;
+      blocks.push({ build: id, outcome: e.flow.outcome, runs: 1 });
+    }
   }
-  const latest = builds[builds.length - 1]!.outcome;
-  let since = builds.length - 1;
-  while (since > 0 && builds[since - 1]!.outcome === latest) since--;
+  if (!consistent || blocks.length < 2) {
+    return {
+      health: "mixed-outcomes",
+      evidence: `mixed outcomes across ${execs.length} runs; builds do not separate them (${blocks.map((x) => x.build).join(", ")})`,
+      changedWithBuild: null,
+    };
+  }
+  const latest = blocks[blocks.length - 1]!.outcome;
+  let since = blocks.length - 1;
+  while (since > 0 && blocks[since - 1]!.outcome === latest) since--;
   const word = latest === "failed" ? "failing" : "passing";
   return {
     health: "changed-with-build",
-    evidence: `${word} since build ${builds[since]!.build}: ${builds.map((b) => `${b.build} ${b.outcome} ${b.runs}/${b.runs}`).join(", ")}`,
-    changedWithBuild: { since: builds[since]!.build, outcome: latest },
+    evidence: `${word} since build ${blocks[since]!.build}: ${blocks.map((x) => `${x.build} ${x.outcome} ${x.runs}/${x.runs}`).join(", ")}`,
+    changedWithBuild: { since: blocks[since]!.build, outcome: latest },
   };
 }
 

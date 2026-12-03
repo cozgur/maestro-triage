@@ -4,7 +4,7 @@
 // Analysis makes no network calls.
 import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { analyze, load } from "./index.ts";
@@ -51,8 +51,9 @@ Options:
   --version           Print the version
   --help              Print this help
 
-Exit codes: 0 analysed (failures found or not), 1 nothing readable or an
-unsupported input, 2 bad usage.
+Exit codes: 0 analysed (failures found or not), 1 nothing analysed or an
+unsupported input, 2 bad usage (including an output inside an input folder),
+3 a report file could not be written.
 `;
 
 export const DEFAULT_HTML = "maestro-triage-report.html";
@@ -120,6 +121,8 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
     return { code: 2, stdout: "", stderr: `--platform must be android or ios, not ${JSON.stringify(platform)}\n` };
   }
 
+  if (o.html === "" || o.json === "") return { code: 2, stdout: "", stderr: `--html and --json need a file name ("-" for JSON on stdout)\n` };
+
   const usedDefault = parsed.positionals.length === 0;
   const inputs = usedDefault ? [defaultInput(runEnv.env, runEnv.home)] : parsed.positionals;
   const shown = inputs.map((i) => display(i, runEnv.home));
@@ -130,49 +133,89 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
       stderr: `No Maestro output at ${shown[0]}. Run \`maestro test\` first, or pass the folder you gave to --test-output-dir.\n`,
     };
   }
+  const roots = inputs.map(realOrResolved);
+
+  // Reports are never written into an input folder (input folders are only read).
+  const htmlPath = o.html ?? (usedDefault && !o["no-html"] ? DEFAULT_HTML : null);
+  const outputs = [o.html, o.json && o.json !== "-" ? o.json : undefined].filter((x): x is string => x !== undefined);
+  for (const out of outputs) {
+    if (insideAny(out, roots)) {
+      return { code: 2, stdout: "", stderr: `Refusing to write ${out}: it is inside an input folder, which maestro-triage only reads.\n` };
+    }
+  }
+  const defaultHtmlInsideInput = o.html === undefined && htmlPath !== null && insideAny(htmlPath, roots);
 
   const loaded: LoadResult = load(inputs, o.label ? { label: o.label } : {});
   const filtered: LoadResult =
-    platform === null ? loaded : { ...loaded, sessions: loaded.sessions.map((s) => ({ ...s, flows: s.flows.filter((f) => f.platform === platform) })).filter((s) => s.flows.length > 0) };
+    platform === null
+      ? loaded
+      : { ...loaded, sessions: loaded.sessions.map((s) => ({ ...s, flows: s.flows.filter((f) => f.platform === platform) })).filter((s) => s.flows.length > 0) };
   const analysis: Analysis = analyze(filtered);
   const view = buildView(filtered, analysis, { version: VERSION, inputs: shown, platformFilter: platform as Platform | null, defaultFolder: usedDefault }, {
     screenshots: !o["no-screenshots"],
     logs: !o["no-logs"],
   });
-
-  let stdout = "";
-  let stderr = "";
-  const roots = inputs.map((i) => {
-    try {
-      return realpathSync(i);
-    } catch {
-      return resolve(i);
-    }
-  });
-  const htmlPath = o.html ?? (usedDefault && !o["no-html"] ? DEFAULT_HTML : null);
-  let htmlLine = "";
-  if (htmlPath !== null && analysis.sessions.length > 0) {
-    const existed = existsSync(htmlPath);
-    writeFileSync(htmlPath, renderHtml(view, roots));
-    htmlLine = `HTML report: ${display(resolve(htmlPath), runEnv.home)}${existed ? " (replaced the existing file)" : ""}\n`;
+  view.notices = view.notices.map((n) => shortenHome(n, runEnv.home));
+  if (platform !== null && analysis.sessions.length === 0 && loaded.sessions.length > 0) {
+    view.notices.unshift(`no ${platform} runs; ${loaded.sessions.length} session(s) hold other platforms`);
   }
+
+  const lines: string[] = [];
+  let writeFailed = false;
+  const write = (path: string, content: string, label: string): void => {
+    try {
+      const existed = existsSync(path);
+      writeFileSync(path, content);
+      lines.push(`${label}: ${display(resolve(path), runEnv.home)}${existed ? " (replaced the existing file)" : ""}`);
+    } catch (err) {
+      writeFailed = true;
+      lines.push(`${label} not written: ${shortenHome((err as Error).message, runEnv.home)}`);
+    }
+  };
+  if (htmlPath !== null) {
+    if (analysis.sessions.length === 0) lines.push("HTML report not written: no sessions to report");
+    else if (defaultHtmlInsideInput) lines.push(`HTML report not written: ${DEFAULT_HTML} would land inside the input folder; use --html <file>`);
+    else write(htmlPath, renderHtml(view, roots), "HTML report");
+  }
+  let stdout = "";
   if (o.json) {
     // JSON carries paths only (no images, no log content), so --no-screenshots and --no-logs do not change it.
-    const json = renderJson(analysis, { version: VERSION, inputs: shown, platformFilter: platform as Platform | null, notices: view.notices });
-    if (o.json === "-") stdout += json;
-    else {
-      writeFileSync(o.json, json);
-      stderr += `JSON report: ${o.json}\n`;
-    }
+    const json = renderJson(analysis, { version: VERSION, inputs: shown, platformFilter: platform as Platform | null, notices: view.notices, range: view.range });
+    if (o.json === "-") stdout = json;
+    else write(o.json, json, "JSON report");
   }
-  if (o.json !== "-") {
-    const colour = runEnv.isTTY && !o["no-color"] && !runEnv.env["NO_COLOR"];
-    stdout = renderTerminal(view, { colour, verbose: Boolean(o.verbose) }) + (htmlLine ? `\n${htmlLine}` : "") + stdout;
-  } else {
-    stderr = htmlLine + stderr;
+
+  const code = writeFailed ? 3 : loaded.errors.length > 0 || analysis.sessions.length === 0 ? 1 : 0;
+  if (o.json === "-") {
+    // stdout is the JSON; everything else goes to stderr.
+    const problems = [...loaded.errors.map((e) => `error: ${shortenHome(e, runEnv.home)}`), ...(analysis.sessions.length === 0 ? ["no sessions analysed"] : [])];
+    return { code, stdout, stderr: [...problems, ...lines].map((l) => `${l}\n`).join("") };
   }
-  const code = loaded.errors.length > 0 || (analysis.sessions.length === 0 && loaded.incomplete.length === 0) ? 1 : 0;
-  return { code, stdout, stderr };
+  const colour = runEnv.isTTY && !o["no-color"] && !runEnv.env["NO_COLOR"];
+  stdout = renderTerminal(view, { colour, verbose: Boolean(o.verbose) }) + (lines.length > 0 ? `\n${lines.join("\n")}\n` : "");
+  return { code, stdout, stderr: "" };
+}
+
+function realOrResolved(path: string): string {
+  try {
+    return realpathSync(path);
+  } catch {
+    return resolve(path);
+  }
+}
+
+/** True when path (an output file, existing or not) would be inside one of the input roots. */
+function insideAny(path: string, roots: readonly string[]): boolean {
+  const dir = realOrResolved(dirname(resolve(path)));
+  const target = join(dir, basename(path));
+  return roots.some((r) => target === r || target.startsWith(`${r}/`));
+}
+
+/** Replaces the home folder (and its real path) with "~" in free text. */
+function shortenHome(text: string, home: string): string {
+  let out = text;
+  for (const h of new Set([realOrResolved(home), home])) if (h.length > 1) out = out.split(`${h}/`).join("~/");
+  return out;
 }
 
 // import.meta.main needs Node >= 22.18; compare paths instead (works through npm bin symlinks).

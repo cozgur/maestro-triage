@@ -22,7 +22,8 @@ What exists:
   `commands.json`, `run-meta.json`) into a run model
   ([docs/model.md](docs/model.md)).
 - Cross-run analysis on that model ([docs/analysis.md](docs/analysis.md)):
-  flow health (recovered on retry, flaky flow, mixed outcomes), failure
+  flow health (recovered on retry, flaky flow, changed with build, mixed
+  outcomes), failure
   signatures with status (new, recurring, resurfaced, inactive), failure
   classes,
   step hotspots, flow definition changes.
@@ -34,7 +35,6 @@ What exists:
 
 Planned:
 
-- npm package (`npx maestro-triage`).
 - A demo report and a GitHub Actions example.
 
 Supported Maestro versions will be the versions tested in CI, listed in
@@ -44,7 +44,8 @@ Android.
 
 ## Usage
 
-Node 22 or later:
+Node 22 or later. Until 0.0.1 is on npm, run it from a checkout with
+`npm ci && npm run build && node dist/src/cli.js` instead of `npx maestro-triage`.
 
 ```sh
 npx maestro-triage                          # reads ~/.maestro/tests, writes maestro-triage-report.html
@@ -58,7 +59,8 @@ replaces an existing file; `--no-html` skips it). Maestro
 deletes folders older than 14 days there, so for history across weeks keep
 `--test-output-dir` output from CI. Options: `--platform android|ios`,
 `--label <suite>`, `--no-screenshots`, `--no-logs`, `--no-color`,
-`--verbose`; see `--help`. Input folders are only read.
+`--verbose`; see `--help`. Input folders are only read: a report path inside
+an input folder is refused.
 
 JSON (`--json <file>`) carries the full analysis. **Its shape is unstable
 until 0.1.0.**

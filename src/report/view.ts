@@ -127,7 +127,7 @@ export interface ReportView {
     retentionWarning: string | null;
   };
   lead: string | null;
-  tiles: { label: string; value: string; failure: boolean }[];
+  tiles: { label: string; value: string; tone: "red" | "amber" | "none" }[];
   minor: string | null;
   grid: GridSession[];
   signatures: SignatureView[];
@@ -159,6 +159,25 @@ export const TERMS = [
   { term: "matched by name and file name", meaning: "runs are grouped across sessions by flow name and file name, not by path." },
 ];
 
+/**
+ * Artifact-derived text is shown, never interpreted: control characters (ESC,
+ * C0/C1) and bidi overrides/isolates (U+202A-202E, U+2066-2069, U+200E/200F)
+ * become "?" so they cannot drive a terminal or reorder the report's text.
+ */
+export function cleanText(text: string): string {
+  return text.replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "?");
+}
+
+/** Applies cleanText to every string in a view (keys are ours). */
+function cleanDeep<T>(value: T): T {
+  if (typeof value === "string") return cleanText(value) as T;
+  if (Array.isArray(value)) return value.map(cleanDeep) as T;
+  if (value !== null && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, cleanDeep(v)])) as T;
+  }
+  return value;
+}
+
 const BUILD_CHARS = 12;
 /** Long build ids are cut with an ellipsis; callers keep the full id in a title. */
 export function shortBuild(id: string): string {
@@ -178,10 +197,16 @@ function rangeText(from: string | null, to: string | null): string | null {
 
 /** True when the message only restates command and target (Maestro's standard wording). */
 export function messageIsRedundant(target: string, message: string): boolean {
-  const values = [...target.matchAll(/(?:text|id)="((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`) as string);
-  if (values.length === 0) return false;
-  const standard = /^(Element not found: |Assertion is false: )/.test(message);
-  return standard && values.every((v) => message.includes(v));
+  if (!/^(Element not found: |Assertion is false: )/.test(message)) return false;
+  const values: string[] = [];
+  for (const m of target.matchAll(/(?:text|id)="((?:[^"\\]|\\.)*)"/g)) {
+    try {
+      values.push(JSON.parse(`"${m[1]}"`) as string);
+    } catch {
+      return false;
+    }
+  }
+  return values.length > 0 && values.every((v) => message.includes(v));
 }
 
 function flowDetailShort(f: FlowHealth): string | null {
@@ -202,7 +227,8 @@ function flowLabel(f: FlowHealth): string {
     return `${f.changedWithBuild.outcome === "failed" ? "failing" : "passing"} since ${shortBuild(f.changedWithBuild.since)}`;
   }
   if (f.health === "mixed-outcomes") return "mixed outcomes";
-  return f.health === "passing" ? "passed every run" : "failed every run";
+  if (f.health === "passing") return f.recoveredOnRetry > 0 ? "passes with retries" : "passed every run";
+  return "failed every run";
 }
 
 /**
@@ -352,21 +378,23 @@ export function buildView(
     .sort((a, b) => b.ratePercent - a.ratePercent || b.failed - a.failed || (a.flow < b.flow ? -1 : 1));
 
   const t = analysis.totals;
-  const top = signatures.filter((s) => s.active).slice(0, 3);
+  // The top 3 active signatures, plus any tied with the third (no arbitrary cut).
+  const active = signatures.filter((s) => s.active);
+  const cut = active[2]?.count;
+  const top = active.filter((s, i) => i < 3 || s.count === cut);
   const topShare = top.reduce((n, s) => n + s.sharePercent, 0);
-  const lead =
-    top.length === 0
-      ? t.executions > 0
-        ? `All ${plural(t.executions, "run")} passed.`
-        : null
-      : `${top.length === 1 ? "This signature accounts" : `These ${top.length} signatures account`} for ${pct(topShare / 100)}% of failures.`;
+  let lead: string | null = null;
+  if (t.failed === 0) lead = t.executions > 0 ? `All ${plural(t.executions, "run")} passed.` : null;
+  else if (top.length === 0) lead = `No failure in the last 3 sessions; ${plural(t.failed, "earlier failure")} (inactive signatures).`;
+  else lead = `${top.length === 1 ? "This signature accounts" : `These ${top.length} signatures account`} for ${pct(topShare / 100)}% of failures.`;
   const flaky = analysis.flows.filter((f) => f.health === "flaky").length;
+  const tile = (n: number, one: string, many: string, tone: "red" | "amber" | "none") => ({ label: n === 1 ? one : many, value: String(n), tone });
   const tiles: ReportView["tiles"] = [
-    { label: "flow runs", value: String(t.executions), failure: false },
-    { label: "passed", value: t.executions === 0 ? "–" : `${pct(t.passed / t.executions)}%`, failure: false },
-    ...(t.failed > 0 ? [{ label: "failed", value: String(t.failed), failure: true }] : []),
-    ...(flaky > 0 ? [{ label: "flaky flows", value: String(flaky), failure: true }] : []),
-    ...(analysis.signatures.length > 0 ? [{ label: "signatures", value: String(analysis.signatures.length), failure: false }] : []),
+    tile(t.executions, "flow run", "flow runs", "none"),
+    ...(t.passed > 0 ? [{ label: "passed", value: `${pct(t.passed / t.executions)}%`, tone: "none" as const }] : []),
+    ...(t.failed > 0 ? [tile(t.failed, "failed", "failed", "red")] : []),
+    ...(flaky > 0 ? [tile(flaky, "flaky flow", "flaky flows", "amber")] : []),
+    ...(analysis.signatures.length > 0 ? [tile(analysis.signatures.length, "signature", "signatures", "none")] : []),
   ];
   const failingSince = new Map<string, number>();
   for (const f of analysis.flows) {
@@ -388,16 +416,18 @@ export function buildView(
 
   const notices: string[] = [
     ...load.errors.map((e) => `error: ${e}`),
-    ...load.incomplete.map((i) => `incomplete session ${i.id} (not counted): ${plural(i.reasons.length, "problem")}`),
+    ...load.incomplete.flatMap((i) => i.reasons.map((r) => `incomplete session ${i.id} (not counted): ${r}`)),
     ...load.duplicates.map((d) => `duplicate session ${d.id} analysed once`),
     ...load.skipped.filter((s) => !s.reason.startsWith("session log only")).map((s) => `skipped ${s.folder}: ${s.reason}`),
-  ];
+    ...load.sessions.flatMap((s) => s.notes.map((n) => `session ${s.id}: ${n}`)),
+    ...load.sessions.flatMap((s) => s.flows.flatMap((f) => f.notes.map((n) => `${f.folder}: ${n}`))),
+  ].map((n) => (options.logs ? n : n.replace(/\blogs\/[^\s:,]+/g, "a log file")));
   const logOnly = load.skipped.filter((s) => s.reason.startsWith("session log only")).length;
   if (logOnly > 0 && analysis.sessions.length === 0) {
     notices.push(`${logOnly} session folder(s) hold only maestro.log: the flows were written to --test-output-dir; pass that folder`);
   }
 
-  return {
+  return cleanDeep({
     tool: { name: "maestro-triage", version: meta.version },
     inputs: meta.inputs,
     platformFilter: meta.platformFilter,
@@ -414,5 +444,5 @@ export function buildView(
     ambiguous: analysis.ambiguous.map((a) => ({ flow: a.identity.flowName, session: a.session, folder: a.folder, outcome: a.outcome })),
     notices,
     terms: TERMS,
-  };
+  });
 }

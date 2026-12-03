@@ -40,11 +40,20 @@ function outputs(roots: string[], extra: string[] = []): { terminal: string; htm
 
 function forms(marker: string): string[] {
   const html = marker.replace(/[&<>"'`]/g, (ch) => `&#${ch.charCodeAt(0)};`);
-  return [marker, JSON.stringify(marker).slice(1, -1), maestroSlug(marker), html, Buffer.from(marker).toString("base64")];
+  return [marker, JSON.stringify(marker).slice(1, -1), maestroSlug(marker), html];
+}
+
+/** Every embedded data: URI, decoded: markers must not hide in image bytes either. */
+function embeddedBytes(html: string): string {
+  return [...html.matchAll(/data:[a-z/]+;base64,([A-Za-z0-9+/=]+)/g)].map((m) => Buffer.from(m[1]!, "base64").toString("latin1")).join("\n");
 }
 
 test("secret markers appear in no output: terminal, HTML, JSON (synthetic)", () => {
   const o = outputs([fixture("synthetic", "secrets")]);
+  assert.equal(o.code, 0);
+  assert.ok(o.html.length > 0 && o.json.length > 0 && o.terminal.length > 0);
+  const bytes = embeddedBytes(o.html);
+  for (const m of SYNTHETIC_MARKERS) assert.ok(!bytes.includes(m), `${m} in embedded image bytes`);
   for (const m of SYNTHETIC_MARKERS) {
     for (const f of forms(m)) {
       for (const [name, text] of Object.entries({ terminal: o.terminal, html: o.html, json: o.json })) {
@@ -57,6 +66,10 @@ test("secret markers appear in no output: terminal, HTML, JSON (synthetic)", () 
 test("secret markers appear in no output: terminal, HTML, JSON (real corpus)", () => {
   for (const c of ["android-api34-maestro-2.13.0", "android-api34-maestro-2.7.0"]) {
     const o = outputs([fixture("corpus", c, "test-output-dir")]);
+    assert.equal(o.code, 0);
+    assert.ok(o.html.length > 0 && o.json.length > 0);
+    assert.ok(embeddedBytes(o.html).length > 0, "screenshots are embedded");
+    for (const m of REAL_MARKERS) assert.ok(!embeddedBytes(o.html).includes(m), `${m} in embedded image bytes`);
     for (const m of REAL_MARKERS) {
       for (const f of forms(m)) {
         for (const [name, text] of Object.entries({ terminal: o.terminal, html: o.html, json: o.json })) {
@@ -82,7 +95,7 @@ test("HTML escapes artifact text, has no script and a strict CSP; the terminal g
     assert.ok(!o.html.includes("<img src=x"));
     assert.ok(!/<script/i.test(o.html));
     assert.ok(o.html.includes("&#60;img src=x onerror=alert(1)&#62;"));
-    assert.match(o.html, /Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"/);
+    assert.match(o.html, /Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"/);
     assert.ok(!o.terminal.includes("\u001b"), "no escape character reaches the terminal");
   } finally {
     t.done();
@@ -109,7 +122,7 @@ test("zero arguments read ~/.maestro/tests (or $XDG_STATE_HOME/maestro/tests) an
     assert.match(again.stdout, /maestro-triage-report\.html \(replaced the existing file\)/);
     rmSync(join(work, "maestro-triage-report.html"));
     const none = run(["--no-html"], { env: {}, home: t.dir, isTTY: false });
-    assert.ok(!none.stdout.includes("HTML report"));
+    assert.ok(!none.stdout.includes("HTML report:"));
     assert.throws(() => readFileSync(join(work, "maestro-triage-report.html")));
 
     const xdg = join(t.dir, "state");
@@ -162,7 +175,8 @@ test("the report wording follows the brief", () => {
   const o = outputs([fixture("corpus", "android-api34-maestro-2.13.0", "test-output-dir")]);
   assert.match(o.html, /3 failures share this signature/);
   for (const text of [o.terminal, o.html]) {
-    assert.match(text, /These 3 signatures account for 75% of failures/);
+    // Four signatures tie at 3 failures each, so all four are named (no arbitrary cut).
+    assert.match(text, /These 4 signatures account for 100% of failures/);
     assert.match(text, /matched (across sessions )?by name and file name/);
     assert.match(text, /Failure signatures/);
     assert.ok(!text.includes("Recurring failure signatures"));
