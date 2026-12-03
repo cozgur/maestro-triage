@@ -1,0 +1,7 @@
+# Expected: fails. Seeded failure: the screen is right, the assertion is wrong.
+appId: com.apple.Preferences
+name: ios-wrong-assertion
+---
+- launchApp
+- assertVisible: "General"
+- assertNotVisible: "General"

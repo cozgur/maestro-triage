@@ -1,0 +1,6 @@
+# Expected: passes.
+appId: com.apple.Preferences
+name: ios-settings-opens
+---
+- launchApp
+- assertVisible: "General"

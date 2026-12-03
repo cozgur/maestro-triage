@@ -1,0 +1,9 @@
+{
+  "$comment": "Expected outcome per flow file (MAESTRO_FILENAME) in every iOS corpus session. Used by scripts/ci/check-corpus.ts.",
+  "outcomes": {
+    "settings-opens": "passed",
+    "wrong-selector": "failed",
+    "wrong-assertion": "failed",
+    "passes-on-retry": "passedOnRetry"
+  }
+}

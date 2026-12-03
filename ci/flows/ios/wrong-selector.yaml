@@ -1,0 +1,6 @@
+# Expected: fails. Seeded failure: a selector that matches nothing.
+appId: com.apple.Preferences
+name: ios-wrong-selector
+---
+- launchApp
+- tapOn: "Seeded missing element"

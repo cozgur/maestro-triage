@@ -1,0 +1,12 @@
+# Expected: passes after one retry (deterministic, see ci/flows/corpus/passes-on-retry.yaml).
+appId: com.apple.Preferences
+name: ios-passes-on-retry
+---
+- launchApp
+- evalScript: ${output.attempts = 0}
+- retry:
+    maxRetries: 2
+    commands:
+      - evalScript: ${output.attempts = output.attempts + 1}
+      - assertTrue: ${output.attempts >= 2}
+      - assertVisible: "General"

@@ -1,0 +1,77 @@
+# iOS corpus (CP3 prerequisite): real Maestro output from an iOS simulator on
+# a macOS runner, against the system Settings app.
+name: ios
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ci/flows/ios/**
+      - scripts/ci/run-ios.sh
+      - .github/workflows/ios.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MAESTRO_CLI_NO_ANALYTICS: "1"
+  MAESTRO_DISABLE_UPDATE_CHECK: "true"
+  MAESTRO_VERSION: "2.13.0"
+  MAESTRO_ZIP_SHA256: "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff"
+  SIM_NAME: "iPhone 16"
+  SIM_RUNTIME: "com.apple.CoreSimulator.SimRuntime.iOS-18-5"
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install Maestro (pinned, checksum verified)
+        run: |
+          curl --fail --location --silent --show-error \
+            -o "$RUNNER_TEMP/maestro.zip" \
+            "https://github.com/mobile-dev-inc/Maestro/releases/download/cli-${MAESTRO_VERSION}/maestro.zip"
+          echo "${MAESTRO_ZIP_SHA256}  $RUNNER_TEMP/maestro.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/maestro-dist"
+          mkdir -p "$HOME/.maestro"
+          cp -R "$RUNNER_TEMP/maestro-dist/maestro/." "$HOME/.maestro/"
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Boot simulator
+        run: |
+          xcodebuild -version
+          udid=$(xcrun simctl list devices available -j | python3 -c 'import json,sys,os; d=json.load(sys.stdin)["devices"].get(os.environ["SIM_RUNTIME"], []); print(next(x["udid"] for x in d if x["name"]==os.environ["SIM_NAME"]))')
+          echo "SIM_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+
+      - name: Run iOS corpus flows
+        env:
+          MAESTRO_OUT: ${{ runner.temp }}/maestro-output
+          RUNS: "3"
+        run: bash scripts/ci/run-ios.sh
+
+      - name: Check corpus
+        run: node scripts/ci/check-corpus.ts "$RUNNER_TEMP/maestro-output" ci/flows/ios/expected.json --runs 3
+
+      - name: Upload iOS corpus (--test-output-dir)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: corpus-ios-maestro-2.13.0
+          path: ${{ runner.temp }}/maestro-output
+          if-no-files-found: error
