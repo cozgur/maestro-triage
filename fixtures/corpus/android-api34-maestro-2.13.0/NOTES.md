@@ -8,7 +8,7 @@ Sources:
 
 - CI artifact `corpus-android-maestro-2.13.0` (zip), digest `sha256:19be0f18dc123030c7638550db92bcb68923d0bc163f5c8dc8956c40db5c0cbf`
 - CI artifact `corpus-android-maestro-2.13.0-session-logs` (zip), digest `sha256:2bd03c8d10de058913140f8f6f16c429e7a5dbef9855b73a284b5f1cda7cde6a`
-- The untrimmed corpus is to be attached to the `cp1` GitHub release when CP1 is tagged.
+- Untrimmed corpus as a release asset of the `cp1` GitHub release: `corpus-android-api34-maestro-2.13.0-full.tar.gz`, SHA-256 `cf604c895f3e4138d96aa5084bfb55e0973fec88a10eb4090f2410df17d2bca4`
 
 ## Integrity
 
