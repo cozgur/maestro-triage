@@ -1,0 +1,14 @@
+# Expected: passes, with WARNED steps. A `repeat` loop whose body repeats the
+# same commands and has an optional step that fails every time. This must not
+# be reported as a retry.
+appId: com.android.settings
+name: repeat-loop
+---
+- launchApp
+- repeat:
+    times: 2
+    commands:
+      - assertVisible: "Network & internet"
+      - assertVisible:
+          text: "Seeded optional miss"
+          optional: true

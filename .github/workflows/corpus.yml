@@ -17,15 +17,28 @@ permissions:
   contents: read
 
 env:
-  MAESTRO_VERSION: "2.13.0"
-  MAESTRO_ZIP_SHA256: "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff"
   MAESTRO_CLI_NO_ANALYTICS: "1"
   MAESTRO_DISABLE_UPDATE_CHECK: "true"
+  # Fake secrets planted for the secret-marker test (see secret-input.yaml).
+  # MAESTRO_* shell variables are injected into flows by Maestro.
+  MAESTRO_PLANTED_TOKEN: "mt-planted-token-41d2e8"
+  SECRET_MARKER: "mt-secret-marker-7f3a9c"
 
 jobs:
   android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        maestro:
+          - version: "2.13.0"
+            sha256: "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff"
+          - version: "2.7.0"
+            sha256: "a4ccab6b604617e7aef6db4f885666056eabe5cfa32befaa3bc994041b8fcbb5"
+    env:
+      MAESTRO_VERSION: ${{ matrix.maestro.version }}
+      MAESTRO_ZIP_SHA256: ${{ matrix.maestro.sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,7 +89,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: corpus-android-maestro-2.13.0
+          name: corpus-android-maestro-${{ matrix.maestro.version }}
           path: ${{ runner.temp }}/maestro-output
           if-no-files-found: error
 
@@ -84,6 +97,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: corpus-android-maestro-2.13.0-session-logs
+          name: corpus-android-maestro-${{ matrix.maestro.version }}-session-logs
           path: ~/.maestro/tests
           if-no-files-found: error

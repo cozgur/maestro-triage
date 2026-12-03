@@ -1,0 +1,10 @@
+# Expected: fails. A retry block that fails on every attempt, to record the
+# retryCommand status when retries run out.
+appId: com.android.settings
+name: retry-exhausted
+---
+- launchApp
+- retry:
+    maxRetries: 1
+    commands:
+      - assertVisible: "Seeded retry miss"

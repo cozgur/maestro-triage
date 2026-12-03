@@ -1,0 +1,5 @@
+# Expected: passes. No `name:`, so the flow folder is named after the file.
+appId: com.android.settings
+---
+- launchApp
+- assertVisible: "Network & internet"

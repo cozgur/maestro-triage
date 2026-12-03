@@ -1,0 +1,7 @@
+# Expected: passes. Calls a subflow, to record how nesting (depth) and
+# MAESTRO_FILENAME look inside a nested flow.
+appId: com.android.settings
+name: nested-runflow
+---
+- launchApp
+- runFlow: subflows/check-home.yaml

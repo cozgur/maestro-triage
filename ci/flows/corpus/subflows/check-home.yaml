@@ -1,0 +1,5 @@
+# Subflow used by nested-runflow.yaml. Not run on its own (Maestro runs only
+# top-level flow files of the workspace).
+appId: com.android.settings
+---
+- assertVisible: "Network & internet"

@@ -22,4 +22,4 @@ jobs:
       - run: node --version
       - run: npm test
       - name: Check committed corpus
-        run: node scripts/ci/check-corpus.ts fixtures/corpus/android-api34-maestro-2.13.0/test-output-dir ci/flows/corpus/expected.json --runs 3
+        run: node scripts/ci/check-corpus.ts fixtures/corpus/android-api34-maestro-2.13.0/test-output-dir fixtures/corpus/android-api34-maestro-2.13.0/expected.json --runs 3

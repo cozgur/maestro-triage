@@ -63,6 +63,7 @@ for (const session of sessions) {
   const seen: string[] = [];
   for (const flow of readdirSync(join(root, session)).sort()) {
     const dir = join(root, session, flow);
+    if (!statSync(dir).isDirectory()) continue; // e.g. run-meta.json
     const id = `${session}/${flow}`;
     if (!existsSync(join(dir, "manifest.json")) || !existsSync(join(dir, "commands.json"))) {
       problems.push(`${id}: missing manifest.json or commands.json`);
