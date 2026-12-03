@@ -17,7 +17,8 @@ What exists:
 - [docs/brief.md](docs/brief.md): scope and design rules.
 - [docs/facts.md](docs/facts.md): what Maestro's output contains, checked
   against Maestro's source code and real output.
-- A CI job that runs Maestro on an Android emulator and keeps the output.
+- A CI job that runs Maestro on an Android emulator and keeps the output as a
+  fixture corpus.
 
 Planned:
 
@@ -27,8 +28,8 @@ Planned:
 - `npx maestro-triage` with no arguments reads `~/.maestro/tests`.
 
 Supported Maestro versions will be the versions tested in CI, listed in
-[docs/facts.md](docs/facts.md). Today: Android not yet verified, iOS
-untested.
+[docs/facts.md](docs/facts.md). Today: output format checked for Maestro
+2.13.0 on Android; iOS untested.
 
 ## Privacy
 
