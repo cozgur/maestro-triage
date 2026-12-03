@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Entry point. CP0 skeleton: only --version and --help exist.
+// Entry point. Only --version and --help exist so far.
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const VERSION = "0.0.0";
 
@@ -18,7 +20,9 @@ export function run(args: readonly string[]): { code: number; stdout: string } {
   return { code: 2, stdout: `Unknown arguments: ${args.join(" ")}\n${HELP}` };
 }
 
-if (import.meta.main) {
+// import.meta.main needs Node >= 22.18; compare paths instead (works through npm bin symlinks).
+const invokedPath = process.argv[1] ? realpathSync(process.argv[1]) : "";
+if (invokedPath === realpathSync(fileURLToPath(import.meta.url))) {
   const result = run(process.argv.slice(2));
   process.stdout.write(result.stdout);
   process.exitCode = result.code;

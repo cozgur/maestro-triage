@@ -12,14 +12,25 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Supported range is Node >= 22 (package.json engines); .nvmrc pins the dev version.
+        node: ["22.23.5", "24.23.0", "26.14.0"]
+    name: test (Node ${{ matrix.node }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: .nvmrc
+          node-version: ${{ matrix.node }}
       - run: node --version
+      - run: npm ci
+      - run: npm run typecheck
       - run: npm test
-      - name: Check committed corpus
-        run: node scripts/ci/check-corpus.ts fixtures/corpus/android-api34-maestro-2.13.0/test-output-dir fixtures/corpus/android-api34-maestro-2.13.0/expected.json --runs 3
+      - name: Check committed corpora
+        run: |
+          for c in fixtures/corpus/*/; do
+            node scripts/ci/check-corpus.ts "${c}test-output-dir" "${c}expected.json" --runs 3
+          done

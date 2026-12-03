@@ -4,7 +4,9 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { run } from "../src/cli.ts";
 
-const cliPath = fileURLToPath(new URL("../src/cli.ts", import.meta.url));
+// Runs from test/ (.ts) or dist/test/ (.js).
+const ext = import.meta.url.endsWith(".ts") ? "ts" : "js";
+const cliPath = fileURLToPath(new URL(`../src/cli.${ext}`, import.meta.url));
 
 test("--version prints the version", () => {
   assert.deepEqual(run(["--version"]), { code: 0, stdout: "0.0.0\n" });

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "commit": "0123abc",
+  "branch": "main",
+  "buildId": "42",
+  "suiteLabel": "synthetic-suite",
+  "platform": "ios",
+  "deviceModel": "iPhone 15",
+  "osVersion": "17.2"
+}

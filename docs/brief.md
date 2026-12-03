@@ -1,9 +1,10 @@
-# maestro-triage: brief (v1.3)
+# maestro-triage: brief (v1.4)
 
 v1 plus the CP0 decisions (name, repo, publishing), the v1.1 amendments and
 the v1.2 fact-driven corrections (flow identity, platform and device,
 wording, tested versions) and the v1.3 CP0 decisions (identity with
-MAESTRO_FILENAME, corpus storage).
+MAESTRO_FILENAME, corpus storage) and the v1.4 CP1 decisions (secrets,
+retry inference, robustness, compatibility).
 
 ## Goal
 An open-source, local-first CLI that reads Maestro test output folders from
@@ -69,8 +70,25 @@ If a fact fails, stop and report before building on it.
 ## Design rules
 - Read-only on input folders. Never modify or delete user artifacts.
 - Parse through manifest.json. Unknown schema version → clear error, no guess.
-- Path safety (CP1): every manifest relativePath must resolve inside its flow
-  folder; otherwise reject the entry.
+- Path safety (CP1): every manifest relativePath and commands.json artifact
+  path must resolve inside its flow folder, also after resolving symlinks;
+  otherwise reject the entry.
+- Secrets (CP1): env values are dropped at ingestion; only allowlisted keys
+  (MAESTRO_FILENAME) reach the model. inputText values are redacted by
+  default (an explicit flag may show them later). All other env values and
+  typed text are scrubbed from every kept string; an artifact path that
+  contains one is dropped. A test plants marker secrets in env and inputText
+  and asserts they appear nowhere in the model or any output.
+- Retry (CP1): "recovered on retry" is inferred from command order and
+  labelled as inferred. It is claimed only when the retry block splits into
+  attempts that replay its declared children, a failed attempt is followed
+  by a restart, and the last attempt passes. A `repeat` loop is never a
+  retry.
+- Robustness (CP1): duplicate sessions are analysed once; incomplete
+  sessions (a flow without manifest.json, unreadable or unfinished
+  commands.json) are listed separately and never counted as pass or fail; a
+  size mismatch between manifest and file is tolerated and noted.
+  Adversarial fixtures are hand-built and marked synthetic.
 - Flow identity (CP1): identity = flow name + MAESTRO_FILENAME (the flow
   file's base name, from commands.json) + platform. Every output that
   aggregates across sessions says "matched by name and file name". An
@@ -120,7 +138,8 @@ If a fact fails, stop and report before building on it.
   and log excerpts may contain personal data: limit excerpt size, provide
   --no-screenshots and --no-logs, and warn in the README before sharing.
 - TypeScript, ESM, pinned Node, Node built-in test runner, minimal runtime
-  dependencies. MIT. README states the project is not affiliated with
+  dependencies. The published package ships compiled JavaScript, engines
+  Node >= 22; CI tests Node 22, 24 and 26. MIT. README states the project is not affiliated with
   mobile.dev.
 
 ## Fixture corpus

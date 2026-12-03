@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cozgur/maestro-triage/blob/main/schemas/run-meta.v1.schema.json",
+  "title": "maestro-triage run-meta.json (v1)",
+  "description": "Optional facts about one Maestro session that Maestro's own output does not record. CI writes it into the session folder (<test-output-dir>/<session>/run-meta.json). Every field except version is optional.",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": true,
+  "properties": {
+    "version": { "const": 1 },
+    "commit": { "type": "string", "minLength": 1, "description": "VCS commit of the app or test code under test." },
+    "branch": { "type": "string", "minLength": 1 },
+    "buildId": { "type": "string", "minLength": 1, "description": "Identifies the app build. Flaky claims compare runs of the same build." },
+    "suiteLabel": { "type": "string", "minLength": 1, "description": "Namespaces flow identities, e.g. per app or workspace." },
+    "platform": { "enum": ["android", "ios"], "description": "Used only when the bundle has no device log." },
+    "deviceModel": { "type": "string", "minLength": 1 },
+    "osVersion": { "type": "string", "minLength": 1 }
+  }
+}
