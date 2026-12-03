@@ -1,0 +1,2 @@
+# Fixtures are real tool output: never normalize line endings.
+fixtures/** -text

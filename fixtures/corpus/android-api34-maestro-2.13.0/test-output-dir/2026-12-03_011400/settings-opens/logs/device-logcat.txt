@@ -1,0 +1,400 @@
+--------- beginning of main
+12-03 01:15:19.572 I/.android.gms.ui( 6771): Background concurrent copying GC freed 64655(3617KB) AllocSpace objects, 24(496KB) LOS objects, 49% free, 5140KB/10MB, paused 97us,27us total 188.101ms
+12-03 01:15:19.835 I/InputReader(  519): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-03 01:15:19.838 I/PermissionControllerServiceImpl(  836): Updating user sensitive for uid 10131
+12-03 01:15:19.843 D/CarrierSvcBindHelper( 1046): onPackageModified: com.google.android.gms
+12-03 01:15:19.844 D/CarrierSvcBindHelper( 1046): No carrier app for: 0
+12-03 01:15:19.845 D/StylusManager(  834): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-03 01:15:19.854 D/StylusManager(  834): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-03 01:15:19.867 V/MediaPlayerList( 1022): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-03 01:15:19.874 V/MediaPlayerList( 1022): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-03 01:15:19.875 I/RoleService(  519): Granting default roles...
+12-03 01:15:19.883 D/ControlsListingControllerImpl(  834): ServiceConfig reloaded, count: 0
+12-03 01:15:19.894 D/StylusManager(  834): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-03 01:15:19.899 E/RoleControllerServiceImpl(  836): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-03 01:15:19.904 I/Role    (  836): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-03 01:15:19.905 E/RoleControllerServiceImpl(  836): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-03 01:15:19.918 W/Role    (  836): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-03 01:15:19.920 D/ImsResolver( 1046): maybeAddedImsService, packageName: com.google.android.gms
+12-03 01:15:19.922 D/StylusManager(  834): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-03 01:15:19.924 D/StylusManager(  834): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-03 01:15:19.935 D/StylusManager(  834): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-03 01:15:19.936 D/StylusManager(  834): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+--------- beginning of system
+12-03 01:15:19.948 I/CredManSysServiceImpl(  519): CredentialManagerServiceImpl constructed for: com.google.android.gms/.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-03 01:15:19.948 I/CredManSysServiceImpl(  519): newServiceInfoLocked, mInfo null, com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-03 01:15:19.966 I/AiAiEcho( 1556): AppFetcherImpl onPackageChanged com.google.android.gms.
+12-03 01:15:19.968 I/AiAiEcho( 1556): AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-03 01:15:19.968 I/AiAiEcho( 1556): AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-03 01:15:19.976 D/StylusManager(  834): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-03 01:15:19.984 D/StylusManager(  834): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-03 01:15:19.990 W/IndexDataConverter( 5672): Skipping null deep link for raw indexable com.android.settings/Google
+12-03 01:15:19.998 I/system_server(  519): Background young concurrent copying GC freed 641824(19MB) AllocSpace objects, 27(728KB) LOS objects, 30% free, 36MB/52MB, paused 1.012ms,59us total 168.655ms
+12-03 01:15:20.007 D/ActivityManager(  519): freezing 2226 com.google.android.apps.wallpaper
+12-03 01:15:20.013 D/StylusManager(  834): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-03 01:15:20.026 D/StylusManager(  834): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-03 01:15:20.063 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.android.cellbroadcastreceiver"
+12-03 01:15:20.104 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.android.emergency"
+12-03 01:15:20.107 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.android.healthconnect.controller"
+12-03 01:15:20.108 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.android.permissioncontroller"
+12-03 01:15:20.113 I/Icing   ( 6630): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-03 01:15:20.114 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.android.permissioncontroller.role"
+12-03 01:15:20.118 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.android.permissioncontroller.safetycenter"
+12-03 01:15:20.120 W/JobScheduler(  519): Job didn't exist in JobStore: d028f1f #u0a154/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-03 01:15:20.122 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.android.settings"
+12-03 01:15:20.154 I/Icing   ( 6630): Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-03 01:15:20.154 I/Icing   ( 6630): Indexing com.google.android.gms-apps from com.google.android.gms
+12-03 01:15:20.167 I/Icing   ( 6630): Indexing done com.google.android.gms-apps
+12-03 01:15:20.182 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.android.traceur"
+12-03 01:15:20.185 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.apps.gsa.opa.AssistantSettingsProvider"
+12-03 01:15:20.191 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.apps.messaging.settings.search"
+12-03 01:15:20.201 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.apps.nexuslauncher"
+12-03 01:15:20.201 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.apps.wellbeing"
+12-03 01:15:20.202 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.gms"
+12-03 01:15:20.203 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.gms.accountsettings.content"
+12-03 01:15:20.203 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.inputmethod.latin"
+12-03 01:15:20.209 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.marvin.talkback.preference.search.TalkBackSearchIndexablesProvider"
+12-03 01:15:20.210 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.settings.intelligence.provider.search"
+12-03 01:15:20.210 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.settings.intelligence.routines.impl"
+12-03 01:15:20.244 W/SQLiteLog( 5672): (28) double-quoted string literal: "com.google.android.settings.intelligence.smartringer.impl"
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.257 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.258 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.260 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.260 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.260 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.260 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.261 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.261 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.261 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.261 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.261 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.262 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.262 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.262 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.262 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.263 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.263 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.263 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.263 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.263 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.265 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.265 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.265 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.265 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.265 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.265 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.265 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.266 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.266 W/IndexDataConverter( 5672): Skipping index for null-key item IndexData.Builder {title: null,package: com.google.android.googlequicksearchbox}
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.301 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.302 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.303 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.304 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.304 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.304 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.305 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.305 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.305 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.305 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.305 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.305 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.306 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.306 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.306 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.306 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.306 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.306 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.307 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.308 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.317 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.317 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.317 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.318 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.318 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.318 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.318 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.318 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.318 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.321 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.321 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.322 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.322 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.322 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.322 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.322 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.327 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.328 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.328 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.328 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.329 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.329 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.329 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.330 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.330 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.333 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+12-03 01:15:20.333 E/gs.intelligence( 5672): No package ID ff found for resource ID 0xffffffff.
+[maestro-triage fixture: 5515 lines trimmed, see NOTES.md]
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIADAAMAMBIgACEQEDEQH/xAAaAAADAAMBAAAAAAAAAAAAAAAEBQYCAwcB/8QALxAAAgEDAwIEBQMFAAAAAAAAAQIDBAURABIhBjETIkFhUXGBkaEUM7EHFkKC0f/EABgBAAMBAQAAAAAAAAAAAAAAAAIDBAEF/8QAHhEAAgMAAgMBAAAAAAAAAAAAAQIAAxESMRMhUQT/2gAMAwEAAhEDEQA/AIRbQH3eTsQO3toGop6KnmMcsvnXhgFJx9tWdxgqf7eqZaRSZXMEaNyDl1QZ+51t6V6U6dqLYJrjJGSQVaV5wAG++AdMscINiKUNhI2SENnFRF4lOVkQ9mU50NcKJKCMPKvJ7DVt0xaJLV1nUWgky0k8DPGSM5xyD8+CM++vOsbTGLrSJtyI0aZl25yBnAx65PGl+Zc9QhUwfiZz6maGWURvhCRkY5yfhos0QA34411+xX23pa3K2mrzEF3KtOpJDZAI57cHUVf6RIblVrBC8UTSGRYnGCm7zYx9e2tqs5HCId9QRQQYz/pq0VbYLlTuihjOjqMkjep3A89jlR+NH9IU9sf9bbqin2wsY1YyTEMGXJ4IHBy3xHpqa/p/SUTLOK2gp6tiRsMsYYrgkYGRxnv9tUVHS1NX1HVGzRwU9OEElVUVEY2wjbncHPYEaK5NrOdxf5rAtuHqXtqtFDJcVqIYWSSnpgkeTnapZvrng6S9dUsdJRvVqyLVBNq8+bZuUk49iPzrdYOubaPFobfmoEOAk8h2mdvUhe+O2PXGobq66VdbeVrpTuki4CZwpX1X5a5qIxbiZa7DeYjjpmumnuE10MrCAwrHKDjZhec5x35ProXqlFVpqxyjtJIAqg849PwNGz0HT1Ba7dc7PQyzi6yNSO/ieWEujDLA5wwbA49+e2oWSpkSIq0THZw6t3QjgjHsdXVpxJMRc5txREks9TW1CW+jBUSyCNY0b9x2OACfUZOMdvnp5frrcqdqzpaiuf6uj8VPECYUZVQvhKc/trgDHqR89Txu1QtVDUxGCKSlOYdiAYY/5e5GAfprC33Srty4pJdhyTnYpOSuCckZ7e+qX+CToMHuExvNQTgODHMmCDkEg6Oe8VlfMxrKhpmx5S2AB7ADgaQVNW09QGZY1J7+GgQE/Ieut1PLgk+x/g6UEG6e4wscyU9JdJYaCoo1ZjSzssm0HBjkU8MPgcZU+x9hrK6VIqbhPUKQHqk8RwoxibHnP+xG/wCup6GoKs3PlcZ+TD/o/jWTVTIEctwsgzg+nGtI2YrFTon/2Q==,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=trinity netflix series,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=trinity netflix series searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 1c3e8a61-bc3b-44a5-8ccb-39d23565ccb5
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=sucralose human dna damage study,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=sucralose human dna damage study searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 944142d2-1391-4fec-bad7-35306d6dd1c1
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=xbox achievement stacking policy,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=xbox achievement stacking policy searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: f16ba868-62c2-40eb-90a5-6f6b8c81792d
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=alexander the great tomb,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=alexander the great tomb searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: dcf28a9d-748e-47e3-8409-8201dd6f46ba
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=jeopardy today,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=jeopardy today searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 5f59c921-8a7e-4fb3-8268-d7c9253eb66f
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=aurora forecast thursday friday us,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=aurora forecast thursday friday us searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: af2be87e-5036-4472-baf0-beae2ade834d
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=mlb baseball lockout,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=mlb baseball lockout searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 42bd5ef6-8684-4ae7-97d9-d9f569a5650c
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=westlothiana lizziae fossil new analysis,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=westlothiana lizziae fossil new analysis searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: a38dedee-e7b8-497d-a1ba-f6c18bcbcef4
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=revolve the body,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=revolve the body searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e1cfac47-ce07-4e3c-9c37-e5c9d7f8ad80
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=georgia agriculture commissioner,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=georgia agriculture commissioner searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 8d7f8762-f1ee-43a9-8a34-636cbcbdce2f
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=social security benefits,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=social security benefits searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: fe8b8ead-5d46-48ad-9f4b-eed9b1f145c9
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ios 27.3 beta 3,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=ios 27.3 beta 3 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 1c6a77b8-ab1f-4cdc-a8aa-2b1b5611dda0
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAcCAMAAAAQssz4AAAA/FBMVEX///+qAAAAAACpAACuAACBAAClAACkqanm5ubd3d3Z2dnCwsLT09O8pmW7o2Obm5v09PTu7u7Ly8uWAAB1AACCOjq2nV+cAABMAACNAAAuAABGAACtRyttAAB8AACUlJSxqamuWje3vLy0tLRZY2N8bDpYWVsABhIQFR0uLzEuKw1mXDSIe0qegU+uf023fEu2b0Q8PT9KQyazjlayOiO1ZT0gICCuKRl5FhZ7ICB1aUBXTS9wcHAeJycaAABLSUmAiYmejFUhHBGkgoJgHh5JJCR+cXGlmJhkQ0M6Mh6HS0tRPj5BT082AABhAAARERF0REQXCwA6LwBYSyD7ECyfAAACo0lEQVQ4jX1UbVvaQBDMbY6EvEOI0SAYk1BaTCRBRKhQEVultKKt/v//0r1cgkJp5wM82czs7uztRRD2oFZVVFWp1va926VqfvcjbPCp69v/kVWtHsBZnJz30wyR9s+T+AxgYNX30rUBwEUyzFqE5iDs/3LUT6YAXftv+hVA7GZjQknDmRwcfHa8huNMGoRII/caoKdv87sAUzfDpNJkqfBQnWXtYSFCAjcGmL2jK+gvGY5FQhoWPlpfbprz2zwlFxDSXwA8b6zoyF/0RfbCZ8/QkCTp0DmK3gRi5t4BVIvhIN/lfI+HFF3XtejrN2geFwKmeAbgI0a7icvDh9vWVKfko4J1NWfRCKdptHiUTtQtRb39phgbOF+NF1i4YhGlJ/e3cqgh7Fx6KxGRgRYlupgEHZhZyX9YesRzZpaP6GHH1sNpju9suAb6zke0MoOy0VBQJyKVc+8y1hioQo057UiEXJoXbFC7AjT1o9n8qeg+Hol/c4yTWkeFYMoEONS7TUsoqLPsVV3DeemPa1pRupQ6uaBlrlhLAjuFYWFa1IRZ835mhVpkdWDt0cpS6Ii0oj+i+dTEzUWBD3BtXBam7wdNSkWvciRHqqpFIW5DRyT06QmX0EwAImGnRL7W+DthG6PZGhdggBW4g6v8dGw8OTMtT6I4QLbB7Xb7yc4F2Gxg4MYWiyzjVTC2FGgTU7N6Dhcg/5qfs1Bsx9QcSiWbiCenGA3b2Ak9XrNYyvjvrp3yDKuFGeRFqLfU+FbWol+8/ZbrrqC3fbN9dkPdQMSReHKJiE2TtIYmppeFHdRQMl0Y/WBMvcoG41ZqLtCttUvPEeLNjhPTHKbZKAhG+J1xkf0bOtpeOh+xPwd4eY0/IOLXF9xnX/83u2xOscMIodnKnrd/AAnNRE2GYcpuAAAAAElFTkSuQmCC,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=san francisco 49ers,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=San Francisco 49ers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 76630092-de65-462e-b67c-8386c22d3440
+12-03 01:15:28.842 D/SearchTargetUtil( 1092): layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=perijove covid variant cases,group_id=web121347,response_id=da962df8-8ebf-46fa-a0f3-7b40d78e1e79,support_query_builder=false,} searchAction=perijove covid variant cases searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: bed6bc6e-abb2-4356-8041-78a941637813
+12-03 01:15:28.849 I/system_server(  519): Background young concurrent copying GC freed 592448(15MB) AllocSpace objects, 19(1620KB) LOS objects, 29% free, 36MB/52MB, paused 2.276ms,39us total 232.382ms
+12-03 01:15:28.855 D/BatteryBroadcastRcvr( 8045): updateBatteryStatus: action=android.intent.action.BATTERY_CHANGED
+12-03 01:15:28.855 D/BatteryBroadcastRcvr( 8045): Battery changed: level: 100%| status: Charged| chargingStatus: 0| health: 2
+12-03 01:15:28.857 D/BluetoothMap( 8045): getConnectedDevices()
+12-03 01:15:28.860 W/LocalMediaManager( 8045): BluetoothAdapter is null or muting expected device not exist
+12-03 01:15:28.863 I/ActivityTaskManager(  519): Displayed com.android.settings/.Settings for user 0: +751ms
+12-03 01:15:28.864 I/ActivityTaskManager(  519): Fully drawn com.android.settings/.Settings: +751ms
+12-03 01:15:28.880 W/ProcessStats(  519): Tracking association SourceState{8d67e42 com.google.android.gms.persistent/10131 BTop #8848} whose proc state 2 is better than process ProcessState{4e97735 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 4 (5536 skipped)
+12-03 01:15:28.881 W/QueryController( 3883): Could not detect idle state.
+12-03 01:15:28.881 D/CompatibilityChangeReporter(  519): Compat change id reported: 214016041; UID 1000; state: ENABLED
+12-03 01:15:28.881 D/Maestro ( 3883): Requesting view hierarchy
+12-03 01:15:28.881 I/ImeTracker(  519): com.android.settings:e325b08c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-03 01:15:28.882 W/QueryController( 3883): Could not detect idle state.
+12-03 01:15:28.882 W/InputManager-JNI(  519): Input channel object '45d9ee Splash Screen com.android.settings (client)' was disposed without first being removed with the input manager!
+12-03 01:15:28.882 W/QueryController( 3883): Could not detect idle state.
+12-03 01:15:28.882 I/ImeTracker(  519): com.android.settings:e325b08c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 01:15:28.889 I/GoogleInputMethodService( 1472): GoogleInputMethodService.onFinishInput():3227 
+12-03 01:15:28.893 I/GoogleInputMethodService( 1472): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-03 01:15:28.893 I/GoogleInputMethodService( 1472): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-03 01:15:28.893 I/GoogleInputMethodService( 1472): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-03 01:15:28.893 I/GoogleInputMethodService( 1472): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-03 01:15:28.894 I/SettingsHomepageActivity( 8045): showHomepageWithSuggestion: false
+12-03 01:15:28.951 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13783; boundsInParent: Rect(0, 0 - 320, 24); boundsInScreen: Rect(0, 0 - 320, 24); boundsInWindow: Rect(0, 0 - 320, 24); packageName: com.android.settings; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:28.986 D/Maestro ( 3883): View hierarchy received in 105 ms
+12-03 01:15:29.111 V/ContactsProvider( 1551): Scheduled notifyChange started.
+12-03 01:15:29.113 D/BluetoothPbapService( 1022):  onChange on contact uri 
+12-03 01:15:29.117 D/BluetoothPbapUtils( 1022): primaryVersionCounter = 0, secondaryVersionCounter=0
+12-03 01:15:29.132 I/HeterodyneSyncScheduler( 6513): Scheduling Phenotype for a PhenotypeSyncImmediately(7, com.google.android.platform.runtime_native_boot) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-03 01:15:29.133 E/bwfc    ( 6513): Phenotype API error. Event # edax@d65a5e0d, EventCode: 5 [CONTEXT service_id=51 ]
+12-03 01:15:29.133 E/bwfc    ( 6513): bwdx: 29501: Stale snapshot for com.google.android.gms.dtdi#com.google.android.gms(change count changed - expected 3  but was 1)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:15:29.133 W/AsyncOperation( 6513): operation=CommitToConfigurationOperationCall, opStatusCode=29501 [CONTEXT service_id=51 ]
+12-03 01:15:29.133 W/AsyncOperation( 6513): OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.dtdi#com.google.android.gms(change count changed - expected 3  but was 1), resolution=null}]
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:15:29.133 E/bwfc    ( 6513): Phenotype API error. Event # edax@cf54758e, EventCode: 5 [CONTEXT service_id=51 ]
+12-03 01:15:29.133 E/bwfc    ( 6513): bwdx: 29501: Stale snapshot for com.google.android.gms.personalsafety(change count changed - expected 1  but was 0)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:15:29.133 E/bwfc    ( 6513): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:15:29.133 W/AsyncOperation( 6513): operation=CommitToConfigurationOperationCall, opStatusCode=29501 [CONTEXT service_id=51 ]
+12-03 01:15:29.133 W/AsyncOperation( 6513): OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.personalsafety(change count changed - expected 1  but was 0), resolution=null}]
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:15:29.133 W/AsyncOperation( 6513): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:15:29.134 W/MobStoreFlagStore( 6771): Failed to commit due to stale snapshot for com.google.android.gms.dtdi#com.google.android.gms, triggering flag update. Experiments may be delayed til next app start.
+12-03 01:15:29.134 W/MobStoreFlagStore( 6771): Failed to commit due to stale snapshot for com.google.android.gms.personalsafety, triggering flag update. Experiments may be delayed til next app start.
+12-03 01:15:29.138 I/NamespaceManager( 6513): Package com.android.refreshratecontrol name not found! Using module version.
+12-03 01:15:29.140 I/NamespaceManager( 6513): Package com.google.oslo name not found! Using module version.
+12-03 01:15:29.152 I/NamespaceManager( 6513): Package com.android.media name not found! Using module version.
+12-03 01:15:29.157 I/NamespaceManager( 6513): Package com.android.media.swcodec name not found! Using module version.
+12-03 01:15:29.163 I/NamespaceManager( 6513): Package com.android.neuralnetworks name not found! Using module version.
+12-03 01:15:29.166 I/NamespaceManager( 6513): Package com.android.media name not found! Using module version.
+12-03 01:15:29.168 I/NamespaceManager( 6513): Package 1 name not found! Using module version.
+12-03 01:15:29.176 I/NamespaceManager( 6513): Package rkpd name not found! Using module version.
+12-03 01:15:29.177 I/NamespaceManager( 6513): Package android.companion name not found! Using module version.
+12-03 01:15:29.177 I/NamespaceManager( 6513): Package com.google.android.aicore name not found! Using module version.
+12-03 01:15:29.177 I/NamespaceManager( 6513): Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-03 01:15:29.178 I/NamespaceManager( 6513): Package com.google.android.audioproxy name not found! Using module version.
+12-03 01:15:29.179 I/NamespaceManager( 6513): Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-03 01:15:29.185 I/NamespaceManager( 6513): Package com.google.android.apps.safetycore name not found! Using module version.
+12-03 01:15:29.185 I/NamespaceManager( 6513): Package com.google.android.crashrecovery name not found! Using module version.
+12-03 01:15:29.187 W/System  ( 6513): A resource failed to call close. 
+12-03 01:15:29.190 I/NamespaceManager( 6513): Package com.google.android.profiling name not found! Using module version.
+12-03 01:15:29.190 I/NamespaceManager( 6513): Package com.google.android.bt name not found! Using module version.
+12-03 01:15:29.191 I/NamespaceManager( 6513): Package com.google.android.nfcservices name not found! Using module version.
+12-03 01:15:29.191 I/NamespaceManager( 6513): Package com.google.android.webapp name not found! Using module version.
+12-03 01:15:29.191 I/NamespaceManager( 6513): Package com.google.android.telephonycore name not found! Using module version.
+12-03 01:15:29.192 I/NamespaceManager( 6513): Package com.google.android.uprobestats name not found! Using module version.
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): Update for unknown DeviceConfig package com.google.android.gms.platformconfigurator [CONTEXT service_id=204 ]
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): bwix: No package exists for config package: com.google.android.gms.platformconfigurator
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:15:29.193 W/PhenotypeConfigurationU( 6513): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:15:29.195 W/.gms.persistent( 6513): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener for action com.google.android.gms.phenotype.UPDATE (6979) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in void hjm.run() for 9.982s
+12-03 01:15:29.198 I/NetworkScheduler.Stats( 6513): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:9 exec_start_elapsed_seconds: 136 [CONTEXT service_id=218 ]
+12-03 01:15:29.201 I/PTCommittedOperation( 6513): Receive new configuration for com.google.android.client_error_logging
+12-03 01:15:29.208 I/NetworkScheduler.Stats( 6513): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:9 result: 1 elapsed_millis: 49 uptime_millis: 49 exec_start_elapsed_seconds: 136 [CONTEXT service_id=218 ]
+12-03 01:15:29.210 I/PTCommittedOperation( 6513): Receive new configuration for com.google.android.gms.romanesco
+12-03 01:15:29.212 I/PTCommittedOperation( 6513): Receive new configuration for com.google.android.gms.platformconfigurator
+12-03 01:15:29.214 I/NamespaceManager( 6513): Package com.android.refreshratecontrol name not found! Using module version.
+12-03 01:15:29.214 I/NamespaceManager( 6513): Package com.google.oslo name not found! Using module version.
+12-03 01:15:29.215 I/NamespaceManager( 6513): Package com.android.media name not found! Using module version.
+12-03 01:15:29.216 I/NamespaceManager( 6513): Package com.android.media.swcodec name not found! Using module version.
+12-03 01:15:29.216 I/NamespaceManager( 6513): Package com.android.neuralnetworks name not found! Using module version.
+12-03 01:15:29.216 I/NamespaceManager( 6513): Package com.android.media name not found! Using module version.
+12-03 01:15:29.217 I/NamespaceManager( 6513): Package 1 name not found! Using module version.
+12-03 01:15:29.217 I/NamespaceManager( 6513): Package rkpd name not found! Using module version.
+12-03 01:15:29.217 I/NamespaceManager( 6513): Package android.companion name not found! Using module version.
+12-03 01:15:29.217 I/NamespaceManager( 6513): Package com.google.android.aicore name not found! Using module version.
+12-03 01:15:29.217 I/NamespaceManager( 6513): Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-03 01:15:29.217 I/NamespaceManager( 6513): Package com.google.android.audioproxy name not found! Using module version.
+12-03 01:15:29.218 I/NamespaceManager( 6513): Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-03 01:15:29.218 I/NamespaceManager( 6513): Package com.google.android.apps.safetycore name not found! Using module version.
+12-03 01:15:29.219 I/NamespaceManager( 6513): Package com.google.android.crashrecovery name not found! Using module version.
+12-03 01:15:29.219 I/NamespaceManager( 6513): Package com.google.android.profiling name not found! Using module version.
+12-03 01:15:29.219 I/NamespaceManager( 6513): Package com.google.android.bt name not found! Using module version.
+12-03 01:15:29.219 I/NamespaceManager( 6513): Package com.google.android.nfcservices name not found! Using module version.
+12-03 01:15:29.220 I/NamespaceManager( 6513): Package com.google.android.webapp name not found! Using module version.
+12-03 01:15:29.220 I/NamespaceManager( 6513): Package com.google.android.telephonycore name not found! Using module version.
+12-03 01:15:29.220 I/NamespaceManager( 6513): Package com.google.android.uprobestats name not found! Using module version.
+12-03 01:15:29.299 D/ContextualSuggestFrag( 8045): Start loading suggestions
+12-03 01:15:29.299 D/ContextualSuggestFrag( 8045): Start loading suggestions
+12-03 01:15:29.300 W/MetricsFeatureProvider( 5672): Invalid suggestion ids!!! ids is null or empty. Please check. 
+12-03 01:15:29.300 W/MetricsFeatureProvider( 5672): Invalid suggestion ids!!! ids is null or empty. Please check. 
+12-03 01:15:29.301 D/ContextualSuggestFrag( 8045): Loaded suggests: 0
+12-03 01:15:29.301 D/ContextualSuggestFrag( 8045): Remove suggestion
+12-03 01:15:29.301 D/ContextualSuggestFrag( 8045): Total loading time: 4 ms
+12-03 01:15:29.301 W/ElapsedTimeUtils( 8045): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:15:29.301 D/ContextualSuggestFrag( 8045): Loaded suggests: 0
+12-03 01:15:29.301 D/ContextualSuggestFrag( 8045): Remove suggestion
+12-03 01:15:29.301 D/ContextualSuggestFrag( 8045): Total loading time: 4 ms
+12-03 01:15:29.301 W/ElapsedTimeUtils( 8045): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:15:29.798 W/QueryController( 3883): Could not detect idle state.
+12-03 01:15:29.799 D/Maestro ( 3883): Requesting view hierarchy
+12-03 01:15:29.800 W/QueryController( 3883): Could not detect idle state.
+12-03 01:15:29.800 W/QueryController( 3883): Could not detect idle state.
+12-03 01:15:29.814 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@a8dd; boundsInParent: Rect(0, 0 - 312, 0); boundsInScreen: Rect(4, 269 - 316, 269); boundsInWindow: Rect(4, 269 - 316, 269); packageName: com.android.settings; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.settings:id/contextual_cards_content; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.827 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1991d; boundsInParent: Rect(0, 0 - 56, 32); boundsInScreen: Rect(0, 649 - 56, 640); boundsInWindow: Rect(0, 649 - 56, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.settings:id/icon_frame; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.828 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a460; boundsInParent: Rect(0, 0 - 65, 28); boundsInScreen: Rect(72, 641 - 137, 640); boundsInWindow: Rect(72, 641 - 137, 640); packageName: com.android.settings; className: android.widget.TextView; text: Battery; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.828 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a821; boundsInParent: Rect(0, 0 - 34, 19); boundsInScreen: Rect(72, 669 - 106, 640); boundsInWindow: Rect(72, 669 - 106, 640); packageName: com.android.settings; className: android.widget.TextView; text: 100%; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/summary; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.828 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1abe2; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 709 - 320, 640); boundsInWindow: Rect(0, 709 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.829 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1c268; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 797 - 320, 640); boundsInWindow: Rect(0, 797 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.829 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1d8ee; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 885 - 320, 640); boundsInWindow: Rect(0, 885 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.829 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ef74; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 973 - 320, 640); boundsInWindow: Rect(0, 973 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.829 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@205fa; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1061 - 320, 640); boundsInWindow: Rect(0, 1061 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.830 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@21c80; boundsInParent: Rect(0, 0 - 320, 95); boundsInScreen: Rect(0, 1149 - 320, 640); boundsInWindow: Rect(0, 1149 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.830 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@23306; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1244 - 320, 640); boundsInWindow: Rect(0, 1244 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.830 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2498c; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1332 - 320, 640); boundsInWindow: Rect(0, 1332 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.831 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@26012; boundsInParent: Rect(0, 0 - 320, 95); boundsInScreen: Rect(0, 1420 - 320, 640); boundsInWindow: Rect(0, 1420 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.831 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@27698; boundsInParent: Rect(0, 0 - 320, 119); boundsInScreen: Rect(0, 1515 - 320, 640); boundsInWindow: Rect(0, 1515 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.831 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@28d1e; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1634 - 320, 640); boundsInWindow: Rect(0, 1634 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.832 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a3a4; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1722 - 320, 640); boundsInWindow: Rect(0, 1722 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.832 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2ba2a; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1810 - 320, 640); boundsInWindow: Rect(0, 1810 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.832 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2d0b0; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1898 - 320, 640); boundsInWindow: Rect(0, 1898 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.833 I/Maestro ( 3883): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13783; boundsInParent: Rect(0, 0 - 320, 24); boundsInScreen: Rect(0, 0 - 320, 24); boundsInWindow: Rect(0, 0 - 320, 24); packageName: com.android.settings; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:15:29.842 D/Maestro ( 3883): View hierarchy received in 43 ms
+12-03 01:15:30.100 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8121 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

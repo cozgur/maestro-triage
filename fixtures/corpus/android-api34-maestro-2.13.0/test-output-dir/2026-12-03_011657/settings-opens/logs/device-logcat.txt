@@ -1,0 +1,400 @@
+--------- beginning of main
+12-03 01:17:47.947 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.WRITE_EXTERNAL_STORAGE for package com.android.settings
+12-03 01:17:47.962 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_PHONE_STATE for package com.android.settings
+12-03 01:17:47.981 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_EXTERNAL_STORAGE for package com.android.settings
+12-03 01:17:48.040 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_MEDIA_IMAGES for package com.android.settings
+12-03 01:17:48.056 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_MEDIA_VIDEO for package com.android.settings
+12-03 01:17:48.071 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_MEDIA_AUDIO for package com.android.settings
+12-03 01:17:48.197 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.BLUETOOTH_ADVERTISE for package com.android.settings
+12-03 01:17:48.213 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.BLUETOOTH_CONNECT for package com.android.settings
+12-03 01:17:48.227 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.BLUETOOTH_SCAN for package com.android.settings
+12-03 01:17:48.288 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.CALL_PHONE for package com.android.settings
+12-03 01:17:48.394 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_CONTACTS for package com.android.settings
+12-03 01:17:48.408 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.WRITE_CONTACTS for package com.android.settings
+12-03 01:17:48.589 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.READ_PHONE_NUMBERS for package com.android.settings
+12-03 01:17:48.620 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.ACCESS_FINE_LOCATION for package com.android.settings
+12-03 01:17:49.474 I/WorkerManager( 1619): dispose()
+12-03 01:17:49.474 W/A       ( 1619): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-03 01:17:49.556 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.CAMERA for package com.android.settings
+12-03 01:17:49.717 E/PermissionManager(  519): Cannot grant system fixed permission android.permission.POST_NOTIFICATIONS for package com.android.settings
+--------- beginning of system
+12-03 01:17:49.883 I/ActivityManager(  519): Force stopping com.android.settings appid=1000 user=0: from pid 16360
+12-03 01:17:49.883 I/ActivityManager(  519): Killing 15633:com.android.settings/1000 (adj 0): stop com.android.settings due to from pid 16360
+12-03 01:17:49.884 D/OomAdjuster(  519): Not killing cached processes
+12-03 01:17:49.884 W/ProcessStats(  519): Tracking association SourceState{341156a com.google.android.dialer/10128 ImpBg #12963} whose proc state 6 is better than process ProcessState{4e97735 com.google.android.gms/10131 pkg=com.google.android.gms} proc state 14 (17 skipped)
+12-03 01:17:49.884 W/ActivityTaskManager(  519): Force removing ActivityRecord{4b53066 u0 com.android.settings/.Settings t19 f}}: app died, no saved state
+12-03 01:17:49.885 V/WindowManagerShell(  834): Transition requested: android.os.BinderProxy@8913c5b TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.android.settings cmp=com.android.settings/.Settings } baseActivity=null topActivity=null origActivity=ComponentInfo{com.android.settings/com.android.settings.Settings} realActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} numActivities=0 lastActiveTime=256601 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f9c9cf8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 01:17:49.888 D/BtGatt.ScanManager( 1022): uid 10131 isForeground true scanMode -1
+12-03 01:17:49.888 D/BtGatt.ScanManager( 1022): uid 10131 isForeground true scanMode -1
+12-03 01:17:49.890 I/libprocessgroup(  519): Successfully killed process cgroup uid 1000 pid 15633 in 6ms
+12-03 01:17:49.893 W/AppSearchIcing(  519): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-03 01:17:49.894 D/OneSearchSuggestProvider( 1092): Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=45, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@b74b906
+12-03 01:17:49.898 I/AiAiEcho( 1556): Predicting[0]: 
+12-03 01:17:49.900 I/AiAiEcho( 1556): EchoTargets: 
+12-03 01:17:49.900 I/AiAiEcho( 1556): Filtered by AiAi flag check: 
+12-03 01:17:49.900 I/AiAiEcho( 1556): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-03 01:17:49.901 I/BpBinder(  400): onLastStrongRef automatically unlinking death recipients: 
+12-03 01:17:49.902 I/AiAiEcho( 1556): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-03 01:17:49.906 D/CarrierSvcBindHelper( 1046): onHandleForceStop: [com.android.settings]
+12-03 01:17:49.907 I/Zygote  (  337): Process 15633 exited due to signal 9 (Killed)
+12-03 01:17:49.907 V/ActivityManager(  519): Got obituary of 15633:com.android.settings
+12-03 01:17:49.908 I/ImeTracker(  519): com.android.settings:66862570: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-03 01:17:49.908 I/ImeTracker(  519): com.android.settings:66862570: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 01:17:49.909 D/BtGatt.ScanManager( 1022): uid 10131 isForeground true scanMode -1
+12-03 01:17:49.910 D/BtGatt.ScanManager( 1022): uid 10131 isForeground true scanMode -1
+12-03 01:17:49.910 D/CarrierSvcBindHelper( 1046): No carrier app for: 0
+12-03 01:17:49.911 I/WindowManager(  519): WIN DEATH: Window{37c2f0a u0 com.android.settings/com.android.settings.Settings}
+12-03 01:17:49.911 W/InputManager-JNI(  519): Input channel object '37c2f0a com.android.settings/com.android.settings.Settings (client)' was disposed without first being removed with the input manager!
+12-03 01:17:49.918 W/WindowManager(  519): Failed to deliver inset control state change to w=Window{37c2f0a u0 com.android.settings/com.android.settings.Settings EXITING}
+12-03 01:17:49.918 W/WindowManager(  519): android.os.DeadObjectException
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.os.BinderProxy.transactNative(Native Method)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.WindowAnimator.animate(WindowAnimator.java:202)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.WindowAnimator.lambda$new$1(WindowAnimator.java:99)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.WindowAnimator.$r8$lambda$aHNu1uhcqxihX5NZc4McDDQPAyw(WindowAnimator.java:0)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.wm.WindowAnimator$$ExternalSyntheticLambda1.doFrame(R8$$SyntheticClass:0)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1337)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1348)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.view.Choreographer.doCallbacks(Choreographer.java:952)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.view.Choreographer.doFrame(Choreographer.java:878)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1322)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.os.Looper.loop(Looper.java:294)
+12-03 01:17:49.918 W/WindowManager(  519): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-03 01:17:49.918 W/WindowManager(  519): 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): Invalid input from icing corpus JSON flag.
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.<init>(PG:5)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.staticplugins.searchboxroot.features.n.a.c.<init>(PG:16)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.staticplugins.searchboxroot.b.a(PG:14)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.staticplugins.searchboxroot.x.<init>(PG:7)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.binaries.velvet.app.akd.b(PG:15)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at dagger.a.e.b(PG:1)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.staticplugins.searchboxroot.a.a.a(PG:3)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2541)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.shared.logger.f.a.a.l.h(PG:2)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.apps.gsa.shared.logger.f.a.a.h.a(Unknown Source:4)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.common.util.concurrent.dx.a(PG:1)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.common.util.concurrent.cv.run(PG:4)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.libraries.i.k.run(PG:2)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at com.google.android.libraries.i.p.run(PG:4)
+12-03 01:17:49.939 W/CorpusConfigHelper( 1619): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:17:49.940 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:49.941 I/A       ( 1619): Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-03 01:17:49.946 V/WindowManagerShell(  834): onTransitionReady android.os.BinderProxy@8913c5b: {id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@219be0d} m=CLOSE f=NONE leash=Surface(name=Task=19)/@0xd5295d1 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7ec11c2} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x675a836 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{66fc26c token=android.os.Binder@e5e7ce6})/@0x91d4337 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 01:17:49.946 V/WindowManagerShell(  834): Playing animation for (#28)android.os.BinderProxy@8913c5b@0
+12-03 01:17:49.946 V/WindowManagerShell(  834):  try handler com.android.wm.shell.transition.DefaultMixedHandler@1e12f41
+12-03 01:17:49.946 V/WindowManagerShell(  834):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@68d1ce6
+12-03 01:17:49.946 V/WindowManagerShell(  834):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@8c79227
+12-03 01:17:49.946 V/WindowManagerShell(  834):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@cab4cd4
+12-03 01:17:49.946 V/ShellRecents(  834): RecentsTransitionHandler.startAnimation: no controller found
+12-03 01:17:49.946 V/WindowManagerShell(  834):  try handler com.android.wm.shell.pip.PipTransition@6507e7d
+12-03 01:17:49.946 V/WindowManagerShell(  834):  try handler com.android.wm.shell.splitscreen.StageCoordinator@87e2172
+12-03 01:17:49.946 V/WindowManagerShell(  834):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@c1129c3
+12-03 01:17:49.946 V/WindowManagerShell(  834): Transition doesn't have explicit remote, search filters for match for {id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@219be0d} m=CLOSE f=NONE leash=Surface(name=Task=19)/@0xd5295d1 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7ec11c2} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x675a836 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{66fc26c token=android.os.Binder@e5e7ce6})/@0x91d4337 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 01:17:49.947 V/WindowManagerShell(  834):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@331a95d, appThread = android.app.IApplicationThread$Stub$Proxy@8ada2d2, debugName = LauncherToDream }}
+12-03 01:17:49.947 V/WindowManagerShell(  834):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9f67fa3, appThread = android.app.IApplicationThread$Stub$Proxy@3ea32a0, debugName = QuickstepLaunchHome }}
+12-03 01:17:49.947 V/WindowManager(  519): Sent Transition #28 createdAt=12-03 01:17:49.884 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.android.settings cmp=com.android.settings/.Settings } baseActivity=null topActivity=null origActivity=ComponentInfo{com.android.settings/com.android.settings.Settings} realActivity=ComponentInfo{com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} numActivities=0 lastActiveTime=256601 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a53e3bb Task{dd64c54 #19 type=standard A=1000:com.android.settings.root}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-03 01:17:49.947 V/WindowManager(  519):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-03 01:17:49.947 V/WindowManagerShell(  834):  Delegate animation for #28 to null
+12-03 01:17:49.947 V/WindowManager(  519):     info={id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a53e3bb Task{dd64c54 #19 type=standard A=1000:com.android.settings.root}}} m=CLOSE f=NONE leash=Surface(name=Task=19)/@0x7bd79b5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{3b78f8c Task{fbd365a #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe39f27e sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{66fc26c token=android.os.Binder@e5e7ce6})/@0x397ace4 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 01:17:49.947 V/WindowManagerShell(  834):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@623626c
+12-03 01:17:49.947 V/WindowManagerShell(  834): start default transition animation, info = {id=28 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@219be0d} m=CLOSE f=NONE leash=Surface(name=Task=19)/@0xd5295d1 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@7ec11c2} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x675a836 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{66fc26c token=android.os.Binder@e5e7ce6})/@0x91d4337 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-03 01:17:49.947 V/WindowManagerShell(  834): loadAnimation: anim=android.view.animation.AnimationSet@7221310 animAttr=0x10 type=CLOSE isEntrance=true
+12-03 01:17:49.948 V/WindowManagerShell(  834): loadAnimation: anim=android.view.animation.AnimationSet@6eb622f animAttr=0x11 type=CLOSE isEntrance=false
+12-03 01:17:49.949 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:49.949 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:49.949 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:49.949 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:49.949 I/A       ( 1619): Merging legacy hotword config map with new proto.
+12-03 01:17:49.950 V/WindowManagerShell(  834):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@623626c
+12-03 01:17:49.950 I/A       ( 1619): Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-03 01:17:49.950 I/A       ( 1619): Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-03 01:17:49.950 I/A       ( 1619): Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-03 01:17:49.950 I/A       ( 1619): Skipping. Expected model: 2 Found: 1
+12-03 01:17:49.950 I/A       ( 1619): Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-03 01:17:49.951 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:49.952 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:49.952 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:49.956 V/WindowManagerShell(  834): Transition animation finished (aborted=false), notifying core (#28)android.os.BinderProxy@8913c5b@0
+12-03 01:17:49.962 D/ActivityManager(  519): freezing 836 com.google.android.permissioncontroller
+12-03 01:17:49.962 V/WindowManager(  519): Finish Transition #28: created at 12-03 01:17:49.884 collect-started=0.025ms request-sent=0.068ms started=4.349ms ready=4.339ms sent=60.24ms finished=77.055ms
+12-03 01:17:49.963 W/WindowManager(  519): Exception thrown during dispatchAppVisibility Window{37c2f0a u0 com.android.settings/com.android.settings.Settings EXITING}
+12-03 01:17:49.963 W/WindowManager(  519): android.os.DeadObjectException
+12-03 01:17:49.963 W/WindowManager(  519): 	at android.os.BinderProxy.transactNative(Native Method)
+12-03 01:17:49.963 W/WindowManager(  519): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-03 01:17:49.963 W/WindowManager(  519): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-03 01:17:49.963 W/WindowManager(  519): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-03 01:17:49.963 W/WindowManager(  519): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-03 01:17:49.963 W/WindowManager(  519): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-03 01:17:49.963 W/WindowManager(  519): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-03 01:17:49.963 I/Process (  519): Sending signal. PID: 15633 SIG: 9
+12-03 01:17:49.973 W/ActivityManager(  519): setHasOverlayUi called on unknown pid: 15633
+12-03 01:17:49.974 V/WindowManagerShell(  834): Track 0 became idle
+12-03 01:17:49.976 V/WindowManagerShell(  834): All active transition animations finished
+12-03 01:17:49.979 D/EGL_emulation(  834): app_time_stats: avg=5136.95ms min=12.21ms max=20436.17ms count=4
+12-03 01:17:49.983 I/ImeTracker(  519): com.google.android.apps.nexuslauncher:e6b42853: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-03 01:17:49.983 I/ImeTracker(  519): com.google.android.apps.nexuslauncher:e6b42853: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 01:17:49.984 I/GoogleInputMethodService( 1472): GoogleInputMethodService.onFinishInput():3227 
+12-03 01:17:49.990 I/GoogleInputMethodService( 1472): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-03 01:17:49.990 I/GoogleInputMethodService( 1472): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-03 01:17:49.990 I/GoogleInputMethodService( 1472): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-03 01:17:49.990 I/GoogleInputMethodService( 1472): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-03 01:17:49.992 D/CompatibilityChangeReporter(  519): Compat change id reported: 161252188; UID 1000; state: DISABLED
+12-03 01:17:49.995 D/CompatibilityChangeReporter(  519): Compat change id reported: 265464455; UID 1000; state: DISABLED
+12-03 01:17:49.995 D/CompatibilityChangeReporter(  519): Compat change id reported: 265452344; UID 1000; state: DISABLED
+12-03 01:17:49.995 D/CompatibilityChangeReporter(  519): Compat change id reported: 266124927; UID 1000; state: DISABLED
+12-03 01:17:49.995 D/CompatibilityChangeReporter(  519): Compat change id reported: 265451093; UID 1000; state: DISABLED
+12-03 01:17:49.996 D/CompatibilityChangeReporter(  519): Compat change id reported: 265456536; UID 1000; state: DISABLED
+12-03 01:17:49.996 D/CompatibilityChangeReporter(  519): Compat change id reported: 255940284; UID 1000; state: DISABLED
+12-03 01:17:49.996 D/CompatibilityChangeReporter(  519): Compat change id reported: 236283604; UID 1000; state: DISABLED
+12-03 01:17:49.996 D/CompatibilityChangeReporter(  519): Compat change id reported: 263959004; UID 1000; state: DISABLED
+12-03 01:17:49.996 D/CompatibilityChangeReporter(  519): Compat change id reported: 264304459; UID 1000; state: DISABLED
+12-03 01:17:49.997 D/CompatibilityChangeReporter(  519): Compat change id reported: 264301586; UID 1000; state: DISABLED
+12-03 01:17:49.997 D/CompatibilityChangeReporter(  519): Compat change id reported: 254631730; UID 1000; state: DISABLED
+12-03 01:17:49.997 D/CompatibilityChangeReporter(  519): Compat change id reported: 273509367; UID 1000; state: DISABLED
+12-03 01:17:49.997 D/CompatibilityChangeReporter(  519): Compat change id reported: 263259275; UID 1000; state: DISABLED
+12-03 01:17:49.997 D/CompatibilityChangeReporter(  519): Compat change id reported: 174042980; UID 1000; state: DISABLED
+12-03 01:17:49.998 D/CompatibilityChangeReporter(  519): Compat change id reported: 174042936; UID 1000; state: DISABLED
+12-03 01:17:49.998 D/CompatibilityChangeReporter(  519): Compat change id reported: 181136395; UID 1000; state: DISABLED
+12-03 01:17:49.998 D/CompatibilityChangeReporter(  519): Compat change id reported: 194480991; UID 1000; state: ENABLED
+12-03 01:17:50.001 E/BpTransactionCompletedListener(  400): Failed to transact (-32)
+12-03 01:17:50.010 I/A       ( 1619): group apa_head_suggest present without account in *
+12-03 01:17:50.010 I/A       ( 1619): incrementApaDataDownloadStoreStatus(latency = PT0.01S, appVersion = 13.17.16.23, status = OK, locale = *, fileGroupnames = apa_head_suggest, accountScoped = false, localGroupsAvailable = false, timeSinceSearchBoot = Optional[PT4M0.843S] (ONE_TO_FIVE_MINUTES), timeSinceDataDownloadInit = PT3M34.091S (ONE_TO_FIVE_MINUTES))
+12-03 01:17:50.014 I/MicroDetectionState( 1619): Should stop hotword detection immediately - true
+12-03 01:17:50.015 I/MicroDetectionState( 1619): Should stop hotword detection immediately - true
+12-03 01:17:50.015 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:50.015 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:50.016 D/CompatibilityChangeReporter(  519): Compat change id reported: 197654537; UID 1000; state: ENABLED
+12-03 01:17:50.016 V/SplashScreenExceptionList(  519): SplashScreen checking exception for package com.android.settings (target sdk:34) -> false
+12-03 01:17:50.017 D/CompatibilityChangeReporter(  519): Compat change id reported: 205907456; UID 1000; state: ENABLED
+[maestro-triage fixture: 439 lines trimmed, see NOTES.md]
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.app.Activity.performStart(Activity.java:8628)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:3807)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:225)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:205)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:177)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.os.Looper.loop(Looper.java:294)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-03 01:17:50.189 W/ResourcesCompat(16373): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-03 01:17:50.190 W/ResourcesCompat(16373): Failed to inflate ColorStateList, leaving it to the framework
+12-03 01:17:50.190 W/ResourcesCompat(16373): java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f05011f a=-1}, theme={InheritanceMap=[id=0x7f140406com.android.settings:style/Theme.Settings.Home, id=0x7f140408com.android.settings:style/Theme.Settings.HomeBase, id=0x7f140409com.android.settings:style/Theme.Settings.NoActionBar, id=0x7f140404com.android.settings:style/Theme.Settings, id=0x7f14040acom.android.settings:style/Theme.SettingsBase, id=0x7f14040bcom.android.settings:style/Theme.SettingsBase_v31, id=0x1030223android:style/Theme.DeviceDefault.Settings, id=0x103012bandroid:style/Theme.DeviceDefault.Light, id=0x1030237android:style/Theme.Material.Light, id=0x103000candroid:style/Theme.Light, id=0x1030005android:style/Theme], Themes=[com.android.settings:style/Theme.Settings.Home, forced, android:style/Theme.DeviceDefault.Light.DarkActionBar, forced]}
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.content.res.TypedArray.getColor(TypedArray.java:529)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.core.content.res.ColorStateListInflaterCompat.inflate(ColorStateListInflaterCompat.java:159)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXmlInner(ColorStateListInflaterCompat.java:124)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.core.content.res.ColorStateListInflaterCompat.createFromXml(ColorStateListInflaterCompat.java:103)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.core.content.res.ResourcesCompat.inflateColorStateList(ResourcesCompat.java:262)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.core.content.res.ResourcesCompat.getColorStateList(ResourcesCompat.java:236)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.core.content.ContextCompat.getColorStateList(ContextCompat.java:557)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.appcompat.content.res.AppCompatResources.getColorStateList(AppCompatResources.java:48)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at com.google.android.material.resources.MaterialResources.getColorStateList(MaterialResources.java:65)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at com.google.android.material.card.MaterialCardViewHelper.loadFromAttributes(MaterialCardViewHelper.java:187)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:183)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at com.google.android.material.card.MaterialCardView.<init>(MaterialCardView.java:160)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.view.LayoutInflater.createView(LayoutInflater.java:866)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:1018)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:973)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:667)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:538)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at com.google.android.settings.dashboard.suggestions.ContextualSuggestionFragment.onCreateView(ContextualSuggestionFragment.java:75)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.Fragment.performCreateView(Fragment.java:3104)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentStateManager.createView(FragmentStateManager.java:557)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:272)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentManager.executeOpsTogether(FragmentManager.java:1938)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1835)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentManager.execPendingActions(FragmentManager.java:1778)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3037)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2947)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:263)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:350)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at com.android.settings.homepage.SettingsHomepageActivity.onStart(SettingsHomepageActivity.java:261)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1582)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.Activity.performStart(Activity.java:8628)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:3807)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:225)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:205)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:177)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.os.Looper.loop(Looper.java:294)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-03 01:17:50.190 W/ResourcesCompat(16373): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-03 01:17:50.191 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.network.TopLevelNetworkEntryPreferenceController
+12-03 01:17:50.192 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.communal.CommunalPreferenceController
+12-03 01:17:50.192 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController
+12-03 01:17:50.192 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.fuelgauge.TopLevelBatteryPreferenceController
+12-03 01:17:50.195 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.deviceinfo.TopLevelStoragePreferenceController
+12-03 01:17:50.195 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.display.TopLevelDisplayPreferenceController
+12-03 01:17:50.195 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.display.TopLevelWallpaperPreferenceController
+12-03 01:17:50.195 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.accessibility.TopLevelAccessibilityPreferenceController
+12-03 01:17:50.196 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.safetycenter.TopLevelSafetyCenterEntryPreferenceController
+12-03 01:17:50.196 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.security.TopLevelSecurityEntryPreferenceController
+12-03 01:17:50.197 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.privacy.TopLevelPrivacyEntryPreferenceController
+12-03 01:17:50.197 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.location.TopLevelLocationPreferenceController
+12-03 01:17:50.197 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.accounts.TopLevelAccountEntryPreferenceController
+12-03 01:17:50.198 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController
+12-03 01:17:50.198 D/PrefCtrlListHelper(16373): Could not find Context-only controller for pref: com.android.settings.support.SupportPreferenceController
+12-03 01:17:50.199 D/HighlightableMenu(16373): parsing highlightable menu from xml
+12-03 01:17:50.204 E/UserRestrictionsUtils(  519): Unknown restriction queried by uid 1000 (com.android.localtransport et al): null
+12-03 01:17:50.205 W/InstrumentedPrefFrag(16373): Screen title missing for fragment com.android.settings.homepage.TopLevelSettings
+12-03 01:17:50.207 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.207 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.207 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.207 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.207 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.208 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.212 W/TileUtils(16373): Found com.google.android.gms.auth.proximity.multidevice.SettingsMaterialNextActivity for intent Intent { act=com.android.settings.action.IA_SETTINGS } missing metadata 
+12-03 01:17:50.215 D/HighlightableMenu(16373): add menu key: top_level_wellbeing
+12-03 01:17:50.215 D/HighlightableMenu(16373): add menu key: top_level_google
+12-03 01:17:50.216 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.217 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.217 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.217 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.217 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.218 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.218 D/DashboardFragment(16373): register observer: @691fc51, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-03 01:17:50.221 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.221 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.221 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.221 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.222 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.222 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.222 D/TopLevelSettings(16373): Start waiting observers
+12-03 01:17:50.222 D/TopLevelSettings(16373): Stop waiting observers
+12-03 01:17:50.222 D/TopLevelSettings(16373): All preferences added, reporting fully drawn
+12-03 01:17:50.226 D/ActivityEmbeddingUtils(16373): isEmbeddingActivityEnabled = true
+12-03 01:17:50.232 D/TopLevelHighlightMixin(16373): Menu key: top_level_network
+12-03 01:17:50.232 D/TopLevelHighlightMixin(16373): onCreateAdapter, pref key: top_level_network
+12-03 01:17:50.232 D/HighlightableTopLevelAdapter(16373): Request highlight position 0
+12-03 01:17:50.233 D/HighlightableTopLevelAdapter(16373): Is highlight needed: false
+12-03 01:17:50.235 W/ContextImpl(16373): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1220 android.content.ContextWrapper.sendBroadcast:504 com.google.android.settings.search.SearchFeatureProviderGoogleImpl.sendPreIndexIntent:28 com.android.settings.homepage.TopLevelSettings.onStart:181 androidx.fragment.app.Fragment.performStart:3173 
+12-03 01:17:50.237 D/CompatibilityChangeReporter(  519): Compat change id reported: 161145287; UID 1000; state: ENABLED
+12-03 01:17:50.237 D/BatteryBroadcastRcvr(16373): updateBatteryStatus: action=android.intent.action.BATTERY_CHANGED
+12-03 01:17:50.237 D/BatteryBroadcastRcvr(16373): Battery changed: level: 100%| status: Charged| chargingStatus: 0| health: 2
+12-03 01:17:50.237 D/TopLvBatteryPrefControl(16373): onBatteryChanged: type=0
+12-03 01:17:50.241 D/BatteryInfo(16373): time for getStats: 0ms
+12-03 01:17:50.242 D/BatteryInfo(16373): time for regular BatteryInfo: 1ms
+12-03 01:17:50.242 D/BatteryInfo(16373): time for getBatteryInfo: 0ms
+12-03 01:17:50.243 W/ElapsedTimeUtils(16373): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:17:50.246 W/ElapsedTimeUtils(16373): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:17:50.248 W/ElapsedTimeUtils(16373): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:17:50.250 D/CompatibilityChangeReporter(16373): Compat change id reported: 263076149; UID 1000; state: ENABLED
+12-03 01:17:50.256 D/CategoryMixin(16373): Skip categories update
+12-03 01:17:50.256 D/CompatibilityChangeReporter(16373): Compat change id reported: 237531167; UID 1000; state: DISABLED
+12-03 01:17:50.257 W/OpenGLRenderer(16373): Unknown dataspace 0
+12-03 01:17:50.260 D/BatteryBroadcastRcvr(16373): updateBatteryStatus: action=android.intent.action.BATTERY_CHANGED
+12-03 01:17:50.260 D/ContextualSuggestFrag(16373): Start loading suggestions
+12-03 01:17:50.261 W/MetricsFeatureProvider( 5672): Invalid suggestion ids!!! ids is null or empty. Please check. 
+12-03 01:17:50.261 D/BatteryBroadcastRcvr(16373): Battery changed: level: 100%| status: Charged| chargingStatus: 0| health: 2
+12-03 01:17:50.261 D/TopLvBatteryPrefControl(16373): getBatteryInfo: com.android.settings.fuelgauge.BatteryInfo@61e8538
+12-03 01:17:50.261 D/TopLvBatteryPrefControl(16373): getDashboardLabel: null batteryStatusUpdate=true
+12-03 01:17:50.262 D/ContextualSuggestFrag(16373): Loaded suggests: 0
+12-03 01:17:50.262 D/BatteryInfo(16373): time for callback: 1ms
+12-03 01:17:50.262 D/ContextualSuggestFrag(16373): Start loading suggestions
+12-03 01:17:50.262 W/MetricsFeatureProvider( 5672): Invalid suggestion ids!!! ids is null or empty. Please check. 
+12-03 01:17:50.263 D/ContextualSuggestFrag(16373): Loaded suggests: 0
+12-03 01:17:50.264 D/ActivityManager(  519): sync unfroze 836 com.google.android.permissioncontroller for 6
+12-03 01:17:50.270 D/CoreBackPreview(  519): Window{46458ea u0 com.android.settings/com.android.settings.Settings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f831b42, mPriority=-1, mIsAnimationCallback=false}
+12-03 01:17:50.280 W/OpenGLRenderer(16373): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-03 01:17:50.292 I/hwservicemanager(  137): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-03 01:17:50.293 I/Gralloc4(16373): mapper 4.x is not supported
+--------- beginning of kernel
+12-03 01:17:50.490 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-03 01:17:50.414 W/AccessibilityManagerService(  519):  wait for adding window timeout: 47
+12-03 01:17:50.472 D/ContextualSuggestFrag(16373): Remove suggestion
+12-03 01:17:50.472 D/ContextualSuggestFrag(16373): Total loading time: 212 ms
+12-03 01:17:50.472 W/ElapsedTimeUtils(16373): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:17:50.473 I/SettingsHomepageActivity(16373): showHomepageWithSuggestion: false
+12-03 01:17:50.474 D/ContextualSuggestFrag(16373): Remove suggestion
+12-03 01:17:50.474 D/ContextualSuggestFrag(16373): Total loading time: 214 ms
+12-03 01:17:50.474 W/ElapsedTimeUtils(16373): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:17:50.475 I/ActivityTaskManager(  519): Displayed com.android.settings/.Settings for user 0: +481ms
+12-03 01:17:50.475 I/ActivityTaskManager(  519): Fully drawn com.android.settings/.Settings: +481ms
+12-03 01:17:50.488 W/InputManager-JNI(  519): Input channel object '1dc4aff Splash Screen com.android.settings (client)' was disposed without first being removed with the input manager!
+12-03 01:17:50.491 I/ImeTracker( 1092): com.google.android.apps.nexuslauncher:de4c6cf5: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-03 01:17:50.492 I/ImeTracker(  519): com.google.android.apps.nexuslauncher:de4c6cf5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 01:17:50.493 D/OneSearchSuggestProvider( 1092): Shut down the binder channel
+12-03 01:17:50.493 I/IPCThreadState( 1092): oneway function results for code 2 on binder at 0x7bb0c9ba6c70 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-03 01:17:50.499 I/PBSessionCacheImpl( 1619): Deleted sessionId[7122233561910251] from persistence.
+12-03 01:17:50.506 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:50.508 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:50.511 W/SearchServiceCore( 1619): Abort, client detached.
+12-03 01:17:50.512 I/MicroDetectionState( 1619): Should stop hotword detection immediately - true
+12-03 01:17:50.512 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:50.512 I/A       ( 1619): Using proto config with mendel
+12-03 01:17:50.561 W/AccessibilityManagerService(  519):  wait for adding window timeout: 52
+12-03 01:17:50.752 D/CompatibilityChangeReporter(  519): Compat change id reported: 214016041; UID 1000; state: ENABLED
+12-03 01:17:50.752 I/ImeTracker(  519): com.android.settings:cbf013fa: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-03 01:17:50.753 I/ImeTracker(  519): com.android.settings:cbf013fa: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 01:17:50.754 W/QueryController(14151): Could not detect idle state.
+12-03 01:17:50.754 D/Maestro (14151): Requesting view hierarchy
+12-03 01:17:50.755 W/QueryController(14151): Could not detect idle state.
+12-03 01:17:50.756 W/QueryController(14151): Could not detect idle state.
+12-03 01:17:50.759 I/GoogleInputMethodService( 1472): GoogleInputMethodService.onFinishInput():3227 
+12-03 01:17:50.759 I/GoogleInputMethodService( 1472): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-03 01:17:50.760 I/GoogleInputMethodService( 1472): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-03 01:17:50.760 I/GoogleInputMethodService( 1472): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-03 01:17:50.760 I/GoogleInputMethodService( 1472): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-03 01:17:50.814 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@a903; boundsInParent: Rect(0, 0 - 312, 0); boundsInScreen: Rect(4, 269 - 316, 269); boundsInWindow: Rect(4, 269 - 316, 269); packageName: com.android.settings; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.settings:id/contextual_cards_content; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.834 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19943; boundsInParent: Rect(0, 0 - 56, 32); boundsInScreen: Rect(0, 649 - 56, 640); boundsInWindow: Rect(0, 649 - 56, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.android.settings:id/icon_frame; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.834 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a486; boundsInParent: Rect(0, 0 - 65, 28); boundsInScreen: Rect(72, 641 - 137, 640); boundsInWindow: Rect(72, 641 - 137, 640); packageName: com.android.settings; className: android.widget.TextView; text: Battery; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/title; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.835 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a847; boundsInParent: Rect(0, 0 - 34, 19); boundsInScreen: Rect(72, 669 - 106, 640); boundsInWindow: Rect(72, 669 - 106, 640); packageName: com.android.settings; className: android.widget.TextView; text: 100%; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/summary; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.836 D/StatusBarIconController(  834): ignoring old pipeline callback because the new wifi icon is enabled
+12-03 01:17:50.836 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ac08; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 709 - 320, 640); boundsInWindow: Rect(0, 709 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.837 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1c28e; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 797 - 320, 640); boundsInWindow: Rect(0, 797 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.837 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1d914; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 885 - 320, 640); boundsInWindow: Rect(0, 885 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.838 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ef9a; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 973 - 320, 640); boundsInWindow: Rect(0, 973 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.839 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20620; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1061 - 320, 640); boundsInWindow: Rect(0, 1061 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.839 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@21ca6; boundsInParent: Rect(0, 0 - 320, 95); boundsInScreen: Rect(0, 1149 - 320, 640); boundsInWindow: Rect(0, 1149 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.840 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2332c; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1244 - 320, 640); boundsInWindow: Rect(0, 1244 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.841 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@249b2; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1332 - 320, 640); boundsInWindow: Rect(0, 1332 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.841 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@26038; boundsInParent: Rect(0, 0 - 320, 95); boundsInScreen: Rect(0, 1420 - 320, 640); boundsInWindow: Rect(0, 1420 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.842 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@276be; boundsInParent: Rect(0, 0 - 320, 119); boundsInScreen: Rect(0, 1515 - 320, 640); boundsInWindow: Rect(0, 1515 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.843 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@28d44; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1634 - 320, 640); boundsInWindow: Rect(0, 1634 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.843 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a3ca; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1722 - 320, 640); boundsInWindow: Rect(0, 1722 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.844 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2ba50; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1810 - 320, 640); boundsInWindow: Rect(0, 1810 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.845 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2d0d6; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1898 - 320, 640); boundsInWindow: Rect(0, 1898 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.845 I/Maestro (14151): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@137a9; boundsInParent: Rect(0, 0 - 320, 24); boundsInScreen: Rect(0, 0 - 320, 24); boundsInWindow: Rect(0, 0 - 320, 24); packageName: com.android.settings; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:17:50.851 D/Maestro (14151): View hierarchy received in 97 ms

@@ -20,8 +20,10 @@ printed `2.13.0`):
   3 sessions × 5 flows = 15 flow folders, 15 manifests. Per session: 3
   passed (one after a retry), 2 failed. Flows: [ci/flows/corpus](../ci/flows/corpus).
 
-CI artifacts expire after 90 days. Whether to commit the corpus to the repo
-is an open decision (see §11).
+The corpus is committed at
+[fixtures/corpus/android-api34-maestro-2.13.0](../fixtures/corpus/android-api34-maestro-2.13.0)
+with device logs trimmed (see its NOTES.md); the untrimmed corpus is attached
+to the `cp0` GitHub release. CI artifacts expire after 90 days.
 
 **Source files** (all at tag `cli-2.13.0`):
 
@@ -210,5 +212,3 @@ Support claims cover only these rows.
 - iOS output: source only until the CP3 macOS corpus.
 - Crash, ANR, WARNED steps, `--analyze`, sharding, flow-level retries: not
   observed yet.
-- Corpus storage: 22 MB for 15 flows, almost all logcat. Committing it as is
-  makes the repo heavy.

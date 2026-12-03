@@ -1,8 +1,9 @@
-# maestro-triage: brief (v1.2)
+# maestro-triage: brief (v1.3)
 
 v1 plus the CP0 decisions (name, repo, publishing), the v1.1 amendments and
 the v1.2 fact-driven corrections (flow identity, platform and device,
-wording, tested versions).
+wording, tested versions) and the v1.3 CP0 decisions (identity with
+MAESTRO_FILENAME, corpus storage).
 
 ## Goal
 An open-source, local-first CLI that reads Maestro test output folders from
@@ -70,13 +71,16 @@ If a fact fails, stop and report before building on it.
 - Parse through manifest.json. Unknown schema version → clear error, no guess.
 - Path safety (CP1): every manifest relativePath must resolve inside its flow
   folder; otherwise reject the entry.
-- Flow identity (CP1): identity = flow name + platform. Every output that
-  aggregates across sessions says "matched by name". An optional suite
-  label from run-meta.json or --label namespaces flows from different apps
-  or workspaces. Two flows with the same name in one session (the "-2"
-  folder) are "ambiguous identity": show their results per session, never
-  aggregate them into history, and name the problem in the output. Do not
-  derive identity from the maestro.log run plan line.
+- Flow identity (CP1): identity = flow name + MAESTRO_FILENAME (the flow
+  file's base name, from commands.json) + platform. Every output that
+  aggregates across sessions says "matched by name and file name". An
+  optional suite label from run-meta.json or --label namespaces flows from
+  different apps or workspaces. Two flows in one session with the same name
+  and the same file name (e.g. same-named files in different folders) are
+  "ambiguous identity": show their results per session, never aggregate
+  them into history, and name the problem in the output. Do not derive
+  identity from the maestro.log run plan line or from "-2" folder suffixes
+  (they follow run order).
 - Platform is a first-class dimension (CP1 model, CP3 views): every view can
   be filtered by Android or iOS. Platform comes from the manifest's
   device-log artifacts when present (logcat vs simulator/xctest logs), else
@@ -120,6 +124,10 @@ If a fact fails, stop and report before building on it.
   mobile.dev.
 
 ## Fixture corpus
+Committed under fixtures/corpus/ with device logs trimmed (head and tail
+kept, a marker line in between, every trimmed file listed in NOTES.md);
+manifest.json and commands.json stay byte-exact. The full corpus is a
+compressed release asset with a SHA-256 checksum.
 Real Maestro output, generated in GitHub Actions on an Android emulator
 (API 34, google_apis, x86_64) with a pinned Maestro version. Flows target
 system apps on the image, so no custom app is needed. Seed failures in the
