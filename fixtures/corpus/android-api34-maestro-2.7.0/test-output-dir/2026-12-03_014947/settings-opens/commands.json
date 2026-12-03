@@ -1,0 +1,121 @@
+[ {
+  "command" : {
+    "defineVariablesCommand" : {
+      "env" : {
+        "SECRET_MARKER" : "mt-secret-marker-7f3a9c",
+        "MAESTRO_OUT" : "/home/runner/work/_temp/maestro-output",
+        "MAESTRO_DISABLE_UPDATE_CHECK" : "true",
+        "MAESTRO_PLANTED_TOKEN" : "mt-planted-token-41d2e8",
+        "MAESTRO_CLI_NO_ANALYTICS" : "1",
+        "MAESTRO_VERSION" : "2.7.0",
+        "MAESTRO_ZIP_SHA256" : "a4ccab6b604617e7aef6db4f885666056eabe5cfa32befaa3bc994041b8fcbb5",
+        "MAESTRO_FILENAME" : "settings-opens",
+        "MAESTRO_DEVICE_UDID" : "emulator-5554",
+        "MAESTRO_SHARD_ID" : "1",
+        "MAESTRO_SHARD_INDEX" : "0"
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1796262718417,
+    "duration" : 0,
+    "sequenceNumber" : 0,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "defineVariablesCommand" : {
+        "env" : {
+          "SECRET_MARKER" : "mt-secret-marker-7f3a9c",
+          "MAESTRO_OUT" : "/home/runner/work/_temp/maestro-output",
+          "MAESTRO_DISABLE_UPDATE_CHECK" : "true",
+          "MAESTRO_PLANTED_TOKEN" : "mt-planted-token-41d2e8",
+          "MAESTRO_CLI_NO_ANALYTICS" : "1",
+          "MAESTRO_VERSION" : "2.7.0",
+          "MAESTRO_ZIP_SHA256" : "a4ccab6b604617e7aef6db4f885666056eabe5cfa32befaa3bc994041b8fcbb5",
+          "MAESTRO_FILENAME" : "settings-opens",
+          "MAESTRO_DEVICE_UDID" : "emulator-5554",
+          "MAESTRO_SHARD_ID" : "1",
+          "MAESTRO_SHARD_INDEX" : "0"
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "applyConfigurationCommand" : {
+      "config" : {
+        "appId" : "com.android.settings",
+        "name" : "settings-opens"
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1796262718417,
+    "duration" : 1,
+    "sequenceNumber" : 1,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "applyConfigurationCommand" : {
+        "config" : {
+          "appId" : "com.android.settings",
+          "name" : "settings-opens"
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "launchAppCommand" : {
+      "appId" : "com.android.settings",
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1796262718418,
+    "duration" : 3257,
+    "sequenceNumber" : 2,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "launchAppCommand" : {
+        "appId" : "com.android.settings",
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "assertConditionCommand" : {
+      "condition" : {
+        "visible" : {
+          "textRegex" : "Network & internet",
+          "optional" : false
+        }
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1796262721679,
+    "duration" : 885,
+    "sequenceNumber" : 3,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "assertConditionCommand" : {
+        "condition" : {
+          "visible" : {
+            "textRegex" : "Network & internet",
+            "optional" : false
+          }
+        },
+        "optional" : false
+      }
+    }
+  }
+} ]

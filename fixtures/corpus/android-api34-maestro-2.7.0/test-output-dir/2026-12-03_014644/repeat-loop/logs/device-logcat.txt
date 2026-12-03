@@ -1,0 +1,401 @@
+--------- beginning of main
+12-03 01:47:14.470 I/Authzen ( 1477): [AuthZenEventHandler] Handling event: com.google.android.gms.gcm.REGISTERED
+12-03 01:47:14.493 W/gs.intelligence( 4015): Cleared Reference was only reachable from finalizer (only reported once)
+12-03 01:47:14.514 I/gs.intelligence( 4015): Background concurrent copying GC freed 42117(1938KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 5436KB/10MB, paused 55us,11us total 363.039ms
+12-03 01:47:14.517 I/Fitness ( 1431): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-03 01:47:14.522 W/SystemServiceRegistry( 2647): No service published for: persistent_data_block
+12-03 01:47:14.533 I/AiAiEcho( 1608): AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-03 01:47:14.533 I/AiAiEcho( 1608): AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-03 01:47:14.534 I/AiAiEcho( 1608): AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-03 01:47:14.550 I/GCoreUlr( 1431): Unbound from all signal providers.
+12-03 01:47:14.550 I/GCoreUlr( 1431): Stopping handler for UlrDispSvcFast
+12-03 01:47:14.551 I/Fitness ( 1431): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-03 01:47:14.565 I/Fitness ( 1431): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-03 01:47:14.567 W/.gms.persistent( 1431): Long monitor contention with owner netscheduler-queue-handler (2870) at void bytb.o(int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4) waiters=0 in int bytb.r(byps) for 455ms
+--------- beginning of system
+12-03 01:47:14.578 I/CredManSysServiceImpl(  521): CredentialManagerServiceImpl constructed for: com.google.android.gms/.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-03 01:47:14.578 I/CredManSysServiceImpl(  521): newServiceInfoLocked, mInfo null, com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService
+12-03 01:47:14.582 I/AiAiEcho( 1608): AppFetcherImpl onPackageChanged com.google.android.gms.
+12-03 01:47:14.582 I/AiAiEcho( 1608): AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-03 01:47:14.582 I/AiAiEcho( 1608): AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-03 01:47:14.638 I/Fitness ( 1431): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-03 01:47:14.731 D/BoundBrokerSvc( 1477): onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-03 01:47:14.738 W/NetworkScheduler( 1431): The extras of the task (com.google.android.gms.ocr.service.ModelCleanUpTaskService:type_[4]) are not valid to be persisted so that the task is not persisted [CONTEXT service_id=218 ]
+12-03 01:47:14.738 W/NetworkScheduler( 1431): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at awaz.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):44)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at bytb.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at byot.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:47:14.738 W/NetworkScheduler( 1431): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:14.777 I/Fitness ( 1431): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-03 01:47:14.777 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:5 exec_start_elapsed_seconds: 78 [CONTEXT service_id=218 ]
+12-03 01:47:14.803 I/Fitness ( 1431): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-03 01:47:14.817 I/Fitness ( 1431): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-03 01:47:14.831 I/Fitness ( 1431): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-03 01:47:14.840 I/Fitness ( 1431): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-03 01:47:14.888 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:5 result: 1 elapsed_millis: 352 uptime_millis: 352 exec_start_elapsed_seconds: 78 [CONTEXT service_id=218 ]
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=10170, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=<unknown>, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1720722121, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=192000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/ringtones/Perseus.ogg, _size=236343, album=ringtones, genre=null, is_alarm=0, title=Perseus, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:456)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:611)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:575)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder.$r8$lambda$z6PmNgi8nEawad46M5nyYc14aRM(SQLiteQueryBuilder.java:0)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder$$ExternalSyntheticLambda4.apply(R8$$SyntheticClass:0)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:574)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$20(MediaProvider.java:4846)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.$r8$lambda$A8_bSAcDGkyGiCcvRo57xoMQkf8(MediaProvider.java:0)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda39.apply(R8$$SyntheticClass:0)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:4836)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:4818)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:5287)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:4980)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2653)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:5339)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2644)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2246)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:938)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:928)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:834)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:319)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:435)
+12-03 01:47:14.939 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:398)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:387)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:246)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1939)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:204)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:172)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:95)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): Failed to apply ContentProviderOperation(type=insert uri=content://media/internal/file values={instance_id=null, compilation=null, disc_number=null, duration=3498, is_ringtone=1, album_artist=null, resolution=null, orientation=null, artist=<unknown>, author=null, height=null, is_drm=0, is_audiobook=0, date_modified=1720722121, writer=null, composer=null, _modifier=3, is_recording=0, datetaken=null, mime_type=audio/ogg, is_notification=0, bitrate=80000, cd_track_number=null, xmp=[], year=null, _data=/product/media/audio/ringtones/CanisMajor.ogg, _size=31133, album=ringtones, genre=null, is_alarm=0, title=Canis Major, track=null, width=null, is_music=0, document_id=null, is_podcast=0, capture_framerate=null, num_tracks=1, original_document_id=null, media_type=2} exceptionAllowed)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.DatabaseUtils.executeInsert(DatabaseUtils.java:456)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:611)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder.lambda$insert$1(SQLiteQueryBuilder.java:575)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder.$r8$lambda$z6PmNgi8nEawad46M5nyYc14aRM(SQLiteQueryBuilder.java:0)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder$$ExternalSyntheticLambda4.apply(R8$$SyntheticClass:0)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.util.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:574)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.lambda$insertAllowingUpsert$20(MediaProvider.java:4846)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.$r8$lambda$A8_bSAcDGkyGiCcvRo57xoMQkf8(MediaProvider.java:0)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda39.apply(R8$$SyntheticClass:0)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.DatabaseHelper.runWithTransaction(DatabaseHelper.java:850)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.insertAllowingUpsert(MediaProvider.java:4836)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:4818)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:5287)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:4980)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:375)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:347)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2653)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:5339)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2644)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.content.ContentResolver.applyBatch(ContentResolver.java:2246)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:938)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.maybeApplyPending(ModernMediaScanner.java:928)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:834)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:319)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:435)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:398)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:387)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:246)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaProvider.scanDirectory(MediaProvider.java:1939)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:204)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:172)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:95)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:14.940 W/ModernMediaScanner( 1610): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:15.088 E/RoleControllerServiceImpl(  841): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-03 01:47:15.090 I/Role    (  841): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-03 01:47:15.090 E/RoleControllerServiceImpl(  841): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-03 01:47:15.094 W/Role    (  841): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-03 01:47:15.146 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 79 [CONTEXT service_id=218 ]
+12-03 01:47:15.148 I/Pay     ( 1477): Device does not support HCE. [CONTEXT service_id=198 ]
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): UID for network attribution might be misset for tag 805307399 [CONTEXT service_id=39 ]
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): dhwp: FULL
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at d.N(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aobf.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aqzt.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aqzk.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aqzp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aqzk.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aqzk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aqzk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at apiy.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):51)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at apit.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:47:15.160 E/GmsConnectionFactory( 1431): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:15.174 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 2 elapsed_millis: 74 uptime_millis: 74 exec_start_elapsed_seconds: 79 [CONTEXT service_id=218 ]
+12-03 01:47:15.229 D/WifiNl80211Manager(  521): Scan result ready event
+12-03 01:47:15.229 D/WifiNative(  521): Scan result ready event
+12-03 01:47:15.251 I/WifiService(  521): startScan uid=1000
+12-03 01:47:15.321 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService started execution. cause:5 exec_start_elapsed_seconds: 79 [CONTEXT service_id=218 ]
+12-03 01:47:15.354 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService finished executing. cause:5 result: 1 elapsed_millis: 61 uptime_millis: 61 exec_start_elapsed_seconds: 79 [CONTEXT service_id=218 ]
+12-03 01:47:15.481 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.udc.service.UdcContextInitService started execution. cause:5 exec_start_elapsed_seconds: 79 [CONTEXT service_id=218 ]
+12-03 01:47:15.626 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.udc.service.UdcContextInitService finished executing. cause:5 result: 1 elapsed_millis: 162 uptime_millis: 162 exec_start_elapsed_seconds: 79 [CONTEXT service_id=218 ]
+12-03 01:47:15.878 W/libc    ( 2647): Access denied finding property "persist.adb.tls_server.enable"
+12-03 01:47:15.878 W/libc    ( 2647): Access denied finding property "service.adb.tls.port"
+12-03 01:47:15.894 I/resolv  (  336): GetAddrInfoHandler::run: {100 786532 100 983140 10132 0}
+12-03 01:47:15.897 D/TrafficStats( 2647): tagSocket(112) with statsTag=0x1809, statsUid=-1
+12-03 01:47:15.900 D/TrafficStats( 2647): tagSocket(112) with statsTag=0x1809, statsUid=-1
+12-03 01:47:15.904 D/TrafficStats( 2647): tagSocket(112) with statsTag=0x1809, statsUid=-1
+12-03 01:47:15.918 I/netd    (  336): tetherGetStats() -> {[]} <0.56ms>
+12-03 01:47:15.877 W/binder:2647_6( 2647): type=1400 audit(0.0:28): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-03 01:47:15.877 W/binder:2647_6( 2647): type=1400 audit(0.0:29): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-03 01:47:15.962 I/netd    (  336): bandwidthRemoveInterfaceQuota(eth0) <0.53ms>
+12-03 01:47:15.964 I/netd    (  336): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <2.31ms>
+12-03 01:47:15.977 I/netd    (  336): bandwidthSetGlobalAlert(2097152) <0.13ms>
+12-03 01:47:16.003 D/ActivityManager(  521): freezing 1149 com.android.bluetooth
+12-03 01:47:16.014 I/Bugle   ( 4193): BugleStartup: Registering SIM change receiver...
+12-03 01:47:16.014 I/Bugle   ( 4193): BugleStartup: Updating app config...
+12-03 01:47:16.041 I/resolv  (  336): GetAddrInfoHandler::run: {100 100 100 983140 10156 0}
+12-03 01:47:16.046 I/resolv  (  336): res_nmkquery: (QUERY, IN, AAAA)
+12-03 01:47:16.046 I/resolv  (  336): resolv_cache_lookup: FOUND IN CACHE entry=0x796f4a6907d0
+12-03 01:47:16.046 I/resolv  (  336): doQuery: rcode=0, ancount=8, return value=265
+12-03 01:47:16.054 I/resolv  (  336): res_nmkquery: (QUERY, IN, A)
+12-03 01:47:16.054 I/resolv  (  336): resolv_cache_lookup: FOUND IN CACHE entry=0x796d6a68b2f0
+12-03 01:47:16.054 I/resolv  (  336): doQuery: rcode=0, ancount=8, return value=169
+12-03 01:47:16.065 D/PackageManager(  521): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-03 01:47:16.065 D/PackageManager(  521): Clear ephemeral installer activity
+12-03 01:47:16.084 I/Checkin ( 1477): [CheckinOperation] Starting Checkin: Default Task Reason : 1 Force : false UserId : 0 Start time : 80012
+12-03 01:47:16.085 D/PackageManager(  521): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-03 01:47:16.085 D/PackageManager(  521): Clear ephemeral installer activity
+12-03 01:47:16.086 D/PackageManager(  521): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-03 01:47:16.086 D/PackageManager(  521): Clear ephemeral installer activity
+[maestro-triage fixture: 8970 lines trimmed, see NOTES.md]
+12-03 01:47:40.588 I/Maestro ( 3954): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@27694; boundsInParent: Rect(0, 0 - 320, 119); boundsInScreen: Rect(0, 1515 - 320, 640); boundsInWindow: Rect(0, 1515 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:47:40.588 I/Maestro ( 3954): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@28d1a; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1634 - 320, 640); boundsInWindow: Rect(0, 1634 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:47:40.589 I/Maestro ( 3954): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2a3a0; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1722 - 320, 640); boundsInWindow: Rect(0, 1722 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:47:40.589 I/Maestro ( 3954): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2ba26; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1810 - 320, 640); boundsInWindow: Rect(0, 1810 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:47:40.590 I/Maestro ( 3954): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2d0ac; boundsInParent: Rect(0, 0 - 320, 88); boundsInScreen: Rect(0, 1898 - 320, 640); boundsInWindow: Rect(0, 1898 - 320, 640); packageName: com.android.settings; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:47:40.592 I/Maestro ( 3954): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1377f; boundsInParent: Rect(0, 0 - 320, 24); boundsInScreen: Rect(0, 0 - 320, 24); boundsInWindow: Rect(0, 0 - 320, 24); packageName: com.android.settings; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/statusBarBackground; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-03 01:47:40.600 I/PackageUpdateTaskChimer( 1431): Scheduling Phenotype config package catchup updates to be 86400 seconds from now (1796262460599) [CONTEXT service_id=51 ]
+12-03 01:47:40.600 D/Maestro ( 3954): View hierarchy received in 43 ms
+12-03 01:47:40.609 W/SearchServiceCore( 1781): Abort, client detached.
+12-03 01:47:40.609 I/HeterodyneSyncScheduler( 1431): Scheduling adaptive one off task with window [14400, 604800] in seconds [CONTEXT service_id=51 ]
+12-03 01:47:40.611 I/BgTaskExecutorImpl( 1781): Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-03 01:47:40.634 W/JobScheduler(  521): Job didn't exist in JobStore: 98e7500 #u0a131/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-03 01:47:40.656 W/BpBinder( 1431): Large outgoing transaction of 379156 bytes, interface descriptor , code 4
+12-03 01:47:40.672 D/WindowManager(  521): captureDisplay
+12-03 01:47:40.694 I/PhenotypeBackgroundRecv( 4193): Successfully updated snapshot for com.google.android.libraries.mobileconfiguration#com.google.android.apps.messaging
+12-03 01:47:40.697 I/Bugle   ( 4193): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@d1751e6
+12-03 01:47:40.699 I/PhenotypeBackgroundRecv( 4193): Successfully updated snapshot for com.google.android.libraries.performance.primes#com.google.android.apps.messaging
+12-03 01:47:40.701 I/Bugle   ( 4193): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver@ee7cac3
+12-03 01:47:40.702 I/PhenotypeBackgroundRecv( 4193): Skipping com.google.lighter.android#com.google.android.apps.messaging which doesn't use ProcessStable flags.
+12-03 01:47:40.709 I/NamespaceManager( 1431): Package com.android.refreshratecontrol name not found! Using module version.
+12-03 01:47:40.709 W/Bugle   ( 4193): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-03 01:47:40.710 I/NamespaceManager( 1431): Package com.google.oslo name not found! Using module version.
+12-03 01:47:40.710 I/NamespaceManager( 1431): Package com.android.media name not found! Using module version.
+12-03 01:47:40.711 I/NamespaceManager( 1431): Package com.android.media.swcodec name not found! Using module version.
+12-03 01:47:40.712 I/NamespaceManager( 1431): Package com.android.appsearch name not found! Using module version.
+12-03 01:47:40.712 I/NamespaceManager( 1431): Package com.android.neuralnetworks name not found! Using module version.
+12-03 01:47:40.712 I/NamespaceManager( 1431): Package com.android.media name not found! Using module version.
+12-03 01:47:40.713 I/NamespaceManager( 1431): Package 1 name not found! Using module version.
+12-03 01:47:40.730 W/BpBinder( 1431): Large outgoing transaction of 324044 bytes, interface descriptor , code 4
+12-03 01:47:40.744 W/TimedProcessReaper( 4193): Scheduling killing of process to refresh configuration
+12-03 01:47:40.745 I/A       ( 1781): Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-03 01:47:40.747 W/SearchServiceCore( 1781): Abort, client detached.
+12-03 01:47:40.747 W/SearchServiceCore( 1781): Abort, client detached.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag bindle_flags__bloblobber_blob to integer.
+12-03 01:47:40.750 W/A       ( 1781): Can't format flag bindle_flags__velour_jar to integer.
+12-03 01:47:40.765 W/TimedProcessReaper( 4193): Scheduling killing of process to refresh configuration
+12-03 01:47:40.772 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.phenotype.service.sync.PhenotypeConfigurator finished executing. cause:5 result: 1 elapsed_millis: 11002 uptime_millis: 11002 exec_start_elapsed_seconds: 93 [CONTEXT service_id=218 ]
+12-03 01:47:40.778 I/A       ( 1781): Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-03 01:47:40.978 I/logd    (    0): logdr: UID=2000 GID=2000 PID=6478 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-03 01:47:40.784 I/A       ( 1781): Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-03 01:47:40.790 I/NamespaceManager( 1431): Package com.android.refreshratecontrol name not found! Using module version.
+12-03 01:47:40.791 I/NamespaceManager( 1431): Package com.google.oslo name not found! Using module version.
+12-03 01:47:40.791 I/NamespaceManager( 1431): Package com.android.media name not found! Using module version.
+12-03 01:47:40.791 I/NamespaceManager( 1431): Package com.android.media.swcodec name not found! Using module version.
+12-03 01:47:40.791 I/NamespaceManager( 1431): Package com.android.appsearch name not found! Using module version.
+12-03 01:47:40.793 I/NamespaceManager( 1431): Package com.android.neuralnetworks name not found! Using module version.
+12-03 01:47:40.793 I/NamespaceManager( 1431): Package com.android.media name not found! Using module version.
+12-03 01:47:40.793 I/NamespaceManager( 1431): Package 1 name not found! Using module version.
+12-03 01:47:40.799 I/BugleRcsProvisioning( 4193): BugleSystemBindingManager: onBuglePhenotypeFlagChanged
+12-03 01:47:40.801 I/PhenotypeBackgroundRecv( 6135): Successfully updated snapshot for com.google.android.libraries.notifications.platform#com.google.android.googlequicksearchbox
+12-03 01:47:40.801 I/BugleTransport( 4193): onBuglePhenotypeFlagChanged: kicking off updateActiveTransport
+12-03 01:47:40.802 I/BugleRcsEngine( 4193): [45] brnl.h: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-03 01:47:40.803 W/BugleRcsEngine( 4193): [45] bpxc.w: Unable to send diagnostic log
+12-03 01:47:40.803 W/BugleAction( 4193): Null config in BugleSharedPrefs
+12-03 01:47:40.803 W/BugleAction( 4193): Failed to get msisdn from Bugle
+12-03 01:47:40.803 W/BugleAction( 4193): Failed to get msisdn from RcsProfileService
+12-03 01:47:40.803 W/BugleAction( 4193): cksi: Jibe SDK Service not available. Is the Jibe SDK service running? Did you call connect() and wait for the notification before calling an API function?
+12-03 01:47:40.803 W/BugleAction( 4193): 	at cksa.b(PG:2)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at com.google.android.rcs.client.profile.RcsProfileService.g(PG:1)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at com.google.android.rcs.client.profile.RcsProfileService.getMsisdn(PG:3)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at awsw.aj(PG:17)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at awsw.z(PG:2)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at aule.k(PG:1)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at aulc.call(Unknown Source:2)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at cnsg.a(PG:1)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at cnpm.a(PG:3)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at ctfv.a(PG:1)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at ctet.run(PG:4)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at ctfx.run(PG:1)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at bxfd.run(PG:1)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at bxef.run(PG:2)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:40.803 W/BugleAction( 4193): 	at bxfj.run(PG:5)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): Bugle: SubscriptionMetadataUtils get: unexpected subId = -2, replacing with -1
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): cpwb: FULL
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bdsy.h(PG:6)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bdvp.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bgit.<init>(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bgiu.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.ai(PG:3)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.aj(PG:25)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.z(PG:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at aule.k(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at aulc.call(Unknown Source:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at cnsg.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at cnpm.a(PG:3)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctfv.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctet.run(PG:4)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctfx.run(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxfd.run(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxef.run(PG:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxfj.run(PG:5)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): Bugle: SubscriptionMetadataUtils get: unexpected subId = -2, replacing with -1
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): cpwb: FULL
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bdsy.h(PG:6)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bgit.<init>(PG:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bgiu.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.ai(PG:3)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.aj(PG:25)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.z(PG:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at aule.k(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at aulc.call(Unknown Source:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at cnsg.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at cnpm.a(PG:3)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctfv.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctet.run(PG:4)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctfx.run(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxfd.run(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxef.run(PG:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxfj.run(PG:5)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): Bugle: SubscriptionMetadataUtils get: unexpected subId = -2, replacing with -1
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): cpwb: FULL
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bdsy.h(PG:6)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.ai(PG:18)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.aj(PG:25)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at awsw.z(PG:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at aule.k(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at aulc.call(Unknown Source:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at cnsg.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at cnpm.a(PG:3)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctfv.a(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctet.run(PG:4)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at ctfx.run(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxfd.run(PG:1)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxef.run(PG:2)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:40.804 W/SubscriptionMetadataUti( 4193): 	at bxfj.run(PG:5)
+12-03 01:47:40.804 I/Bugle   ( 4193): SubscriptionUtilsAsOfLMR1: getActiveSubscriptionInfo(): empty sub info for subscription{id:-1}
+12-03 01:47:40.804 I/Bugle   ( 4193): SubscriptionUtilsAsOfLMR1: getActiveSubscriptionInfo(): empty sub info for subscription{id:-1}
+12-03 01:47:40.804 W/Bugle   ( 4193): SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-03 01:47:40.807 I/PhenotypeBackgroundRecv( 6135): Skipping com.google.android.apps.search.assistant.mobile.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-03 01:47:40.807 I/PhenotypeBackgroundRecv( 6135): Skipping assistant_auto_tng_libraries_device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-03 01:47:40.808 I/PhenotypeBackgroundRecv( 6135): Skipping com.google.android.apps.search.assistant.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-03 01:47:40.808 I/PhenotypeBackgroundRecv( 6135): Skipping com.google.android.libraries.search.googleapp.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-03 01:47:40.810 I/BugleTransport( 4193): isChatAvailable: RcsAvailability is DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-03 01:47:40.811 I/BugleRcsEngine( 4193): [40] bptz.run: SystemBindingManager: SystemBinding enabled: true
+12-03 01:47:40.811 I/BugleRcsEngine( 4193): [40] bpua.b: System Binding updated
+12-03 01:47:40.813 W/BugleRcsEngine( 4193): [86] bpxc.w: Unable to send diagnostic log
+12-03 01:47:40.813 I/PhenotypeBackgroundRecv( 6135): Skipping com.google.android.apps.search.assistant.mobile.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-03 01:47:40.817 I/PhenotypeBackgroundRecv( 6135): Skipping com.google.android.libraries.search.googleapp.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-03 01:47:40.834 W/BugleAction( 4193): No default number, returning empty msisdn
+12-03 01:47:40.834 I/BugleTransport( 4193): updateActiveTransport: refreshing chat transport
+12-03 01:47:40.835 I/BugleTransport( 4193): RCS Configuration is empty. Enabled transport is Dual Reg [CONTEXT ratelimit_period="5 SECONDS" skipped=3 ]
+12-03 01:47:40.835 I/BugleTransport( 4193): refreshChatTransport: isChatAvailable: false, enabledTransport: 1, configuration: <empty>
+12-03 01:47:40.839 I/RcsClientLib( 4193): Connecting RcsEngineLifecycleService
+12-03 01:47:40.845 W/RcsClientLib( 4193): No CS.apk RCS service found. Is RCS running in Bugle?
+12-03 01:47:40.847 I/RcsClientLib( 4193): shouldUseCarrierServicesJibeService: false, CarrierServices rcs service found: false
+12-03 01:47:40.848 D/ConnectivityService(  521): requestNetwork for uid/pid:10156/1780 activeRequest: null callbackRequest: 138 [NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-03 01:47:40.850 D/ConnectivityService(  521): NetReassign [139 : null → 100] [c 0] [a 1] [i 0]
+12-03 01:47:40.850 D/WifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-03 01:47:40.850 D/UntrustedWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-03 01:47:40.850 D/OemPaidWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-03 01:47:40.850 D/MultiInternetWifiNetworkFactory(  521): got request NetworkRequest [ REQUEST id=139, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10156 RequestorUid: 10156 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-03 01:47:40.859 I/A       ( 1781): Refusing EXCLUSIVE task 24, it is already pending. Try again in 316 seconds.
+12-03 01:47:40.860 W/TimedProcessReaper( 1781): Scheduling killing of process to refresh configuration
+12-03 01:47:40.862 I/FedAssExpListener( 1781): Fed-ass not supported for signed out users.
+12-03 01:47:40.862 I/OpaEligibilityChecker( 1781): send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-03 01:47:40.872 I/A       ( 1781): NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-03 01:47:40.873 I/RcsClientLib( 4193): com.google.android.rcs.client.lifecycle.RcsEngineLifecycleService connected
+12-03 01:47:40.873 I/FedAssExpListener( 1781): Successfully processed experiments changed.
+12-03 01:47:40.878 I/NamespaceManager( 1431): Package com.android.refreshratecontrol name not found! Using module version.
+12-03 01:47:40.879 I/NamespaceManager( 1431): Package com.google.oslo name not found! Using module version.
+12-03 01:47:40.882 I/NamespaceManager( 1431): Package com.android.media name not found! Using module version.
+12-03 01:47:40.883 I/NamespaceManager( 1431): Package com.android.media.swcodec name not found! Using module version.
+12-03 01:47:40.883 I/NamespaceManager( 1431): Package com.android.appsearch name not found! Using module version.
+12-03 01:47:40.885 I/A       ( 1781): Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-03 01:47:40.885 W/SearchServiceCore( 1781): Abort, client detached.
+12-03 01:47:40.886 I/NamespaceManager( 1431): Package com.android.neuralnetworks name not found! Using module version.
+12-03 01:47:40.886 I/NamespaceManager( 1431): Package com.android.media name not found! Using module version.
+12-03 01:47:40.886 I/NamespaceManager( 1431): Package 1 name not found! Using module version.

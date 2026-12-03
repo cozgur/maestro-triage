@@ -9,9 +9,9 @@ real output generated in this repo's CI.
 `81492bbb1f57d4aa4745d4b985a422f2c738e211`.
 
 **Real output** (GitHub Actions, ubuntu-24.04, Android emulator API 34
-`google_apis` x86_64, device `sdk_gphone64_x86_64`, Android 14, Maestro
-2.13.0 from the release zip with its SHA-256 verified, `maestro --version`
-printed `2.13.0`):
+`google_apis` x86_64, device `sdk_gphone64_x86_64`, Android 14, Maestro from
+the release zip with its SHA-256 verified; `maestro --version` printed the
+pinned version):
 
 - Trial run [47008904335](https://github.com/cozgur/maestro-triage/actions/runs/47008904335)
   (flows and workflow at commit
@@ -19,13 +19,24 @@ printed `2.13.0`):
   1 session, 2 flows (1 passed, 1 failed). Uploaded `--test-output-dir` and
   `~/.maestro/tests`.
 - Corpus run [47009559426](https://github.com/cozgur/maestro-triage/actions/runs/47009559426):
-  3 sessions × 5 flows = 15 flow folders, 15 manifests. Per session: 3
-  passed (one after a retry), 2 failed. Flows: [ci/flows/corpus](../ci/flows/corpus).
+  Maestro 2.13.0, 3 sessions × 5 flows. Per session: 3 passed (one after a
+  retry), 2 failed. Its untrimmed output is attached to the `cp0` release.
+- Corpus run [47014117495](https://github.com/cozgur/maestro-triage/actions/runs/47014117495)
+  (CP1, commit fc4c0ee): Maestro **2.13.0 and 2.7.0**, each 3 sessions × 10
+  flows, with run-meta.json. Adds `no-name`, `repeat-loop`,
+  `nested-runflow`, `retry-exhausted` and `secret-input`. Flows:
+  [ci/flows/corpus](../ci/flows/corpus).
 
-The corpus is committed at
+The run 47014117495 corpora are committed at
 [fixtures/corpus/android-api34-maestro-2.13.0](../fixtures/corpus/android-api34-maestro-2.13.0)
-with device logs trimmed (see its NOTES.md); the untrimmed corpus is attached
-to the `cp0` GitHub release. CI artifacts expire after 90 days.
+and [fixtures/corpus/android-api34-maestro-2.7.0](../fixtures/corpus/android-api34-maestro-2.7.0)
+with device logs trimmed (see their NOTES.md). CI artifacts expire after 90
+days.
+
+**2.7.0 vs 2.13.0:** for all 10 corpus flows, manifest entries, command keys
+and fields, statuses, depths, metadata keys, artifact paths and error
+messages are identical; only the workflow's `MAESTRO_VERSION` and
+`MAESTRO_ZIP_SHA256` env values differ. Facts marked ✅ hold for both.
 
 **Source files** (all at tag `cli-2.13.0`):
 
@@ -117,7 +128,7 @@ Real sample (failed step, trial run):
 | 3.2 | `command` is a single-key object named after the internal command class: `tapOnElement`, `assertConditionCommand` (for `assertVisible`, `assertNotVisible` and `assertTrue`), `launchAppCommand`, `evalScriptCommand`, `retryCommand`, `defineVariablesCommand`, `applyConfigurationCommand`. These are not the YAML names. | ✅ ⚠️ | — |
 | 3.3 | Every flow starts with `defineVariablesCommand` (seq 0) and `applyConfigurationCommand` (seq 1). They count in `sequenceNumber`, so the first YAML step is seq 2 / `step-003`. | ✅ | — |
 | 3.4 | `metadata`: `status`, `timestamp` (epoch ms, start), `duration` (ms), `error` `{message, debugMessage}`, `sequenceNumber`, `depth`, `evaluatedCommand`, `artifacts` `[{type, path}]`. Zero values (`sequenceNumber: 0`, `depth: 0`, `duration: 0`) are kept; null/empty `error` and `artifacts` are omitted. | ✅ | `FDO`, `TOW` |
-| 3.5 | Statuses seen: COMPLETED, FAILED. Also possible: PENDING, RUNNING, WARNED (failed `optional: true` step), SKIPPED. | ✅ / 📄 | CommandStatus.kt |
+| 3.5 | Statuses seen: COMPLETED, FAILED, WARNED (a failed `optional: true` step, `repeat-loop`). Also possible: PENDING, RUNNING, SKIPPED. | ✅ / 📄 | CommandStatus.kt |
 | 3.6 | No flow-level status. Rule that matched the CI console in all 15 corpus flows: flow failed ⇔ some depth-0 step is FAILED. | ✅ | corpus run |
 | 3.7 | Error messages seen: `Element not found: Text matching regex: <text>` (tapOn); `Assertion is false: "<text>" is not visible` (assertNotVisible); `Assertion is false: false is true` (assertTrue). A failed `assertVisible` is also `Assertion is false: …`, not "Element not found". | ✅ / 📄 last sentence | corpus run |
 
@@ -137,19 +148,22 @@ seq depth command                 status
 |---|------|--------|
 | 3a.1 | Each attempt's steps get new sequence numbers; a failed attempt keeps its FAILED entry and its screenshot/hierarchy (`step-007-assertCondition`). | ✅ |
 | 3a.2 | **No attempt number or attempt boundary is recorded.** Attempts can only be inferred: the children that follow a `retryCommand` at depth+1, restarting when the first child command repeats. | ✅ ⚠️ |
-| 3a.3 | The `retryCommand` entry comes before its children. Seen: COMPLETED after a successful retry. Its status when all retries are exhausted was not observed. | ✅ / 📄 |
-| 3a.4 | Flow-level retries (whole-flow reruns) were not tested. | — |
+| 3a.3 | The `retryCommand` entry comes before its children and carries the final status: COMPLETED after a successful retry; FAILED, with the last attempt's error message, when retries run out (`retry-exhausted`: 2 attempts, both FAILED). | ✅ |
+| 3a.4 | The `retryCommand` entry lists its declared children (`commands`), so attempts can be checked against that list (used by the parser). | ✅ |
+| 3a.5 | `repeat` produces `repeatCommand` with its iterations as depth+1 children, also without iteration numbers. | ✅ |
+| 3a.6 | The local CLI has no flow-level retry option (`TC` options); there are no whole-flow reruns within a session. | 📄 |
 
 ## 4. Screenshots and hierarchy
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 4.1 | In a normal run only FAILED (and, from source, WARNED) steps get a screenshot + hierarchy pair. Flows with no FAILED/WARNED step have neither folder; a flow that passed on retry keeps the failed attempt's pair. | ✅ ⚠️ WARNED not in brief | `AG` |
+| 4.1 | In a normal run only FAILED and WARNED steps get a screenshot + hierarchy pair (same in 2.7.0). Flows with no FAILED/WARNED step have neither folder; a flow that passed on retry keeps the failed attempt's pair. | ✅ ⚠️ WARNED not in brief | `AG` |
 | 4.2 | With `maestro test --analyze` (local CLI) and on Maestro Cloud, every visible step and composite gets a pre-step screenshot, plus `screenshots/final.png` and a full-run `screen-recording.mp4`. The 2.7.0 changelog says "capture a screenshot before every step"; 2.7.0 may differ from 2.13.0 here (checked in CP1). | 📄 | `AG` `captureFullArtifacts`, `TC` line 622 |
 | 4.3 | Stem `step-<NNN>[-<type>[-<arg>]]`, NNN = seq + 1, zero-padded to 3. Seen: `step-004-tapOnElement-This_element_does_not_exist`, `step-005-assertCondition-Network_&_internet`, `step-007-assertCondition` (no arg). Spaces and path separators become `_`; `&` is kept; `<>:"\|?*` and control characters are removed; the slug is cut at 40 characters. | ✅ / 📄 removals and cut | `SAN` |
 | 4.4 | Screenshot and hierarchy share the stem (`.png` / `.json`). The schema text's `step-<N>.json` is wrong; the code is right. | ✅ | `SAN`, `SCH` |
 | 4.5 | Hierarchy JSON: a tree with a top-level `children` key, 66 KB for one settings screen. | ✅ | — |
-| 4.6 | Composite commands get a screenshot but no hierarchy. | 📄 | `SAN` |
+| 4.6 | Composite commands get a screenshot but no hierarchy (`step-004-retry.png` in `retry-exhausted`). | ✅ | `SAN` |
+| 4.7 | The step file name uses the **unevaluated** selector text: `secret-input` produced `step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.png` (variable name, cut at 40 characters), not the value. | ✅ | `SAN` |
 
 ## 5. Logs, crash and ANR
 
@@ -182,11 +196,12 @@ seq depth command                 status
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 8.1 | Flow name = config `name:` if set, else the file name without extension. Confirmed both ways: `settings-opens` (from `name:`), `wrong-selector` (from file name; trial run only, its artifacts expire 2027-03-03; the committed corpus has no flow without `name:`). | ✅ | `TSI`, TestRunner.kt |
+| 8.1 | Flow name = config `name:` if set, else the file name without extension. Confirmed both ways: `settings-opens` (from `name:`), `no-name` (from the file name). | ✅ | `TSI`, TestRunner.kt |
 | 8.2 | The flow folder is that name, sanitized: `/` → `_`, `-shard-N` when sharded, `-2`, `-3`… on collision; names over 234 bytes (255 minus room for hash, shard and collision suffixes) are cut and get `-<8 hex chars>`. | ✅ `-2`; rest 📄 | `TDR` |
-| 8.3 | **`-2` depends on run order, not file order.** In every corpus session, `settings-opens.yaml` got `settings-opens` and `duplicate-name.yaml` (same `name:`) got `settings-opens-2`. Execution order was wrong-selector, wrong-assertion, settings-opens, duplicate-name, passes-on-retry (not alphabetical). | ✅ | corpus run |
+| 8.3 | **`-2` depends on run order, not file order, and the order changes.** Run 47009559426: `settings-opens.yaml` → `settings-opens`, `duplicate-name.yaml` → `settings-opens-2`. Run 47014117495 (more files): the same under 2.7.0, but **the other way round under 2.13.0**, in all 3 sessions. | ✅ | corpus runs |
 | 8.4 | **`commands.json` carries `MAESTRO_FILENAME`** (the flow file's base name, no extension, no directory) in the `defineVariablesCommand` env. From source, Maestro sets it after user values, so it overrides them. It distinguished the two `settings-opens*` folders in every session. | ✅ / 📄 override; ⚠️ new | `ENVK` `withDefaultEnvVars` |
 | 8.5 | No source path or workspace in the bundle. The session `maestro.log` lists full flow paths in its `ExecutionPlan(...)` line (log text, not a contract). | ✅ | `TC` |
+| 8.6 | Inside a nested `runFlow` there is no new `defineVariablesCommand`; `MAESTRO_FILENAME` stays the top-level flow's. The `runFlowCommand` has `sourceDescription`, the subflow path as written in the YAML (`subflows/check-home.yaml`). | ✅ | `nested-runflow` |
 
 ## 9. Device, platform, OS and configuration metadata
 
@@ -206,20 +221,18 @@ Support claims cover only these rows.
 
 | Maestro CLI | Manifest schema | Platform | Evidence | Status |
 |-------------|-----------------|----------|----------|--------|
-| 2.13.0 | v1 | Android (emulator API 34) | runs 47008904335, 47009559426 | ✅ |
-| 2.13.0 | v1 | iOS | — | not tested |
-| 2.7.0 | — | — | — | planned for CP1 |
+| 2.13.0 | v1 | Android (emulator API 34) | runs 47008904335, 47009559426, 47014117495 | ✅ |
+| 2.7.0 | v1 | Android (emulator API 34) | run 47014117495 | ✅ |
+| 2.7.0, 2.13.0 | v1 | iOS | — | not tested |
 
 ## 11. Open points (not blocking CP0)
 
 - iOS output: source only until the CP3 macOS corpus.
-- Crash, ANR, WARNED steps, `--analyze`, sharding, flow-level retries,
-  exhausted retries: not observed yet.
-- Maestro 2.7.0 may differ (its changelog mentions a screenshot before every
-  step); checked when 2.7.0 is added in CP1.
+- Crash, ANR, `--analyze`, sharding: not observed yet.
+- Versions between 2.7.0 and 2.13.0 were not run; they are not claimed.
 - The emulator and system image revisions are not pinned, so a regenerated
   corpus can differ in logcat and hierarchy bytes.
 - Workflow env values named `MAESTRO_*` end up in `commands.json` (§7.1), so
-  changing them changes the corpus bytes. The committed corpus has
+  changing them changes the corpus bytes. The cp0 corpus had
   `MAESTRO_DISABLE_UPDATE_CHECK=1`, which Maestro ignores (it expects
-  `true`); the workflow now sets `true`.
+  `true`); since run 47014117495 the workflow sets `true`.

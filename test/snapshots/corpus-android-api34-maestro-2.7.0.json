@@ -1,0 +1,3846 @@
+{
+  "sessions": [
+    {
+      "root": 0,
+      "id": "2026-12-03_014644",
+      "folder": "2026-12-03_014644",
+      "startedAtLocal": "2026-12-03T01:46:44",
+      "runMeta": {
+        "commit": "fc4c0ee8893aa112b6cd5b82152df993be96dcee",
+        "branch": "main",
+        "buildId": "47014117495-1-run1",
+        "suiteLabel": "maestro-triage-corpus",
+        "platform": "android",
+        "deviceModel": "sdk_gphone64_x86_64",
+        "osVersion": "14"
+      },
+      "flows": [
+        {
+          "folder": "2026-12-03_014644/nested-runflow",
+          "flowName": "nested-runflow",
+          "nameSource": "folder",
+          "fileName": "nested-runflow",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"nested-runflow\",\"nested-runflow\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262419761,
+          "durationMs": 13126,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262419761,
+              "durationMs": 7,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262419770,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262419771,
+              "durationMs": 10309,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "runFlow",
+              "target": "subflows/check-home.yaml",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262430080,
+              "durationMs": 2807,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262430082,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262430083,
+              "durationMs": 2803,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/nested-runflow/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/nested-runflow/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/nested-runflow/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 1068276 bytes, file 50297 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/no-name",
+          "flowName": "no-name",
+          "nameSource": "folder",
+          "fileName": "no-name",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"no-name\",\"no-name\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262566443,
+          "durationMs": 4092,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262566443,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262566444,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262566445,
+              "durationMs": 3111,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262569560,
+              "durationMs": 975,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/no-name/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/no-name/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/no-name/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 137762 bytes, file 88132 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/passes-on-retry",
+          "flowName": "passes-on-retry",
+          "nameSource": "folder",
+          "fileName": "passes-on-retry",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"passes-on-retry\",\"passes-on-retry\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": true,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262578797,
+          "durationMs": 4667,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262578797,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262578797,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262578798,
+              "durationMs": 3236,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262582035,
+              "durationMs": 67,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "retry",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262582102,
+              "durationMs": 1362,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262582102,
+              "durationMs": 9,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 6,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "scriptCondition",
+              "status": "FAILED",
+              "startedAtMs": 1796262582111,
+              "durationMs": 719,
+              "error": {
+                "message": "Assertion is false: false is true",
+                "debugMessage": "Assertion 'false is true' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014644/passes-on-retry/screen-hierarchy/step-007-assertCondition.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/passes-on-retry/screenshots/step-007-assertCondition.png"
+                }
+              ]
+            },
+            {
+              "seq": 7,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262583332,
+              "durationMs": 5,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 8,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "scriptCondition",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262583337,
+              "durationMs": 3,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 9,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262583340,
+              "durationMs": 123,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [
+            {
+              "seq": 4,
+              "status": "COMPLETED",
+              "maxRetries": 2,
+              "identifiable": true,
+              "reason": null,
+              "attempts": [
+                {
+                  "number": 1,
+                  "firstSeq": 5,
+                  "lastSeq": 6,
+                  "failed": true
+                },
+                {
+                  "number": 2,
+                  "firstSeq": 7,
+                  "lastSeq": 9,
+                  "failed": false
+                }
+              ],
+              "recovered": true
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/passes-on-retry/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014644/passes-on-retry/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014644/passes-on-retry/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/passes-on-retry/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/passes-on-retry/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 186172 bytes, file 116595 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/repeat-loop",
+          "flowName": "repeat-loop",
+          "nameSource": "folder",
+          "fileName": "repeat-loop",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"repeat-loop\",\"repeat-loop\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 2,
+          "startedAtMs": 1796262434683,
+          "durationMs": 26252,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262434683,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262434685,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262434686,
+              "durationMs": 6836,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "repeat",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262441522,
+              "durationMs": 19413,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262441524,
+              "durationMs": 2585,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded optional miss\"",
+              "status": "WARNED",
+              "startedAtMs": 1796262444110,
+              "durationMs": 14844,
+              "error": null,
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014644/repeat-loop/screen-hierarchy/step-006-assertCondition-Seeded_optional_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/repeat-loop/screenshots/step-006-assertCondition-Seeded_optional_miss.png"
+                }
+              ]
+            },
+            {
+              "seq": 6,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262459921,
+              "durationMs": 313,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 7,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded optional miss\"",
+              "status": "WARNED",
+              "startedAtMs": 1796262460235,
+              "durationMs": 508,
+              "error": null,
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014644/repeat-loop/screen-hierarchy/step-008-assertCondition-Seeded_optional_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/repeat-loop/screenshots/step-008-assertCondition-Seeded_optional_miss.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/repeat-loop/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014644/repeat-loop/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014644/repeat-loop/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/repeat-loop/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/repeat-loop/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2269301 bytes, file 56663 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/retry-exhausted",
+          "flowName": "retry-exhausted",
+          "nameSource": "folder",
+          "fileName": "retry-exhausted",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"retry-exhausted\",\"retry-exhausted\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262512060,
+          "durationMs": 21138,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262512060,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262512061,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262512062,
+              "durationMs": 3184,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "retry",
+              "target": null,
+              "status": "FAILED",
+              "startedAtMs": 1796262515247,
+              "durationMs": 17951,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/retry-exhausted/screenshots/step-004-retry.png"
+                }
+              ]
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded retry miss\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262515250,
+              "durationMs": 17304,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014644/retry-exhausted/screen-hierarchy/step-005-assertCondition-Seeded_retry_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/retry-exhausted/screenshots/step-005-assertCondition-Seeded_retry_miss.png"
+                }
+              ]
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded retry miss\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262532740,
+              "durationMs": 282,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014644/retry-exhausted/screen-hierarchy/step-006-assertCondition-Seeded_retry_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/retry-exhausted/screenshots/step-006-assertCondition-Seeded_retry_miss.png"
+                }
+              ]
+            }
+          ],
+          "retries": [
+            {
+              "seq": 3,
+              "status": "FAILED",
+              "maxRetries": 1,
+              "identifiable": true,
+              "reason": null,
+              "attempts": [
+                {
+                  "number": 1,
+                  "firstSeq": 4,
+                  "lastSeq": 4,
+                  "failed": true
+                },
+                {
+                  "number": 2,
+                  "firstSeq": 5,
+                  "lastSeq": 5,
+                  "failed": true
+                }
+              ],
+              "recovered": false
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/retry-exhausted/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014644/retry-exhausted/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014644/retry-exhausted/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/retry-exhausted/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/retry-exhausted/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2979635 bytes, file 208739 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/secret-input",
+          "flowName": "secret-input",
+          "nameSource": "folder",
+          "fileName": "secret-input",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"secret-input\",\"secret-input\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262533365,
+          "durationMs": 32753,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262533365,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262533366,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262533367,
+              "durationMs": 3056,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "tapOnElement",
+              "target": "text=\"Search settings\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262536424,
+              "durationMs": 4820,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "inputText",
+              "target": "[redacted input]",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262541245,
+              "durationMs": 7598,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"[redacted] not on screen\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262548844,
+              "durationMs": 17274,
+              "error": {
+                "message": "Assertion is false: \"[redacted] not on screen\" is visible",
+                "debugMessage": "Assertion '\"[redacted] not on screen\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014644/secret-input/screen-hierarchy/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/secret-input/screenshots/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/secret-input/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014644/secret-input/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014644/secret-input/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/secret-input/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/secret-input/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 1554333 bytes, file 170354 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/settings-opens",
+          "flowName": "settings-opens",
+          "nameSource": "folder",
+          "fileName": "settings-opens",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"settings-opens\",\"settings-opens\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262570593,
+          "durationMs": 4126,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262570593,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262570594,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262570595,
+              "durationMs": 3183,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262573778,
+              "durationMs": 941,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/settings-opens/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/settings-opens/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/settings-opens/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 140939 bytes, file 91853 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/settings-opens-2",
+          "flowName": "settings-opens",
+          "nameSource": "folder-suffix-removed",
+          "fileName": "duplicate-name",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"settings-opens\",\"duplicate-name\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262574774,
+          "durationMs": 3961,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262574774,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262574775,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262574775,
+              "durationMs": 3126,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262577902,
+              "durationMs": 833,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/settings-opens-2/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/settings-opens-2/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/settings-opens-2/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 142110 bytes, file 92175 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/wrong-assertion",
+          "flowName": "wrong-assertion",
+          "nameSource": "folder",
+          "fileName": "wrong-assertion",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"wrong-assertion\",\"wrong-assertion\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262487478,
+          "durationMs": 24241,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262487478,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262487480,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262487481,
+              "durationMs": 7013,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262494494,
+              "durationMs": 1110,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "notVisible text=\"Network & internet\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262495605,
+              "durationMs": 16114,
+              "error": {
+                "message": "Assertion is false: \"Network & internet\" is not visible",
+                "debugMessage": "Assertion '\"Network & internet\" is not visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014644/wrong-assertion/screen-hierarchy/step-005-assertCondition-Network_&_internet.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/wrong-assertion/screenshots/step-005-assertCondition-Network_&_internet.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/wrong-assertion/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014644/wrong-assertion/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014644/wrong-assertion/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/wrong-assertion/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/wrong-assertion/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 3643144 bytes, file 191523 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014644/wrong-selector",
+          "flowName": "wrong-selector",
+          "nameSource": "folder",
+          "fileName": "wrong-selector",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"wrong-selector\",\"wrong-selector\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262461325,
+          "durationMs": 25240,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262461325,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262461327,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262461327,
+              "durationMs": 7644,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "tapOnElement",
+              "target": "text=\"Seeded missing element\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262468972,
+              "durationMs": 17593,
+              "error": {
+                "message": "Element not found: Text matching regex: Seeded missing element",
+                "debugMessage": "Element with Text matching regex: Seeded missing element not found. Check the UI hierarchy in debug artifacts to verify if the element exists.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state.\n- This could be a real regression that needs to be addressed."
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014644/wrong-selector/screen-hierarchy/step-004-tapOnElement-Seeded_missing_element.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014644/wrong-selector/screenshots/step-004-tapOnElement-Seeded_missing_element.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014644/wrong-selector/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014644/wrong-selector/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014644/wrong-selector/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014644/wrong-selector/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014644/wrong-selector/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 4029556 bytes, file 105535 bytes"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "root": 0,
+      "id": "2026-12-03_014947",
+      "folder": "2026-12-03_014947",
+      "startedAtLocal": "2026-12-03T01:49:47",
+      "runMeta": {
+        "commit": "fc4c0ee8893aa112b6cd5b82152df993be96dcee",
+        "branch": "main",
+        "buildId": "47014117495-1-run2",
+        "suiteLabel": "maestro-triage-corpus",
+        "platform": "android",
+        "deviceModel": "sdk_gphone64_x86_64",
+        "osVersion": "14"
+      },
+      "flows": [
+        {
+          "folder": "2026-12-03_014947/nested-runflow",
+          "flowName": "nested-runflow",
+          "nameSource": "folder",
+          "fileName": "nested-runflow",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"nested-runflow\",\"nested-runflow\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262594067,
+          "durationMs": 4384,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262594067,
+              "durationMs": 11,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262594079,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262594080,
+              "durationMs": 3468,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "runFlow",
+              "target": "subflows/check-home.yaml",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262597549,
+              "durationMs": 902,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262597551,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262597551,
+              "durationMs": 900,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/nested-runflow/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/nested-runflow/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/nested-runflow/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 151316 bytes, file 74113 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/no-name",
+          "flowName": "no-name",
+          "nameSource": "folder",
+          "fileName": "no-name",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"no-name\",\"no-name\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262714142,
+          "durationMs": 4219,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262714142,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262714143,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262714143,
+              "durationMs": 3259,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262717402,
+              "durationMs": 959,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/no-name/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/no-name/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/no-name/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 145788 bytes, file 76397 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/passes-on-retry",
+          "flowName": "passes-on-retry",
+          "nameSource": "folder",
+          "fileName": "passes-on-retry",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"passes-on-retry\",\"passes-on-retry\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": true,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262726692,
+          "durationMs": 4647,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262726692,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262726692,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262726693,
+              "durationMs": 3237,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262729930,
+              "durationMs": 63,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "retry",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262729993,
+              "durationMs": 1346,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262729994,
+              "durationMs": 8,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 6,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "scriptCondition",
+              "status": "FAILED",
+              "startedAtMs": 1796262730003,
+              "durationMs": 749,
+              "error": {
+                "message": "Assertion is false: false is true",
+                "debugMessage": "Assertion 'false is true' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014947/passes-on-retry/screen-hierarchy/step-007-assertCondition.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/passes-on-retry/screenshots/step-007-assertCondition.png"
+                }
+              ]
+            },
+            {
+              "seq": 7,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262731253,
+              "durationMs": 4,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 8,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "scriptCondition",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262731258,
+              "durationMs": 2,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 9,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262731260,
+              "durationMs": 79,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [
+            {
+              "seq": 4,
+              "status": "COMPLETED",
+              "maxRetries": 2,
+              "identifiable": true,
+              "reason": null,
+              "attempts": [
+                {
+                  "number": 1,
+                  "firstSeq": 5,
+                  "lastSeq": 6,
+                  "failed": true
+                },
+                {
+                  "number": 2,
+                  "firstSeq": 7,
+                  "lastSeq": 9,
+                  "failed": false
+                }
+              ],
+              "recovered": true
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/passes-on-retry/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014947/passes-on-retry/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014947/passes-on-retry/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/passes-on-retry/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/passes-on-retry/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 185842 bytes, file 123537 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/repeat-loop",
+          "flowName": "repeat-loop",
+          "nameSource": "folder",
+          "fileName": "repeat-loop",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"repeat-loop\",\"repeat-loop\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 2,
+          "startedAtMs": 1796262599316,
+          "durationMs": 21773,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262599316,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262599317,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262599318,
+              "durationMs": 3621,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "repeat",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262602939,
+              "durationMs": 18150,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262602944,
+              "durationMs": 873,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded optional miss\"",
+              "status": "WARNED",
+              "startedAtMs": 1796262603818,
+              "durationMs": 16334,
+              "error": null,
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014947/repeat-loop/screen-hierarchy/step-006-assertCondition-Seeded_optional_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/repeat-loop/screenshots/step-006-assertCondition-Seeded_optional_miss.png"
+                }
+              ]
+            },
+            {
+              "seq": 6,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262620479,
+              "durationMs": 98,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 7,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded optional miss\"",
+              "status": "WARNED",
+              "startedAtMs": 1796262620577,
+              "durationMs": 331,
+              "error": null,
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014947/repeat-loop/screen-hierarchy/step-008-assertCondition-Seeded_optional_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/repeat-loop/screenshots/step-008-assertCondition-Seeded_optional_miss.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/repeat-loop/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014947/repeat-loop/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014947/repeat-loop/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/repeat-loop/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/repeat-loop/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2976933 bytes, file 204283 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/retry-exhausted",
+          "flowName": "retry-exhausted",
+          "nameSource": "folder",
+          "fileName": "retry-exhausted",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"retry-exhausted\",\"retry-exhausted\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262662383,
+          "durationMs": 21022,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262662383,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262662384,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262662384,
+              "durationMs": 3096,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "retry",
+              "target": null,
+              "status": "FAILED",
+              "startedAtMs": 1796262665481,
+              "durationMs": 17924,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/retry-exhausted/screenshots/step-004-retry.png"
+                }
+              ]
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded retry miss\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262665485,
+              "durationMs": 17295,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014947/retry-exhausted/screen-hierarchy/step-005-assertCondition-Seeded_retry_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/retry-exhausted/screenshots/step-005-assertCondition-Seeded_retry_miss.png"
+                }
+              ]
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded retry miss\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262682965,
+              "durationMs": 322,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014947/retry-exhausted/screen-hierarchy/step-006-assertCondition-Seeded_retry_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/retry-exhausted/screenshots/step-006-assertCondition-Seeded_retry_miss.png"
+                }
+              ]
+            }
+          ],
+          "retries": [
+            {
+              "seq": 3,
+              "status": "FAILED",
+              "maxRetries": 1,
+              "identifiable": true,
+              "reason": null,
+              "attempts": [
+                {
+                  "number": 1,
+                  "firstSeq": 4,
+                  "lastSeq": 4,
+                  "failed": true
+                },
+                {
+                  "number": 2,
+                  "firstSeq": 5,
+                  "lastSeq": 5,
+                  "failed": true
+                }
+              ],
+              "recovered": false
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/retry-exhausted/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014947/retry-exhausted/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014947/retry-exhausted/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/retry-exhausted/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/retry-exhausted/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2940064 bytes, file 209741 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/secret-input",
+          "flowName": "secret-input",
+          "nameSource": "folder",
+          "fileName": "secret-input",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"secret-input\",\"secret-input\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262683577,
+          "durationMs": 30229,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262683577,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262683579,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262683579,
+              "durationMs": 2994,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "tapOnElement",
+              "target": "text=\"Search settings\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262686574,
+              "durationMs": 4692,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "inputText",
+              "target": "[redacted input]",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262691266,
+              "durationMs": 5121,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"[redacted] not on screen\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262696388,
+              "durationMs": 17418,
+              "error": {
+                "message": "Assertion is false: \"[redacted] not on screen\" is visible",
+                "debugMessage": "Assertion '\"[redacted] not on screen\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014947/secret-input/screen-hierarchy/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/secret-input/screenshots/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/secret-input/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014947/secret-input/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014947/secret-input/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/secret-input/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/secret-input/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 1457133 bytes, file 186793 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/settings-opens",
+          "flowName": "settings-opens",
+          "nameSource": "folder",
+          "fileName": "settings-opens",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"settings-opens\",\"settings-opens\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262718417,
+          "durationMs": 4147,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262718417,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262718417,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262718418,
+              "durationMs": 3257,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262721679,
+              "durationMs": 885,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/settings-opens/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/settings-opens/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/settings-opens/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 142721 bytes, file 90258 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/settings-opens-2",
+          "flowName": "settings-opens",
+          "nameSource": "folder-suffix-removed",
+          "fileName": "duplicate-name",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"settings-opens\",\"duplicate-name\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262722625,
+          "durationMs": 4011,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262722625,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262722626,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262722626,
+              "durationMs": 3194,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262725821,
+              "durationMs": 815,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/settings-opens-2/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/settings-opens-2/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/settings-opens-2/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 141270 bytes, file 91381 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/wrong-assertion",
+          "flowName": "wrong-assertion",
+          "nameSource": "folder",
+          "fileName": "wrong-assertion",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"wrong-assertion\",\"wrong-assertion\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262641884,
+          "durationMs": 20196,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262641884,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262641885,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262641886,
+              "durationMs": 3067,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262644954,
+              "durationMs": 909,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "notVisible text=\"Network & internet\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262645863,
+              "durationMs": 16217,
+              "error": {
+                "message": "Assertion is false: \"Network & internet\" is not visible",
+                "debugMessage": "Assertion '\"Network & internet\" is not visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014947/wrong-assertion/screen-hierarchy/step-005-assertCondition-Network_&_internet.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/wrong-assertion/screenshots/step-005-assertCondition-Network_&_internet.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/wrong-assertion/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014947/wrong-assertion/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014947/wrong-assertion/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/wrong-assertion/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/wrong-assertion/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2850479 bytes, file 207558 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_014947/wrong-selector",
+          "flowName": "wrong-selector",
+          "nameSource": "folder",
+          "fileName": "wrong-selector",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"wrong-selector\",\"wrong-selector\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262621205,
+          "durationMs": 20383,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262621205,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262621207,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262621207,
+              "durationMs": 3128,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "tapOnElement",
+              "target": "text=\"Seeded missing element\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262624336,
+              "durationMs": 17252,
+              "error": {
+                "message": "Element not found: Text matching regex: Seeded missing element",
+                "debugMessage": "Element with Text matching regex: Seeded missing element not found. Check the UI hierarchy in debug artifacts to verify if the element exists.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state.\n- This could be a real regression that needs to be addressed."
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_014947/wrong-selector/screen-hierarchy/step-004-tapOnElement-Seeded_missing_element.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_014947/wrong-selector/screenshots/step-004-tapOnElement-Seeded_missing_element.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_014947/wrong-selector/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_014947/wrong-selector/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_014947/wrong-selector/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_014947/wrong-selector/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_014947/wrong-selector/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2960028 bytes, file 209218 bytes"
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "root": 0,
+      "id": "2026-12-03_015215",
+      "folder": "2026-12-03_015215",
+      "startedAtLocal": "2026-12-03T01:52:15",
+      "runMeta": {
+        "commit": "fc4c0ee8893aa112b6cd5b82152df993be96dcee",
+        "branch": "main",
+        "buildId": "47014117495-1-run3",
+        "suiteLabel": "maestro-triage-corpus",
+        "platform": "android",
+        "deviceModel": "sdk_gphone64_x86_64",
+        "osVersion": "14"
+      },
+      "flows": [
+        {
+          "folder": "2026-12-03_015215/nested-runflow",
+          "flowName": "nested-runflow",
+          "nameSource": "folder",
+          "fileName": "nested-runflow",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"nested-runflow\",\"nested-runflow\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262741370,
+          "durationMs": 4389,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262741370,
+              "durationMs": 5,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262741377,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262741377,
+              "durationMs": 3505,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "runFlow",
+              "target": "subflows/check-home.yaml",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262744882,
+              "durationMs": 877,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262744884,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262744884,
+              "durationMs": 874,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/nested-runflow/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/nested-runflow/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/nested-runflow/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 148818 bytes, file 81775 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/no-name",
+          "flowName": "no-name",
+          "nameSource": "folder",
+          "fileName": "no-name",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"no-name\",\"no-name\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262861013,
+          "durationMs": 4070,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262861013,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262861014,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262861015,
+              "durationMs": 3149,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262864164,
+              "durationMs": 919,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/no-name/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/no-name/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/no-name/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 148580 bytes, file 71784 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/passes-on-retry",
+          "flowName": "passes-on-retry",
+          "nameSource": "folder",
+          "fileName": "passes-on-retry",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"passes-on-retry\",\"passes-on-retry\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": true,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262873291,
+          "durationMs": 4843,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262873291,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262873292,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262873293,
+              "durationMs": 3255,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262876548,
+              "durationMs": 74,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "retry",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262876622,
+              "durationMs": 1512,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262876622,
+              "durationMs": 9,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 6,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "scriptCondition",
+              "status": "FAILED",
+              "startedAtMs": 1796262876632,
+              "durationMs": 757,
+              "error": {
+                "message": "Assertion is false: false is true",
+                "debugMessage": "Assertion 'false is true' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_015215/passes-on-retry/screen-hierarchy/step-007-assertCondition.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/passes-on-retry/screenshots/step-007-assertCondition.png"
+                }
+              ]
+            },
+            {
+              "seq": 7,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "evalScript",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262878012,
+              "durationMs": 6,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 8,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "scriptCondition",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262878018,
+              "durationMs": 3,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 9,
+              "depth": 1,
+              "parentSeq": 4,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262878021,
+              "durationMs": 113,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [
+            {
+              "seq": 4,
+              "status": "COMPLETED",
+              "maxRetries": 2,
+              "identifiable": true,
+              "reason": null,
+              "attempts": [
+                {
+                  "number": 1,
+                  "firstSeq": 5,
+                  "lastSeq": 6,
+                  "failed": true
+                },
+                {
+                  "number": 2,
+                  "firstSeq": 7,
+                  "lastSeq": 9,
+                  "failed": false
+                }
+              ],
+              "recovered": true
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/passes-on-retry/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_015215/passes-on-retry/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_015215/passes-on-retry/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/passes-on-retry/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/passes-on-retry/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 189262 bytes, file 109473 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/repeat-loop",
+          "flowName": "repeat-loop",
+          "nameSource": "folder",
+          "fileName": "repeat-loop",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"repeat-loop\",\"repeat-loop\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 2,
+          "startedAtMs": 1796262746560,
+          "durationMs": 21487,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262746560,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262746561,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262746562,
+              "durationMs": 3294,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "repeat",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262749857,
+              "durationMs": 18190,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262749858,
+              "durationMs": 1039,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded optional miss\"",
+              "status": "WARNED",
+              "startedAtMs": 1796262750901,
+              "durationMs": 16272,
+              "error": null,
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_015215/repeat-loop/screen-hierarchy/step-006-assertCondition-Seeded_optional_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/repeat-loop/screenshots/step-006-assertCondition-Seeded_optional_miss.png"
+                }
+              ]
+            },
+            {
+              "seq": 6,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262767481,
+              "durationMs": 47,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 7,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded optional miss\"",
+              "status": "WARNED",
+              "startedAtMs": 1796262767529,
+              "durationMs": 376,
+              "error": null,
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_015215/repeat-loop/screen-hierarchy/step-008-assertCondition-Seeded_optional_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/repeat-loop/screenshots/step-008-assertCondition-Seeded_optional_miss.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/repeat-loop/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_015215/repeat-loop/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_015215/repeat-loop/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/repeat-loop/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/repeat-loop/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2951916 bytes, file 214405 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/retry-exhausted",
+          "flowName": "retry-exhausted",
+          "nameSource": "folder",
+          "fileName": "retry-exhausted",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"retry-exhausted\",\"retry-exhausted\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262809027,
+          "durationMs": 20982,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262809027,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262809028,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262809029,
+              "durationMs": 3004,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "retry",
+              "target": null,
+              "status": "FAILED",
+              "startedAtMs": 1796262812033,
+              "durationMs": 17976,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/retry-exhausted/screenshots/step-004-retry.png"
+                }
+              ]
+            },
+            {
+              "seq": 4,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded retry miss\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262812036,
+              "durationMs": 17316,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_015215/retry-exhausted/screen-hierarchy/step-005-assertCondition-Seeded_retry_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/retry-exhausted/screenshots/step-005-assertCondition-Seeded_retry_miss.png"
+                }
+              ]
+            },
+            {
+              "seq": 5,
+              "depth": 1,
+              "parentSeq": 3,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Seeded retry miss\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262829538,
+              "durationMs": 290,
+              "error": {
+                "message": "Assertion is false: \"Seeded retry miss\" is visible",
+                "debugMessage": "Assertion '\"Seeded retry miss\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_015215/retry-exhausted/screen-hierarchy/step-006-assertCondition-Seeded_retry_miss.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/retry-exhausted/screenshots/step-006-assertCondition-Seeded_retry_miss.png"
+                }
+              ]
+            }
+          ],
+          "retries": [
+            {
+              "seq": 3,
+              "status": "FAILED",
+              "maxRetries": 1,
+              "identifiable": true,
+              "reason": null,
+              "attempts": [
+                {
+                  "number": 1,
+                  "firstSeq": 4,
+                  "lastSeq": 4,
+                  "failed": true
+                },
+                {
+                  "number": 2,
+                  "firstSeq": 5,
+                  "lastSeq": 5,
+                  "failed": true
+                }
+              ],
+              "recovered": false
+            }
+          ],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/retry-exhausted/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_015215/retry-exhausted/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_015215/retry-exhausted/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/retry-exhausted/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/retry-exhausted/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 3012237 bytes, file 217337 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/secret-input",
+          "flowName": "secret-input",
+          "nameSource": "folder",
+          "fileName": "secret-input",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"secret-input\",\"secret-input\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262830163,
+          "durationMs": 30575,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262830163,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262830164,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262830165,
+              "durationMs": 2985,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "tapOnElement",
+              "target": "text=\"Search settings\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262833153,
+              "durationMs": 5031,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "inputText",
+              "target": "[redacted input]",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262838184,
+              "durationMs": 5174,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 5,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"[redacted] not on screen\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262843359,
+              "durationMs": 17379,
+              "error": {
+                "message": "Assertion is false: \"[redacted] not on screen\" is visible",
+                "debugMessage": "Assertion '\"[redacted] not on screen\" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_015215/secret-input/screen-hierarchy/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/secret-input/screenshots/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/secret-input/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_015215/secret-input/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_015215/secret-input/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/secret-input/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/secret-input/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 1504792 bytes, file 171165 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/settings-opens",
+          "flowName": "settings-opens",
+          "nameSource": "folder",
+          "fileName": "settings-opens",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"settings-opens\",\"settings-opens\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262865140,
+          "durationMs": 4070,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262865140,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262865141,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262865142,
+              "durationMs": 3223,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262868366,
+              "durationMs": 844,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/settings-opens/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/settings-opens/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/settings-opens/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 140445 bytes, file 91584 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/settings-opens-2",
+          "flowName": "settings-opens",
+          "nameSource": "folder-suffix-removed",
+          "fileName": "duplicate-name",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"settings-opens\",\"duplicate-name\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262869269,
+          "durationMs": 3964,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262869269,
+              "durationMs": 1,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262869270,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262869271,
+              "durationMs": 3228,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262872499,
+              "durationMs": 734,
+              "error": null,
+              "artifacts": []
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/settings-opens-2/logs/maestro.log"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/settings-opens-2/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/settings-opens-2/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 141097 bytes, file 91882 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/wrong-assertion",
+          "flowName": "wrong-assertion",
+          "nameSource": "folder",
+          "fileName": "wrong-assertion",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"wrong-assertion\",\"wrong-assertion\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262788617,
+          "durationMs": 20132,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262788617,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262788618,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262788618,
+              "durationMs": 2936,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "visible text=\"Network & internet\"",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262791555,
+              "durationMs": 876,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 4,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "assertCondition",
+              "target": "notVisible text=\"Network & internet\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262792431,
+              "durationMs": 16318,
+              "error": {
+                "message": "Assertion is false: \"Network & internet\" is not visible",
+                "debugMessage": "Assertion '\"Network & internet\" is not visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state\n- This could be a real regression that needs to be addressed"
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_015215/wrong-assertion/screen-hierarchy/step-005-assertCondition-Network_&_internet.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/wrong-assertion/screenshots/step-005-assertCondition-Network_&_internet.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/wrong-assertion/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_015215/wrong-assertion/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_015215/wrong-assertion/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/wrong-assertion/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/wrong-assertion/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2892318 bytes, file 207926 bytes"
+          ]
+        },
+        {
+          "folder": "2026-12-03_015215/wrong-selector",
+          "flowName": "wrong-selector",
+          "nameSource": "folder",
+          "fileName": "wrong-selector",
+          "platform": "android",
+          "platformSource": "device-log",
+          "identity": {
+            "key": "[\"maestro-triage-corpus\",\"android\",\"wrong-selector\",\"wrong-selector\"]",
+            "matchedBy": "name+file",
+            "ambiguous": false
+          },
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "startedAtMs": 1796262768160,
+          "durationMs": 20178,
+          "steps": [
+            {
+              "seq": 0,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "defineVariables",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262768160,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 1,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "applyConfiguration",
+              "target": null,
+              "status": "COMPLETED",
+              "startedAtMs": 1796262768161,
+              "durationMs": 0,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 2,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "launchApp",
+              "target": "com.android.settings",
+              "status": "COMPLETED",
+              "startedAtMs": 1796262768162,
+              "durationMs": 2976,
+              "error": null,
+              "artifacts": []
+            },
+            {
+              "seq": 3,
+              "depth": 0,
+              "parentSeq": null,
+              "commandType": "tapOnElement",
+              "target": "text=\"Seeded missing element\"",
+              "status": "FAILED",
+              "startedAtMs": 1796262771138,
+              "durationMs": 17200,
+              "error": {
+                "message": "Element not found: Text matching regex: Seeded missing element",
+                "debugMessage": "Element with Text matching regex: Seeded missing element not found. Check the UI hierarchy in debug artifacts to verify if the element exists.\n\nPossible causes:\n- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.\n- Element may be temporarily unavailable due to loading state.\n- This could be a real regression that needs to be addressed."
+              },
+              "artifacts": [
+                {
+                  "kind": "SCREEN_HIERARCHY",
+                  "path": "2026-12-03_015215/wrong-selector/screen-hierarchy/step-004-tapOnElement-Seeded_missing_element.json"
+                },
+                {
+                  "kind": "SCREENSHOT",
+                  "path": "2026-12-03_015215/wrong-selector/screenshots/step-004-tapOnElement-Seeded_missing_element.png"
+                }
+              ]
+            }
+          ],
+          "retries": [],
+          "artifacts": [
+            {
+              "kind": "MAESTRO_LOG",
+              "path": "2026-12-03_015215/wrong-selector/logs/maestro.log"
+            },
+            {
+              "kind": "SCREEN_HIERARCHY",
+              "path": "2026-12-03_015215/wrong-selector/screen-hierarchy"
+            },
+            {
+              "kind": "SCREENSHOT",
+              "path": "2026-12-03_015215/wrong-selector/screenshots"
+            },
+            {
+              "kind": "COMMAND_METADATA",
+              "path": "2026-12-03_015215/wrong-selector/commands.json"
+            },
+            {
+              "kind": "DEVICE_LOG",
+              "path": "2026-12-03_015215/wrong-selector/logs/device-logcat.txt"
+            }
+          ],
+          "notes": [
+            "size mismatch for logs/device-logcat.txt: manifest 2813891 bytes, file 206094 bytes"
+          ]
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "incomplete": [],
+  "duplicates": [],
+  "skipped": [
+    {
+      "root": 1,
+      "folder": "2026-12-03_014644",
+      "reason": "session log only (flows were written to --test-output-dir)"
+    },
+    {
+      "root": 1,
+      "folder": "2026-12-03_014947",
+      "reason": "session log only (flows were written to --test-output-dir)"
+    },
+    {
+      "root": 1,
+      "folder": "2026-12-03_015215",
+      "reason": "session log only (flows were written to --test-output-dir)"
+    }
+  ],
+  "errors": []
+}

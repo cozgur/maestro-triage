@@ -1,0 +1,15 @@
+{
+  "$comment": "Expected outcome per flow file (MAESTRO_FILENAME) in every corpus session. Used by scripts/ci/check-corpus.ts.",
+  "outcomes": {
+    "settings-opens": "passed",
+    "duplicate-name": "passed",
+    "no-name": "passed",
+    "repeat-loop": "passed",
+    "nested-runflow": "passed",
+    "wrong-selector": "failed",
+    "wrong-assertion": "failed",
+    "retry-exhausted": "failed",
+    "secret-input": "failed",
+    "passes-on-retry": "passedOnRetry"
+  }
+}

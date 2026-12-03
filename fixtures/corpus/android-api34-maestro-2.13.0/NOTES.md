@@ -1,12 +1,14 @@
 # Fixture notes
 
-Real Maestro 2.13.0 output from corpus run [47009559426](https://github.com/cozgur/maestro-triage/actions/runs/47009559426) (commit 78fa60e): Android emulator API 34 (google_apis, x86_64), 3 sessions x 5 flows ([ci/flows/corpus](../../../ci/flows/corpus)). `test-output-dir/` is the `--test-output-dir` folder; `default-dir/` is `~/.maestro/tests` (session-level maestro.log).
+Real Maestro 2.13.0 output from corpus run [47014117495](https://github.com/cozgur/maestro-triage/actions/runs/47014117495) (commit fc4c0ee): Android emulator API 34 (google_apis, x86_64), 3 sessions x 10 flows ([ci/flows/corpus](../../../ci/flows/corpus)), each session with the run-meta.json the corpus job wrote. `test-output-dir/` is the `--test-output-dir` folder; `default-dir/` is `~/.maestro/tests` (session-level maestro.log). `expected.json` is the corpus job's expectation file at that commit (not Maestro output).
+
+The `secret-input` flow contains fake marker secrets (`mt-secret-marker-7f3a9c`, `mt-planted-token-41d2e8`) on purpose; they are not real secrets.
 
 Sources:
 
-- CI artifact `corpus-android-maestro-2.13.0` (zip), digest `sha256:b33a2c34621c3062cbb50e70c2f39fe67510b0d0ec92ca5d07e9c4b4c2ec443e`
-- CI artifact `corpus-android-maestro-2.13.0-session-logs` (zip), digest `sha256:7624e4a1c0a94cbdeee8e0d1a81f104b02d6c2b0e200d5961e9ea0900bd8df5e`
-- Untrimmed corpus as a release asset of the `cp0` GitHub release: `corpus-android-api34-maestro-2.13.0-full.tar.gz`, SHA-256 `95be316c837a85fd6c6c50ca737f692737c62fd79b3789e4ccba92d2e63834b8`
+- CI artifact `corpus-android-maestro-2.13.0` (zip), digest `sha256:19be0f18dc123030c7638550db92bcb68923d0bc163f5c8dc8956c40db5c0cbf`
+- CI artifact `corpus-android-maestro-2.13.0-session-logs` (zip), digest `sha256:2bd03c8d10de058913140f8f6f16c429e7a5dbef9855b73a284b5f1cda7cde6a`
+- The untrimmed corpus is to be attached to the `cp1` GitHub release when CP1 is tagged.
 
 ## Integrity
 
@@ -25,18 +27,33 @@ byte-exact copies of Maestro's output. Because of the trimming, the
 
 | File | Original bytes | Original SHA-256 | Lines removed | Bytes now |
 |------|---------------:|------------------|--------------:|----------:|
-| `test-output-dir/2026-12-03_011400/passes-on-retry/logs/device-logcat.txt` | 1043169 | `289931d1a582488c3269fcaebba87b0c733127a7a2cf3296741d6f1daa678f39` | 7012 | 102293 |
-| `test-output-dir/2026-12-03_011400/settings-opens/logs/device-logcat.txt` | 663722 | `944587aa0f2db5c6e3a7b529ca67f540c309531e83fb7bede257deb11681d141` | 5514 | 76682 |
-| `test-output-dir/2026-12-03_011400/settings-opens-2/logs/device-logcat.txt` | 622577 | `4efb659d1cdda9043f4c094002e96b95e21d6ca1671f2318de3602d7ee01fa6d` | 4061 | 51710 |
-| `test-output-dir/2026-12-03_011400/wrong-assertion/logs/device-logcat.txt` | 3546587 | `4b4c3e32f52f31969b25baacfc9e42fe420c9bc4bbe87286569f148b6a77fe6f` | 14558 | 54682 |
-| `test-output-dir/2026-12-03_011400/wrong-selector/logs/device-logcat.txt` | 3206242 | `68ce3e9d7ea7f1a86f1785faadc15ae7e70a79296e0e0f2d7818504c3d4e5d12` | 13940 | 52305 |
-| `test-output-dir/2026-12-03_011548/passes-on-retry/logs/device-logcat.txt` | 190655 | `b824cde9c64f75770c4198af9c00a36cb27f7584e17113354267f76403e26e67` | 464 | 117038 |
-| `test-output-dir/2026-12-03_011548/settings-opens/logs/device-logcat.txt` | 143342 | `427f0e28d45036e877c8cd0f722a7a76c089c90355b056734fcbbc84ab5b6cd0` | 372 | 91947 |
-| `test-output-dir/2026-12-03_011548/settings-opens-2/logs/device-logcat.txt` | 141274 | `fde608a9678d661a40ba055e0502450a714e244d81663c407f028c9e58578ce9` | 357 | 92150 |
-| `test-output-dir/2026-12-03_011548/wrong-assertion/logs/device-logcat.txt` | 2963546 | `84c25716e48aeca0b1031a5fe440b7875e3a1c3a31bb8f10eb4000867469bb56` | 3832 | 190727 |
-| `test-output-dir/2026-12-03_011548/wrong-selector/logs/device-logcat.txt` | 2927416 | `02f548b20a8b0ef644e23e1bd4b20044f450649c1379e49f0b639363c43a6279` | 6766 | 212477 |
-| `test-output-dir/2026-12-03_011657/passes-on-retry/logs/device-logcat.txt` | 183182 | `927f610b7510a1637f3c98d2f71c8c981cfbc89d4ac9ea8020c90c3a56c13bd5` | 415 | 125867 |
-| `test-output-dir/2026-12-03_011657/settings-opens/logs/device-logcat.txt` | 150298 | `c22a8337297f2e466790cd134786b914e62b1a53823dec6fe3d59eb2f7281aec` | 438 | 72740 |
-| `test-output-dir/2026-12-03_011657/settings-opens-2/logs/device-logcat.txt` | 141626 | `df2428b3022174995b3d0549f0b62709579b7a35e5e85af3a582621eeae22d95` | 362 | 92061 |
-| `test-output-dir/2026-12-03_011657/wrong-assertion/logs/device-logcat.txt` | 2963996 | `59a3e015609dffcc439cfb05598af0035f513128622ce667090f5697f3c46e17` | 3685 | 207265 |
-| `test-output-dir/2026-12-03_011657/wrong-selector/logs/device-logcat.txt` | 2858560 | `e79ea66e53b91c251dd2479e1bfb5c22e3901482aac5ddc0ebdd2ed5fc36f060` | 3564 | 197680 |
+| `test-output-dir/2026-12-03_014639/nested-runflow/logs/device-logcat.txt` | 145072 | `f005d63e8bea71f88688e3f00421243a5d261e66acd6ca10e61dbbcbd2ce99bf` | 392 | 90302 |
+| `test-output-dir/2026-12-03_014639/no-name/logs/device-logcat.txt` | 1228274 | `8e7865fe7c5da7f338d16b762d09c05b60c76b60b9045de99c5dbda862fb9164` | 10037 | 45237 |
+| `test-output-dir/2026-12-03_014639/passes-on-retry/logs/device-logcat.txt` | 197271 | `a2dd1324e31cddca278e720f55fc1027d1ced83e5ff32964450413512477b7c8` | 553 | 105764 |
+| `test-output-dir/2026-12-03_014639/repeat-loop/logs/device-logcat.txt` | 3096682 | `8ecb5fcc48be4927c9968db30d7a23a87f5dfdfaf6491434c12a31eb50194ef9` | 4131 | 210113 |
+| `test-output-dir/2026-12-03_014639/retry-exhausted/logs/device-logcat.txt` | 3049382 | `499f60f5a128a445eb5761a8a341e0fe95db0adc9dbda17ec46ff780cf9aae4d` | 3682 | 220826 |
+| `test-output-dir/2026-12-03_014639/secret-input/logs/device-logcat.txt` | 4914281 | `3e5d349f248d167326c0070f4be17dc11d53db464cabf91e956003f5e93aac91` | 26318 | 194973 |
+| `test-output-dir/2026-12-03_014639/settings-opens/logs/device-logcat.txt` | 143338 | `bfbede0d928631c75f520e496641135dd75bcf95d61d68a9b8ecddeb1619a00b` | 386 | 85599 |
+| `test-output-dir/2026-12-03_014639/settings-opens-2/logs/device-logcat.txt` | 143191 | `98c1856bdc70b1eaf91ecc1679b43b37df6031a882fb1d47765a54a0dc313afc` | 379 | 90862 |
+| `test-output-dir/2026-12-03_014639/wrong-assertion/logs/device-logcat.txt` | 3724997 | `1450f5ed123706367844cf94d2c3621141cb21be2a886ba51c341e73c2672fac` | 14248 | 194294 |
+| `test-output-dir/2026-12-03_014639/wrong-selector/logs/device-logcat.txt` | 3033746 | `f3c8d4ee37683616cd056dcfa493bf9c1b270cb1a931f7d7a46f6810cbb91415` | 3843 | 216720 |
+| `test-output-dir/2026-12-03_014927/nested-runflow/logs/device-logcat.txt` | 144657 | `c9b6b3730f4b9b95b3d25d194e85be1ceb26e6da2df8518202a2f5ece2e3432e` | 392 | 89192 |
+| `test-output-dir/2026-12-03_014927/no-name/logs/device-logcat.txt` | 147054 | `248825f27387aad45539c3b02c3d3f529c508b765955741db5a7cbd68b736797` | 418 | 80901 |
+| `test-output-dir/2026-12-03_014927/passes-on-retry/logs/device-logcat.txt` | 183508 | `983f0900b2df44dad6bb8ea3fd6fbea655a658870ae116d4a1b33a748945774d` | 426 | 124499 |
+| `test-output-dir/2026-12-03_014927/repeat-loop/logs/device-logcat.txt` | 3013792 | `91cf4ba33e0257bb801e183648ff999a56dfab8001b95298bf8c235223dc3618` | 3689 | 218713 |
+| `test-output-dir/2026-12-03_014927/retry-exhausted/logs/device-logcat.txt` | 3086745 | `3e70780efa8cec7bc593fcaca4d98ebddd2a673f31359574297b164e8ef50f78` | 3720 | 216758 |
+| `test-output-dir/2026-12-03_014927/secret-input/logs/device-logcat.txt` | 1433280 | `6b9a5b22597de7aadead3f9ca1c6e9e9e7eceeed1cf6375fcf1398fc03115102` | 3658 | 171942 |
+| `test-output-dir/2026-12-03_014927/settings-opens/logs/device-logcat.txt` | 155961 | `a2d7d38de2fb1bb5f20fce290d95f69db5412edbb4aefdc6d35a2a04ac7985da` | 470 | 75403 |
+| `test-output-dir/2026-12-03_014927/settings-opens-2/logs/device-logcat.txt` | 139586 | `ace4435204bc5dd7a8da7142e7d7445bb31ac1d12de4d9c92537f109699a98c4` | 354 | 90830 |
+| `test-output-dir/2026-12-03_014927/wrong-assertion/logs/device-logcat.txt` | 2810992 | `67ab9adb3c605cd7bb3b0d72df2abeae96bfff822e9987f4ecefd2084fe953a5` | 3489 | 210991 |
+| `test-output-dir/2026-12-03_014927/wrong-selector/logs/device-logcat.txt` | 2941799 | `f158960f86ef4416ec396965fa4e9bf01be1e2dbea9800104c712aef455f2761` | 3692 | 176052 |
+| `test-output-dir/2026-12-03_015146/nested-runflow/logs/device-logcat.txt` | 141625 | `debc7ecf799328f4cafbc975ba182190217163b293b49093f9429209a4539de0` | 372 | 90800 |
+| `test-output-dir/2026-12-03_015146/no-name/logs/device-logcat.txt` | 153590 | `2277410e51779e31ef07d007b25dba463b1a48095a2cc2ab69ed4b1167a81129` | 487 | 74205 |
+| `test-output-dir/2026-12-03_015146/passes-on-retry/logs/device-logcat.txt` | 183544 | `458ba7bd4e8cd83cb21ddc4e9f194e38fdc696cfe76b32ef0858c35755978ef2` | 474 | 118798 |
+| `test-output-dir/2026-12-03_015146/repeat-loop/logs/device-logcat.txt` | 3095951 | `4ba44c5e2f2521ef960cb0eaa8a4c823d40b13af70486e2c406a68e1a80aa6d4` | 3797 | 204955 |
+| `test-output-dir/2026-12-03_015146/retry-exhausted/logs/device-logcat.txt` | 3068634 | `cb07bc7750bccfe69d61c984a6b0a78ebd7badef70c5190f0d58ea22bf152805` | 3711 | 219800 |
+| `test-output-dir/2026-12-03_015146/secret-input/logs/device-logcat.txt` | 1416364 | `49b610e4e4073517f090fde7606b5306df5bb74fae8833b38dee19cebaeace1b` | 3544 | 173515 |
+| `test-output-dir/2026-12-03_015146/settings-opens/logs/device-logcat.txt` | 149977 | `c04a7122ad63b764007b7ab2ea0df60a196a595c87f1bf963dfa5986acf892b5` | 441 | 74779 |
+| `test-output-dir/2026-12-03_015146/settings-opens-2/logs/device-logcat.txt` | 140269 | `3e5e6be4c7cd5c8aca9fb7e0355aba7c69a41fb9c65b503b6c431b11ed892e01` | 362 | 90704 |
+| `test-output-dir/2026-12-03_015146/wrong-assertion/logs/device-logcat.txt` | 3198954 | `f6ef527d3f8ec6dd69d619e492359998fc9ab5b301c59dd4c391d4de4ca151f5` | 6473 | 207336 |
+| `test-output-dir/2026-12-03_015146/wrong-selector/logs/device-logcat.txt` | 2821445 | `3f7741802b2d3196578b4c3aca4c5d561b187c62cc1d06da7ad2502a3c1003a9` | 3421 | 222232 |

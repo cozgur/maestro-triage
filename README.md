@@ -30,7 +30,7 @@ Planned:
 
 Supported Maestro versions will be the versions tested in CI, listed in
 [docs/facts.md](docs/facts.md). Android verified, iOS untested (output
-format of Maestro 2.13.0).
+format of Maestro 2.7.0 and 2.13.0).
 
 ## Tip for Maestro users
 

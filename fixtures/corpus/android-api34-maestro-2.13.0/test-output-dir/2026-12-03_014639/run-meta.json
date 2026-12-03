@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "commit": "fc4c0ee8893aa112b6cd5b82152df993be96dcee",
+  "branch": "main",
+  "buildId": "47014117495-1-run1",
+  "suiteLabel": "maestro-triage-corpus",
+  "platform": "android",
+  "deviceModel": "sdk_gphone64_x86_64",
+  "osVersion": "14"
+}

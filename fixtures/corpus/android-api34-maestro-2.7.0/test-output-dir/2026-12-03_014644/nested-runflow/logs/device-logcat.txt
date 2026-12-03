@@ -1,0 +1,401 @@
+--------- beginning of main
+12-03 01:46:59.531 D/BoundBrokerSvc( 1477): onUnbind: Intent { act=com.google.android.gms.findmydevice.spot.service.locationreport.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-03 01:46:59.533 I/Fitness ( 1431): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-03 01:46:59.540 W/libc    ( 2647): Access denied finding property "persist.adb.tls_server.enable"
+12-03 01:46:59.541 W/libc    ( 2647): Access denied finding property "service.adb.tls.port"
+12-03 01:46:59.533 W/binder:2647_5( 2647): type=1400 audit(0.0:16): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-03 01:46:59.537 W/binder:2647_5( 2647): type=1400 audit(0.0:17): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-03 01:46:59.553 W/Conscrypt( 1431): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-03 01:46:59.553 W/Conscrypt( 1431): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:46:59.553 W/Conscrypt( 1431): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:46:59.572 I/Icing   ( 1477): Indexing com.google.android.gms-apps from com.google.android.gms
+12-03 01:46:59.578 I/Fitness ( 1431): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+--------- beginning of system
+12-03 01:46:59.593 D/CompatibilityChangeReporter(  521): Compat change id reported: 135634846; UID 10163; state: DISABLED
+12-03 01:46:59.594 D/CompatibilityChangeReporter(  521): Compat change id reported: 177438394; UID 10163; state: DISABLED
+12-03 01:46:59.600 I/Icing   ( 1477): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=32
+12-03 01:46:59.600 D/CompatibilityChangeReporter(  521): Compat change id reported: 135772972; UID 10163; state: DISABLED
+12-03 01:46:59.602 D/CompatibilityChangeReporter(  521): Compat change id reported: 135754954; UID 10163; state: ENABLED
+12-03 01:46:59.607 I/Icing   ( 1477): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=IpaAppsCorpus serviceId=32
+12-03 01:46:59.607 W/Conscrypt( 1431): Could not set socket write timeout: java.net.SocketException: Socket closed
+12-03 01:46:59.608 W/Conscrypt( 1431): 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:46:59.615 W/Conscrypt( 1431): 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:46:59.619 D/CompatibilityChangeReporter(  521): Compat change id reported: 143937733; UID 10163; state: ENABLED
+12-03 01:46:59.626 D/Zygote  (  337): Forked child process 4190
+12-03 01:46:59.628 W/ActivityManager(  521): Slow operation: 58ms so far, now at startProcess: done starting proc!
+12-03 01:46:59.628 W/ContentProviderHelper(  521): Slow operation: 58ms so far, now at getContentProviderImpl: after start process
+12-03 01:46:59.635 W/ContentProviderHelper(  521): Slow operation: 64ms so far, now at getContentProviderImpl: updating data structures
+12-03 01:46:59.635 W/ContentProviderHelper(  521): Slow operation: 64ms so far, now at getContentProviderImpl: done!
+12-03 01:46:59.636 I/Icing   ( 1477): IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=AMBIENT_ASSISTANT serviceId=32
+12-03 01:46:59.638 I/SP.AiAi ( 1608): Scheduling job with delay of 0s for {W:b:I:l, bg}, 1 candidates
+12-03 01:46:59.638 D/TrafficStats( 2647): tagSocket(111) with statsTag=0x1809, statsUid=-1
+12-03 01:46:59.642 D/ActivityThread( 1477): Loading provider com.google.android.gms.icing.proxy.apps: com.google.android.gms.icing.proxy.AppsContentProvider
+12-03 01:46:59.642 D/CompatibilityChangeReporter(  521): Compat change id reported: 135634846; UID 10129; state: DISABLED
+12-03 01:46:59.643 W/RemoteCallableBase( 4015): Null cursor. Cannot add index data for Uri: content://com.android.traceur/settings/indexables_xml_res
+12-03 01:46:59.644 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.650 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.656 D/CompatibilityChangeReporter(  521): Compat change id reported: 135634846; UID 10132; state: DISABLED
+12-03 01:46:59.657 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.662 D/CompatibilityChangeReporter(  521): Compat change id reported: 135634846; UID 10171; state: DISABLED
+12-03 01:46:59.663 D/CompatibilityChangeReporter(  521): Compat change id reported: 177438394; UID 10171; state: DISABLED
+12-03 01:46:59.664 D/CompatibilityChangeReporter(  521): Compat change id reported: 135772972; UID 10171; state: DISABLED
+12-03 01:46:59.664 D/CompatibilityChangeReporter(  521): Compat change id reported: 135754954; UID 10171; state: ENABLED
+12-03 01:46:59.675 W/GLSUser ( 1431): [AppCertManager] Exception while requesting key: 
+12-03 01:46:59.675 W/GLSUser ( 1431): java.io.IOException: Invalid device key response.
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):40)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at otz.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at otv.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at otx.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at abxk.r(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at abxw.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at abxw.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at cyeg.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):27)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at czpd.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-03 01:46:59.675 W/GLSUser ( 1431): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:46:59.677 D/CompatibilityChangeReporter(  521): Compat change id reported: 135634846; UID 10138; state: DISABLED
+12-03 01:46:59.680 W/ActivityManager(  521): Slow operation: 90ms so far, now at startProcess: done updating battery stats
+12-03 01:46:59.680 W/ActivityManager(  521): Slow operation: 90ms so far, now at startProcess: building log message
+12-03 01:46:59.680 I/ActivityManager(  521): Start proc 4190:com.android.emergency/u0a163 for content provider {com.android.emergency/com.android.emergency.EmergencySearchIndexablesProvider}
+12-03 01:46:59.683 W/ActivityManager(  521): Slow operation: 94ms so far, now at startProcess: starting to update pids map
+12-03 01:46:59.683 W/ActivityManager(  521): Slow operation: 94ms so far, now at startProcess: done updating pids map
+12-03 01:46:59.684 D/CompatibilityChangeReporter(  521): Compat change id reported: 143937733; UID 10129; state: ENABLED
+12-03 01:46:59.690 I/Icing   ( 1477): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-03 01:46:59.692 D/CompatibilityChangeReporter(  521): Compat change id reported: 265195908; UID 10171; state: ENABLED
+12-03 01:46:59.692 D/CompatibilityChangeReporter(  521): Compat change id reported: 265195908; UID 10163; state: ENABLED
+12-03 01:46:59.692 D/CompatibilityChangeReporter(  521): Compat change id reported: 265195908; UID 10138; state: ENABLED
+12-03 01:46:59.692 D/CompatibilityChangeReporter(  521): Compat change id reported: 265195908; UID 10129; state: ENABLED
+12-03 01:46:59.696 D/CompatibilityChangeReporter( 3285): Compat change id reported: 183155436; UID 10116; state: ENABLED
+12-03 01:46:59.698 D/Zygote  (  337): Forked child process 4193
+12-03 01:46:59.700 W/ActivityManager(  521): Slow operation: 57ms so far, now at startProcess: returned from zygote!
+12-03 01:46:59.700 W/ActivityManager(  521): Slow operation: 57ms so far, now at startProcess: done updating battery stats
+12-03 01:46:59.700 W/ActivityManager(  521): Slow operation: 58ms so far, now at startProcess: building log message
+12-03 01:46:59.700 I/ActivityManager(  521): Start proc 4193:com.google.android.apps.messaging/u0a129 for content provider {com.google.android.apps.messaging/com.google.android.apps.messaging.settings.search.MessagesSearchIndexablesProvider}
+12-03 01:46:59.700 W/ActivityManager(  521): Slow operation: 58ms so far, now at startProcess: starting to update pids map
+12-03 01:46:59.700 W/ActivityManager(  521): Slow operation: 58ms so far, now at startProcess: done updating pids map
+12-03 01:46:59.701 D/CompatibilityChangeReporter(  521): Compat change id reported: 143937733; UID 10132; state: ENABLED
+12-03 01:46:59.701 I/SP.AiAi ( 1608): Successfully got manifest for captions_i18n_v0_mandatory-manifest: manifests:captions_i18n_v0_mandatory-20210623
+12-03 01:46:59.716 I/SP.AiAi ( 1608): Successfully got manifest for captions_i18n_v0_en-US-manifest: manifests:captions_i18n_v0_en-US-20210623
+12-03 01:46:59.717 D/Zygote  (  337): Forked child process 4194
+12-03 01:46:59.718 W/ActivityManager(  521): Slow operation: 65ms so far, now at startProcess: returned from zygote!
+12-03 01:46:59.718 W/ActivityManager(  521): Slow operation: 66ms so far, now at startProcess: done updating battery stats
+12-03 01:46:59.719 W/ActivityManager(  521): Slow operation: 66ms so far, now at startProcess: building log message
+12-03 01:46:59.719 I/ActivityManager(  521): Start proc 4194:com.google.android.gms.ui/u0a132 for content provider {com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}
+12-03 01:46:59.719 W/ActivityManager(  521): Slow operation: 66ms so far, now at startProcess: starting to update pids map
+12-03 01:46:59.719 W/ActivityManager(  521): Slow operation: 66ms so far, now at startProcess: done updating pids map
+12-03 01:46:59.719 W/ActivityManager(  521): Slow operation: 59ms so far, now at startProcess: asking zygote to start proc
+12-03 01:46:59.719 D/CompatibilityChangeReporter(  521): Compat change id reported: 143937733; UID 10171; state: ENABLED
+12-03 01:46:59.740 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.742 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.743 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.743 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.745 I/Icing   ( 1477): Query from package: com.google.android.gms, component: AppsCorpus, restrict package: com.google.android.gms, start: 0, num: 100
+12-03 01:46:59.746 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.757 D/Zygote  (  337): Forked child process 4195
+12-03 01:46:59.759 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.759 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.760 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.760 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.760 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.760 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.761 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.765 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.766 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.766 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.766 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.766 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.766 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.766 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.768 W/gle.android.gms( 1477): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.icing.proxy.UpdateIcingCorporaIntentOperation for action android.provider.Contacts.DATABASE_CREATED (3275) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in void hjm.run() for 11.711s
+12-03 01:46:59.773 W/ActivityManager(  521): Slow operation: 113ms so far, now at startProcess: returned from zygote!
+12-03 01:46:59.774 W/ActivityManager(  521): Slow operation: 114ms so far, now at startProcess: done updating battery stats
+12-03 01:46:59.774 W/ActivityManager(  521): Slow operation: 114ms so far, now at startProcess: building log message
+12-03 01:46:59.774 I/ActivityManager(  521): Start proc 4195:com.google.android.healthconnect.controller/u0a171 for content provider {com.google.android.healthconnect.controller/com.android.healthconnect.controller.searchindexables.HealthConnectSearchIndexablesProvider}
+12-03 01:46:59.774 W/ActivityManager(  521): Slow operation: 114ms so far, now at startProcess: starting to update pids map
+12-03 01:46:59.774 W/ActivityManager(  521): Slow operation: 114ms so far, now at startProcess: done updating pids map
+12-03 01:46:59.774 W/ActivityManager(  521): Slow operation: 98ms so far, now at startProcess: asking zygote to start proc
+12-03 01:46:59.775 D/CompatibilityChangeReporter(  521): Compat change id reported: 143937733; UID 10138; state: ENABLED
+12-03 01:46:59.776 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.777 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.777 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.778 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.778 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.780 I/Icing   ( 1477): Query from package: com.google.android.gms, component: IpaAppsCorpus, restrict package: com.google.android.gms, start: 0, num: 100
+12-03 01:46:59.781 D/ActivityThread( 1477): Loading provider com.google.android.gms.icing.proxy: com.google.android.gms.icing.proxy.InternalIcingCorporaProvider
+12-03 01:46:59.783 I/AiAiCaptions( 1608): downloadSuperpack(): Successfully loaded embedded manifest of superpack 'captions_i18n_v0_mandatory' (version 20210623)
+12-03 01:46:59.785 I/SafetyCenterResContext(  841): Found Safety Center resources APK at: com.google.android.safetycenter.resources
+12-03 01:46:59.785 D/Zygote  (  337): Forked child process 4197
+12-03 01:46:59.787 W/ActivityManager(  521): Slow operation: 110ms so far, now at startProcess: returned from zygote!
+12-03 01:46:59.787 W/ActivityManager(  521): Slow operation: 110ms so far, now at startProcess: done updating battery stats
+12-03 01:46:59.787 W/ActivityManager(  521): Slow operation: 111ms so far, now at startProcess: building log message
+12-03 01:46:59.787 I/ActivityManager(  521): Start proc 4197:com.google.android.marvin.talkback/u0a138 for content provider {com.google.android.marvin.talkback/com.google.android.accessibility.talkback.preference.search.TalkBackSearchIndexablesProvider}
+12-03 01:46:59.787 W/ActivityManager(  521): Slow operation: 111ms so far, now at startProcess: starting to update pids map
+12-03 01:46:59.787 D/TrafficStats( 2647): tagSocket(111) with statsTag=0x1809, statsUid=-1
+12-03 01:46:59.788 W/ActivityManager(  521): Slow operation: 111ms so far, now at startProcess: done updating pids map
+12-03 01:46:59.790 D/TrafficStats( 2647): tagSocket(111) with statsTag=0x1809, statsUid=-1
+12-03 01:46:59.792 W/GLSUser ( 1431): [DeviceKeyStore] Cannot load key: Device key file not found.
+12-03 01:46:59.797 W/fyg     ( 1531): <DWB> Unsupported: feature flag disabled.
+12-03 01:46:59.800 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.801 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.801 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.807 D/CompatibilityChangeReporter( 1513): Compat change id reported: 150939131; UID 10142; state: ENABLED
+12-03 01:46:59.813 I/SettingsSearchIndexablesProvider( 1513): SettingsSearchIndexablesProvider.queryXmlResources():81 queryXmlResources
+12-03 01:46:59.816 I/droid.emergency( 4190): Using CollectorTypeCC GC.
+12-03 01:46:59.817 W/droid.emergency( 4190): Unexpected CPU variant for x86: x86_64.
+12-03 01:46:59.817 W/droid.emergency( 4190): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-03 01:46:59.819 I/AiAiCaptions( 1608): downloadSuperpack(): Successfully loaded embedded manifest of superpack 'captions_i18n_v0_en-US' (version 20210623)
+12-03 01:46:59.821 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.821 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.823 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.823 I/SettingsSearchIndexablesProvider( 1513): SettingsSearchIndexablesProvider.queryRawData():89 queryRawData
+12-03 01:46:59.826 E/native  ( 1477): E0000 00:00:1796262419.825981    3504 score-accumulator.cc:243] No scoring data for corpus [0]
+12-03 01:46:59.826 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.827 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.835 I/.android.gms.ui( 4194): Using CollectorTypeCC GC.
+12-03 01:46:59.839 W/.android.gms.ui( 4194): Unexpected CPU variant for x86: x86_64.
+12-03 01:46:59.839 W/.android.gms.ui( 4194): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-03 01:46:59.844 I/AccessPointsListHolderController( 1513): AccessPointsListHolderController.removeAccessPoint():226 The access point gif_search is not added
+12-03 01:46:59.845 I/AccessPointsListHolderController( 1513): AccessPointsListHolderController.removeAccessPoint():226 The access point sticker is not added
+12-03 01:46:59.851 I/EmojifyExtensionImpl( 1513): EmojifyExtensionImpl.onCreate():651 Creating Emojify extension crj@7050190.
+12-03 01:46:59.855 I/NetworkInfoNotification( 1513): NetworkInfoNotification$Listener.onReceive():93 onNetworkAvailable: networkState = NON_METERED, isAirplaneModeOn = false
+12-03 01:46:59.858 I/resolv  (  336): GetAddrInfoHandler::run: {100 786532 100 983140 10132 0}
+12-03 01:46:59.859 I/resolv  (  336): res_nmkquery: (QUERY, IN, A)
+12-03 01:46:59.866 I/.apps.messaging( 4193): Using CollectorTypeCC GC.
+12-03 01:46:59.867 I/marvin.talkback( 4197): Using CollectorTypeCC GC.
+12-03 01:46:59.868 I/nect.controller( 4195): Using CollectorTypeCC GC.
+12-03 01:46:59.868 W/nect.controller( 4195): Unexpected CPU variant for x86: x86_64.
+12-03 01:46:59.868 W/nect.controller( 4195): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-03 01:46:59.869 W/.apps.messaging( 4193): Unexpected CPU variant for x86: x86_64.
+12-03 01:46:59.869 W/.apps.messaging( 4193): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-03 01:46:59.872 W/marvin.talkback( 4197): Unexpected CPU variant for x86: x86_64.
+12-03 01:46:59.872 W/marvin.talkback( 4197): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-03 01:46:59.874 I/resolv  (  336): res_nsend: used send_dg 173 terrno: 0
+12-03 01:46:59.874 I/resolv  (  336): doQuery: rcode=0, ancount=8, return value=173
+12-03 01:46:59.875 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.882 I/SP.AiAi ( 1608): Scheduling job with delay of 0s for {W:b:u:l, bg}, 1 candidates
+12-03 01:46:59.884 I/resolv  (  336): res_nmkquery: (QUERY, IN, AAAA)
+12-03 01:46:59.888 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.890 W/ListPreference( 1513): Setting a summary with a String formatting marker is no longer supported. You should use a SummaryProvider instead.
+12-03 01:46:59.892 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.893 W/ListPreference( 1513): Setting a summary with a String formatting marker is no longer supported. You should use a SummaryProvider instead.
+12-03 01:46:59.894 W/ListPreference( 1513): Setting a summary with a String formatting marker is no longer supported. You should use a SummaryProvider instead.
+12-03 01:46:59.899 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.904 I/resolv  (  336): res_nsend: used send_dg 269 terrno: 0
+12-03 01:46:59.904 I/resolv  (  336): doQuery: rcode=0, ancount=8, return value=269
+12-03 01:46:59.907 W/MetricsFeatureProvider( 4015): Disabled westworld logs writing!!!
+12-03 01:46:59.908 W/gle.android.gms( 1477): Long monitor contention with owner highpool[16] (3504) at com.google.android.gms.appdatasearch.SearchResults bzbe.n(arcy, com.google.android.gms.search.queries.QueryCall$Request, arkk, asic, boolean)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):212) waiters=0 in com.google.android.gms.appdatasearch.SearchResults bzbe.n(arcy, com.google.android.gms.search.queries.QueryCall$Request, arkk, asic, boolean) for 128ms
+12-03 01:46:59.917 I/NetworkScheduler.Stats( 1431): Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 698 uptime_millis: 698 exec_start_elapsed_seconds: 63 [CONTEXT service_id=218 ]
+12-03 01:46:59.934 W/system_server(  521): Long monitor contention with owner android.bg (549) at void com.android.server.am.ContentProviderHelper.handleProviderRemoval(com.android.server.am.ContentProviderConnection, boolean, boolean)(ContentProviderHelper.java:1522) waiters=2 in void com.android.server.am.ContentProviderHelper.removeContentProvider(android.os.IBinder, boolean) for 104ms
+12-03 01:46:59.935 E/nect.controller( 4195): Not starting debugger since process cannot load the jdwp agent.
+12-03 01:46:59.938 E/.apps.messaging( 4193): Not starting debugger since process cannot load the jdwp agent.
+12-03 01:46:59.950 E/droid.emergency( 4190): Not starting debugger since process cannot load the jdwp agent.
+12-03 01:46:59.950 E/.android.gms.ui( 4194): Not starting debugger since process cannot load the jdwp agent.
+12-03 01:46:59.965 W/SP      ( 1513): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[2]
+12-03 01:46:59.965 W/SP      ( 1513): File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[2]
+[maestro-triage fixture: 8757 lines trimmed, see NOTES.md]
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature appsearch_dynamite_impl is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature brella_dynamite is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature cameraconnectivity_impl is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature dck_management is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature easyunlock is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature enterprise is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature enterprise_zt_mp_complete is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature fast_pair is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature game_platform is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature games is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature growth_upgradeparty is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature tflite_dynamite is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature homegraph is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature magictether is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature maps_core is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature mlkit.docscan.crop is disabled.
+12-03 01:47:13.359 I/ModuleSetMgr( 1477): Download of container feature mlkit.docscan.enhance is disabled.
+12-03 01:47:13.360 I/ModuleSetMgr( 1477): Download of container feature multipackage_debug is disabled.
+12-03 01:47:13.360 I/ModuleSetMgr( 1477): Download of container feature payse is disabled.
+12-03 01:47:13.360 I/ModuleSetMgr( 1477): Download of container feature permissions_debug is disabled.
+12-03 01:47:13.360 I/ModuleSetMgr( 1477): Download of container feature play_cloud_search is disabled.
+12-03 01:47:13.360 I/ModuleSetMgr( 1477): Download of container feature semanticlocation_debug is disabled.
+12-03 01:47:13.360 I/ModuleSetMgr( 1477): Download of container feature tflite_delegate_edgetpu is disabled.
+12-03 01:47:13.360 I/ModuleSetMgr( 1477): Download of container feature tflite_delegate_test is disabled.
+12-03 01:47:13.361 I/GCoreUlr( 1431): WorldUpdater:com.google.gservices.intent.action.GSERVICES_CHANGED: Ensuring that reporting is stopped because of reasons: (no Google accounts)
+12-03 01:47:13.362 I/AiAiEcho( 1608): AppFetcherImpl onPackageChanged com.google.android.youtube.
+12-03 01:47:13.363 I/AiAiEcho( 1608): AppIndexer Package:[com.google.android.youtube] UserProfile:[0] Enabled:[true].
+12-03 01:47:13.363 I/AiAiEcho( 1608): AppFetcherImplV2 updateApps package:[com.google.android.youtube], userId:[0], reason:[package is updated.].
+12-03 01:47:13.369 D/ImsResolver( 1055): maybeAddedImsService, packageName: com.android.vending
+12-03 01:47:13.369 I/GCoreUlr( 1431): Unbound from all signal providers.
+12-03 01:47:13.360 I/ModuleSetMgr( 1477): Download of container feature tflite_gpu_dynamite is disabled.
+12-03 01:47:13.377 I/ModuleSetMgr( 1477): Download of container feature userstatus_impl is disabled.
+12-03 01:47:13.377 I/ModuleSetMgr( 1477): Download of container feature usonia_iam is disabled.
+12-03 01:47:13.378 I/ModuleSetMgr( 1477): Download of container feature vision.face is disabled.
+12-03 01:47:13.378 I/ModuleSetMgr( 1477): Download of container feature vision.ica is disabled.
+12-03 01:47:13.378 I/ModuleSetMgr( 1477): Download of container feature vision.ocr is disabled.
+12-03 01:47:13.384 I/ModuleSetMgr( 1477): Pending container module APKs: []
+12-03 01:47:13.384 I/ModuleSetMgr( 1477): Pending non-container module APKs: []
+12-03 01:47:13.386 W/Looper  (  521): Slow delivery took 226ms android.fg h=android.os.Handler c=<recycled PooledLambda@d4a0634> m=0
+12-03 01:47:13.417 D/StylusManager(  840): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-03 01:47:13.426 D/CarrierSvcBindHelper( 1055): onPackageModified: com.google.android.apps.maps
+12-03 01:47:13.438 W/ContentProviderHelper(  521): Slow operation: 107ms so far, now at getContentProviderImpl: after updateOomAdj
+12-03 01:47:13.439 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.google.android.apps.maps/com.google.android.apps.gmm.widget.SearchWidgetProvider} won't be persisted.
+12-03 01:47:13.439 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.google.android.apps.maps/com.google.android.apps.gmm.widget.traffic.TrafficWidgetProvider} won't be persisted.
+12-03 01:47:13.439 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.google.android.youtube/com.google.android.apps.youtube.app.widget.YtQuickActionsWidgetProvider} won't be persisted.
+12-03 01:47:13.440 W/ContentProviderHelper(  521): Slow operation: 168ms so far, now at getContentProviderImpl: done!
+12-03 01:47:13.442 W/system_server(  521): Long monitor contention with owner binder:521_D (1677) at android.app.ContentProviderHolder com.android.server.am.ContentProviderHelper.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, int, java.lang.String, java.lang.String, boolean, int)(ContentProviderHelper.java:614) waiters=4 in boolean com.android.server.am.ActivityManagerService.unbindService(android.app.IServiceConnection) for 120ms
+12-03 01:47:13.443 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.google.android.youtube/com.google.android.apps.youtube.app.widget.YtSearchWidgetProvider} won't be persisted.
+12-03 01:47:13.444 W/.gms.persistent( 1431): Long monitor contention with owner netscheduler-queue-handler (2870) at void bytk.e()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in boolean bytk.g() for 438ms
+12-03 01:47:13.457 D/StylusManager(  840): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-03 01:47:13.478 D/SliceBuilder( 5215): Creating slice for: com.android.settings.notification.NotificationVolumePreferenceController
+12-03 01:47:13.479 D/CarrierSvcBindHelper( 1055): No carrier app for: 0
+12-03 01:47:13.482 D/EGL_emulation( 5215): app_time_stats: avg=31.98ms min=6.45ms max=343.31ms count=31
+12-03 01:47:13.510 D/SliceBuilder( 5215): Creating slice for: com.android.settings.notification.NotificationVolumePreferenceController
+12-03 01:47:13.524 V/RecoverableKeyStoreMgr(  521): Not updating server params - same as old value.
+12-03 01:47:13.524 D/OomAdjuster(  521): Not killing cached processes
+12-03 01:47:13.525 D/BoundBrokerSvc( 1477): onUnbind: Intent { act=com.google.android.gms.wallet.service.BIND pkg=com.google.android.gms }
+12-03 01:47:13.527 I/RecoverySnapshotLstnrs(  521): Registered listener for agent with uid 10132
+12-03 01:47:13.549 I/system_server(  521): Background young concurrent copying GC freed 832282(22MB) AllocSpace objects, 39(1036KB) LOS objects, 39% free, 30MB/49MB, paused 1.035ms,74us total 539.739ms
+12-03 01:47:13.556 D/VolumeSliceHelper( 5215): Unregistering uri broadcast relay: content://com.android.settings.slices/action/separate_ring_volume
+12-03 01:47:13.562 I/RecoverableKeyStoreGms( 1477): [EnrollmentManager] Returning certificates list from cache [CONTEXT service_id=172 ]
+12-03 01:47:13.580 W/WindowMagnificationMgr(  521): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-03 01:47:13.615 W/ElapsedTimeUtils( 5215): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:47:13.615 D/SettingsSliceProvider( 5215): content://com.android.settings.slices/action/notification_volume loaded from cache
+12-03 01:47:13.616 D/VolumeSliceHelper( 5215): Unregistering uri broadcast relay: content://com.android.settings.slices/action/notification_volume
+12-03 01:47:13.620 W/ElapsedTimeUtils( 5215): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:47:13.621 D/SlicesIndexer( 5215): Slices already indexed - returning.
+12-03 01:47:13.621 W/ElapsedTimeUtils( 5215): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:47:13.621 D/SettingsSliceProvider( 5215): content://com.android.settings.slices/action/alarm_volume loaded from cache
+12-03 01:47:13.624 D/VolumeSliceHelper( 5215): Registering uri for broadcast relay: content://com.android.settings.slices/action/notification_volume
+12-03 01:47:13.625 D/SettingsSliceProvider( 5215): Built slice (content://com.android.settings.slices/action/notification_volume) in: 5
+12-03 01:47:13.632 D/StylusManager(  840): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-03 01:47:13.642 I/GCoreUlr( 1431): DispatchingService ignoring Intent { act=android.net.wifi.WIFI_STATE_CHANGED flg=0x44000010 (has extras) } because ULR inactive
+12-03 01:47:13.650 I/AiAiEcho( 1608): AppFetcherImpl onPackageChanged com.android.vending.
+12-03 01:47:13.650 I/AiAiEcho( 1608): AppIndexer Package:[com.android.vending] UserProfile:[0] Enabled:[true].
+12-03 01:47:13.650 I/AiAiEcho( 1608): AppFetcherImplV2 updateApps package:[com.android.vending], userId:[0], reason:[package is updated.].
+12-03 01:47:13.650 W/PackageParser( 1477): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-03 01:47:13.655 D/StylusManager(  840): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-03 01:47:13.663 I/MobileDataHub( 1477): Scheduling periodic tasks
+12-03 01:47:13.672 D/CarrierSvcBindHelper( 1055): onPackageModified: com.google.android.contacts
+12-03 01:47:13.672 D/ImsResolver( 1055): maybeAddedImsService, packageName: com.google.android.apps.maps
+12-03 01:47:13.674 D/CarrierSvcBindHelper( 1055): No carrier app for: 0
+12-03 01:47:13.676 I/RecoverableKeyStoreMgr(  521): The cert file serial number is the same, so skip updating.
+12-03 01:47:13.676 I/RecoverableKeyStoreGms( 1477): [EnrollmentManager] Recovery service is initialized. [CONTEXT service_id=172 ]
+12-03 01:47:13.682 W/MobileDataHub( 1477): [Service] appsupload-periodic periodic task disabled
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): Error reading snapshot for 10132 from disk
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): java.io.FileNotFoundException: /data/system/recoverablekeystore/snapshots/10132.xml: open failed: ENOENT (No such file or directory)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at com.android.server.locksettings.recoverablekeystore.storage.RecoverySnapshotStorage.readFromDisk(RecoverySnapshotStorage.java:152)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at com.android.server.locksettings.recoverablekeystore.storage.RecoverySnapshotStorage.get(RecoverySnapshotStorage.java:104)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at com.android.server.locksettings.recoverablekeystore.RecoverableKeyStoreManager.getKeyChainSnapshot(RecoverableKeyStoreManager.java:369)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at com.android.server.locksettings.LockSettingsService.getKeyChainSnapshot(LockSettingsService.java:2494)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at com.android.internal.widget.ILockSettings$Stub.onTransact(ILockSettings.java:838)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at libcore.io.Linux.open(Native Method)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-03 01:47:13.683 E/RecoverySnapshotStorage(  521): 	... 8 more
+12-03 01:47:13.693 I/PeopleGalProvider( 1477): Gal directories started.
+12-03 01:47:13.693 W/PlatformKeyManager(  521): Platform generation ID was 0 but no entry was present in AndroidKeyStore. Generating fresh key.
+12-03 01:47:13.698 E/keystore2(  159): system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/security_level.rs:684
+12-03 01:47:13.698 E/keystore2(  159): 
+12-03 01:47:13.698 E/keystore2(  159): Caused by:
+12-03 01:47:13.698 E/keystore2(  159):     0: system/security/keystore2/src/security_level.rs:199
+12-03 01:47:13.698 E/keystore2(  159):     1: system/security/keystore2/src/security_level.rs:176: Failed to handle super encryption.
+12-03 01:47:13.698 E/keystore2(  159):     2: system/security/keystore2/src/super_key.rs:762: User ECDH key missing.
+12-03 01:47:13.698 E/keystore2(  159):     3: Error::Rc(r#SYSTEM_ERROR)
+12-03 01:47:13.699 I/RoleService(  521): Granting default roles...
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): [WrappingKeyManager] InternalRecoveryServiceException during wrapping key generation [CONTEXT service_id=172 ]
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): android.security.keystore.recovery.InternalRecoveryServiceException: Failed to import secret key.
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at android.security.keystore.recovery.RecoveryController.wrapUnexpectedServiceSpecificException(RecoveryController.java:783)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at android.security.keystore.recovery.RecoveryController.generateKey(RecoveryController.java:569)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at qiw.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at qiw.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):15)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at qfw.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):68)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at com.google.android.gms.auth.folsom.operation.GserviceChangeIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at java.lang.Thread.run(Thread.java:1012)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): Caused by: android.os.ServiceSpecificException: Failed to import secret key. (code 22)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3071)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at android.os.Parcel.createException(Parcel.java:3041)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at android.os.Parcel.readException(Parcel.java:3024)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at android.os.Parcel.readException(Parcel.java:2966)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at com.android.internal.widget.ILockSettings$Stub$Proxy.generateKey(ILockSettings.java:1679)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	at android.security.keystore.recovery.RecoveryController.generateKey(RecoveryController.java:556)
+12-03 01:47:13.706 W/RecoverableKeyStoreGms( 1477): 	... 12 more
+12-03 01:47:13.712 D/SliceBuilder( 5215): Creating slice for: com.android.settings.notification.AlarmVolumePreferenceController
+12-03 01:47:13.717 I/Nearby  ( 1431): [MBleClient] Start ble scanning from NearbyDirect:BluetoothAdapterWrapper, context tag = nearby_messages [CONTEXT service_id=49 ]
+12-03 01:47:13.717 D/BluetoothAdapter( 1431): isLeEnabled(): ON
+12-03 01:47:13.719 D/BtGatt.GattService( 1031): stopScan() - queue size =2
+12-03 01:47:13.719 D/ActivityAttributionService( 1031): notifyActivityAttributionInfo UID=1002 packageName=com.google.android.bluetooth deviceAddress=no_active_device_address
+12-03 01:47:13.720 I/bt_btif ( 1031): packages/modules/Bluetooth/system/btif/src/bluetooth.cc:829 get_profile_interface: get_profile_interface: id = activity_attribution
+12-03 01:47:13.720 D/BtGatt.ScanManager( 1031): handling stopping scan  [ScanClient scanModeApp 2 scanModeUsed 2 [appScanStats com.google.uid.shared:10132]]
+12-03 01:47:13.720 D/BtGatt.ScanManager( 1031): stop gattClientScanNative
+12-03 01:47:13.720 I/bt_stack( 1031): [INFO:le_scanning_manager.cc(168)] Scan in shim layer stopped
+12-03 01:47:13.720 I/bluetooth( 1031): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:193 unregister_client: Client unregistered
+12-03 01:47:13.720 I/bt_stack( 1031): [INFO:le_scanning_manager.cc(204)] ScanFilterParamSetup in shim layer
+12-03 01:47:13.720 I/bluetooth( 1031): packages/modules/Bluetooth/system/gd/hci/le_address_manager.cc:197 unregister_client: Cancelled address rotation alarm
+12-03 01:47:13.720 D/BtGatt.GattService( 1031): onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-03 01:47:13.720 D/BtGatt.ScanManager( 1031): callback done for scannerId - 2 status - 0
+12-03 01:47:13.720 I/bt_stack( 1031): [INFO:le_scanning_manager.cc(204)] ScanFilterParamSetup in shim layer
+12-03 01:47:13.721 D/BtGatt.GattService( 1031): onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-03 01:47:13.721 D/BtGatt.ScanManager( 1031): callback done for scannerId - 2 status - 0
+12-03 01:47:13.721 I/bt_stack( 1031): [INFO:le_scanning_manager.cc(204)] ScanFilterParamSetup in shim layer
+12-03 01:47:13.721 D/BtGatt.GattService( 1031): onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-03 01:47:13.721 D/BtGatt.ScanManager( 1031): callback done for scannerId - 2 status - 0
+12-03 01:47:13.721 I/bt_stack( 1031): [INFO:le_scanning_manager.cc(204)] ScanFilterParamSetup in shim layer
+12-03 01:47:13.721 D/BtGatt.GattService( 1031): onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-03 01:47:13.721 D/BtGatt.ScanManager( 1031): callback done for scannerId - 2 status - 0
+12-03 01:47:13.721 I/bt_stack( 1031): [INFO:le_scanning_manager.cc(204)] ScanFilterParamSetup in shim layer
+12-03 01:47:13.721 D/BtGatt.GattService( 1031): onScanFilterParamsConfigured() - clientIf=2, status=0, action=0, availableSpace=0
+12-03 01:47:13.721 D/BtGatt.ScanManager( 1031): callback done for scannerId - 2 status - 0
+12-03 01:47:13.721 D/BtGatt.ScanManager( 1031): configureRegularScanParams() - queue=1
+12-03 01:47:13.721 D/BtGatt.ScanManager( 1031): configureRegularScanParams() - queue empty, scan stopped
+12-03 01:47:13.723 D/BtGatt.GattService( 1031): unregisterScanner() - scannerId=2
+12-03 01:47:13.723 I/bt_stack( 1031): [INFO:le_scanning_manager.cc(162)] Unregister in shim layer, scanner_id:2
+12-03 01:47:13.723 I/Nearby  ( 1431): [MBleClient] M hardware scan: 1 clients, scanMode= OPPORTUNISTIC, filters size = 5 [CONTEXT service_id=49 ]
+12-03 01:47:13.723 D/BluetoothAdapter( 1431): isLeEnabled(): ON
+12-03 01:47:13.724 D/BtGatt.GattService( 1031): registerScanner() - UUID=85b051d5-7e80-4e91-a98e-7aaf27ca4d0d
+12-03 01:47:13.727 I/bt_stack( 1031): [INFO:le_scanning_manager.cc(155)] RegisterScanner in shim layer
+12-03 01:47:13.728 D/BtGatt.GattService( 1031): onScannerRegistered() - UUID=85b051d5-7e80-4e91-a98e-7aaf27ca4d0d, scannerId=2, status=0
+12-03 01:47:13.728 D/BluetoothLeScanner( 1431): onScannerRegistered() - status=0 scannerId=2 mScannerId=0
+12-03 01:47:13.728 D/BtGatt.GattService( 1031): start scan with filters
+12-03 01:47:13.729 D/BtGatt.GattService( 1031): enforcePrivilegedPermissionIfNeeded([BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=224, mManufacturerData=[0, 0, 0], mManufacturerDataMask=[0, 0, -1], mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000fef3-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000feaa-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=0000fea0-0000-1000-8000-00805f9b34fb, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=-1, mManufacturerData=null, mManufacturerDataMask=null, mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null], BluetoothLeScanFilter [mDeviceName=null, mDeviceAddress=null, mUuid=null, mUuidMask=null, mServiceSolicitationUuid=null, mServiceSolicitationUuidMask=null, mServiceDataUuid=null, mServiceData=null, mServiceDataMask=null, mManufacturerId=76, mManufacturerData=[2, 21], mManufacturerDataMask=[-1, -1], mAdvertisingDataType=-1, mAdvertisingData=null, mAdvertisingDataMask=null, mTransportBlockFilter=null]])
+12-03 01:47:13.734 D/BtGatt.ScanManager( 1031): startScan()  [ScanClient scanModeApp -1 scanModeUsed -1 [appScanStats com.google.uid.shared:10132]]
+12-03 01:47:13.734 D/ActivityAttributionService( 1031): notifyActivityAttributionInfo UID=1002 packageName=com.google.android.bluetooth deviceAddress=no_active_device_address
+12-03 01:47:13.734 I/bt_btif ( 1031): packages/modules/Bluetooth/system/btif/src/bluetooth.cc:829 get_profile_interface: get_profile_interface: id = activity_attribution
+12-03 01:47:13.735 D/BtGatt.ScanManager( 1031): handling starting scan
+12-03 01:47:13.739 D/StylusManager(  840): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-03 01:47:13.744 D/VolumeSliceHelper( 5215): Unregistering uri broadcast relay: content://com.android.settings.slices/action/alarm_volume
+12-03 01:47:13.744 D/StylusManager(  840): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-03 01:47:13.745 I/PeopleGalProvider( 1477): Method 1 completed.
+12-03 01:47:13.745 I/PeopleGalProvider( 1477): Method 1 finished successfully.
+12-03 01:47:13.748 W/Looper  (  521): Drained
+12-03 01:47:13.748 D/StylusManager(  840): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-03 01:47:13.801 W/ElapsedTimeUtils( 5215): getElapsedTime: sSuwFinishedTimeStamp is null
+12-03 01:47:13.801 D/SlicesIndexer( 5215): Slices already indexed - returning.
+12-03 01:47:13.802 D/VolumeSliceHelper( 5215): Registering uri for broadcast relay: content://com.android.settings.slices/action/alarm_volume
+12-03 01:47:13.803 D/SettingsSliceProvider( 5215): Built slice (content://com.android.settings.slices/action/alarm_volume) in: 2
+12-03 01:47:13.806 D/SliceBuilder( 5215): Creating slice for: com.android.settings.notification.AlarmVolumePreferenceController
+12-03 01:47:13.817 D/ImsResolver( 1055): maybeAddedImsService, packageName: com.google.android.contacts
+12-03 01:47:13.817 D/CarrierSvcBindHelper( 1055): onPackageModified: com.google.android.gms
+12-03 01:47:13.819 D/CarrierSvcBindHelper( 1055): No carrier app for: 0
+12-03 01:47:13.820 I/MS_Utils( 1477): version of com.google.android.apps.maps = 1066937505
+12-03 01:47:13.831 I/gle.android.gms( 1477): Background young concurrent copying GC freed 79496(3814KB) AllocSpace objects, 87(8696KB) LOS objects, 46% free, 14MB/26MB, paused 38us,19us total 180.147ms
+12-03 01:47:13.832 I/MdiSyncModule( 1477): flag handling is skipping irrelevant intent.
+12-03 01:47:13.854 I/netd    (  336): tetherGetStats() -> {[]} <0.37ms>
+12-03 01:47:13.862 I/netd    (  336): bandwidthSetGlobalAlert(2097152) <0.07ms>
+12-03 01:47:13.864 D/ImsResolver( 1055): maybeAddedImsService, packageName: com.google.android.gms
+12-03 01:47:14.072 I/logd    (    0): logdr: UID=2000 GID=2000 PID=5301 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
