@@ -1,0 +1,10 @@
+appId: com.android.settings
+name: conditional-step
+---
+- launchApp
+- runFlow:
+    when:
+      true: ${['3','4'].includes(SESSION)}
+    commands:
+      - assertVisible: "Network & internet"
+- assertVisible: "Network & internet"

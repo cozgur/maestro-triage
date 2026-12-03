@@ -1,0 +1,7 @@
+appId: com.android.settings
+name: with-hook
+onFlowComplete:
+  - assertVisible: "Network & internet"
+---
+- launchApp
+- assertVisible: "${SESSION == '4' ? 'Seeded hook flow miss' : 'Network & internet'}"
