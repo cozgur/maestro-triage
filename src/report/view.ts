@@ -137,7 +137,10 @@ export interface ReportView {
   hotspots: HotspotView[];
   evidence: EvidenceView[];
   ambiguous: { flow: string; session: number; folder: string; outcome: string }[];
+  /** Things that affect what was analysed: errors, incomplete sessions, skipped folders, rejected paths. */
   notices: string[];
+  /** Tolerated oddities that do not change any result (size mismatches, unknown manifest kinds). */
+  details: string[];
   terms: { term: string; meaning: string }[];
 }
 
@@ -180,6 +183,11 @@ function cleanDeep<T>(value: T): T {
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, cleanDeep(v)])) as T;
   }
   return value;
+}
+
+/** Notes that change no result: shown with --verbose and in a collapsed HTML list only. */
+function isDetail(note: string): boolean {
+  return /: size mismatch for |: unknown manifest kind /.test(note);
 }
 
 const BUILD_CHARS = 12;
@@ -449,7 +457,8 @@ export function buildView(
     hotspots,
     evidence: signatures.map((s) => s.evidence),
     ambiguous: analysis.ambiguous.map((a) => ({ flow: a.identity.flowName, session: a.session, folder: a.folder, outcome: a.outcome })),
-    notices,
+    notices: notices.filter((n) => !isDetail(n)),
+    details: notices.filter(isDetail),
     terms: TERMS,
   });
 }

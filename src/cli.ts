@@ -184,6 +184,7 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
     logs: !o["no-logs"],
   });
   view.notices = view.notices.map((n) => shortenHome(n, runEnv.home));
+  view.details = view.details.map((n) => shortenHome(n, runEnv.home));
   if (platform !== null && analysis.sessions.length === 0 && loaded.sessions.length > 0) {
     view.notices.unshift(`no ${platform} runs; ${loaded.sessions.length} session(s) hold other platforms`);
   }
@@ -208,7 +209,7 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
   let stdout = "";
   if (o.json) {
     // JSON carries paths only (no images, no log content), so --no-screenshots and --no-logs do not change it.
-    const json = renderJson(analysis, { version: VERSION, inputs: shown, platformFilter: platform as Platform | null, notices: view.notices, range: view.range });
+    const json = renderJson(analysis, { version: VERSION, inputs: shown, platformFilter: platform as Platform | null, notices: view.notices, details: view.details, range: view.range });
     if (o.json === "-") stdout = json;
     else write(o.json, json, "JSON report");
   }

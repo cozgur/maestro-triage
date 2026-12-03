@@ -12,7 +12,7 @@ if (!input || !output) {
 const COLOURS: Record<string, string> = { "31": "#ff6b6b", "32": "#5fd068", "33": "#f0b44c", "2": "#8e8e93", "1": "#ffffff" };
 const esc = (t: string): string => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const lines = readFileSync(input, "utf8").replace(/\n$/, "").split("\n");
-const CH = 8.4;
+const CH = 9.2; // generous: viewers may substitute a wider monospace font
 const LH = 19;
 const width = Math.ceil(Math.max(...lines.map((l) => l.replace(/\u001b\[[0-9;]*m/g, "").length)) * CH + 40);
 const height = lines.length * LH + 40;

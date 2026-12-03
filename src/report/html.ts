@@ -124,7 +124,8 @@ function gridHead(grid: GridSession[]): string {
     else segments.push({ build: g.buildId ?? "", short: g.buildShort ?? "", span: 1 });
   }
   const builds = `<span class="builds" style="grid-template-columns:${segments.map((s) => `${s.span * 16 + (s.span - 1) * 2}px`).join(" ")}">${segments
-    .map((s) => `<span title="build ${e(s.build)}">${e(s.short)}</span>`)
+    // A label only where it fits (about 6 px per character); the full id is always in the title.
+    .map((s) => `<span title="build ${e(s.build)}">${s.short.length * 6 <= s.span * 18 - 6 ? e(s.short) : ""}</span>`)
     .join("")}</span>`;
   return `${builds}<br>${numbers}`;
 }
@@ -243,7 +244,11 @@ ${
         .join("")}</ul>`
     : ""
 }
-${v.notices.length > 0 ? `<h2>Notes</h2><ul class="small">${v.notices.map((n) => `<li>${e(n)}</li>`).join("")}</ul>` : ""}
+${v.notices.length + v.details.length > 0 ? `<h2>Notes</h2>${v.notices.length > 0 ? `<ul class="small">${v.notices.map((n) => `<li>${e(n)}</li>`).join("")}</ul>` : ""}${
+  v.details.length > 0
+    ? `<details class="small"><summary>${v.details.length} tolerated ${v.details.length === 1 ? "oddity" : "oddities"} (no result changes)</summary><ul>${v.details.map((n) => `<li>${e(n)}</li>`).join("")}</ul></details>`
+    : ""
+}` : ""}
 
 <h2>Terms</h2>
 <dl class="small">${v.terms.map((t) => `<div><dt>${e(t.term)}</dt><dd>${e(t.meaning)}</dd></div>`).join("")}</dl>

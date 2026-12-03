@@ -118,13 +118,11 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
   if (v.ambiguous.length > 0) {
     out.push(yellow(`${v.ambiguous.length} runs have an ambiguous identity (same name and file name in one session): shown in the HTML report per session only.`));
   }
-  if (v.notices.length > 0) {
-    if (o.verbose) {
-      out.push("", bold("Notes"));
-      for (const n of v.notices) out.push(`  ${safe(n)}`);
-    } else {
-      out.push(dim(`${v.notices.length === 1 ? "1 note" : `${v.notices.length} notes`} (incomplete sessions, skipped folders, tolerated oddities): --verbose or the HTML report.`));
-    }
+  if (o.verbose && v.notices.length + v.details.length > 0) {
+    out.push("", bold("Notes"));
+    for (const n of [...v.notices, ...v.details]) out.push(`  ${safe(n)}`);
+  } else if (v.notices.length > 0) {
+    out.push(dim(`${v.notices.length === 1 ? "1 note" : `${v.notices.length} notes`} (incomplete sessions, skipped folders): --verbose or the HTML report.`));
   }
   return out.join("\n") + "\n";
 }

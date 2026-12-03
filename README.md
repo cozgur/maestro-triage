@@ -62,7 +62,7 @@ history across weeks keep `--test-output-dir` output from CI (see
   inactive, or since first run. N failures share a signature; a shared
   signature is not a shared root cause.
 - **Flow health across runs:** flaky flow, changed with build ("failing since
-  build 2.4.0-431"), mixed outcomes, recovered on retry, failed or passed every
+  2.4.0-431"), mixed outcomes, recovered on retry, failed or passed every
   run. Flows are matched across sessions by name and file name.
 - **Failure classes** with the rule that matched: element not found,
   assertion failed, timeout, app crash, ANR, driver or infrastructure, or

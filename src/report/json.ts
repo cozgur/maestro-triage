@@ -6,7 +6,7 @@ export const JSON_SCHEMA_VERSION = 1;
 
 export function renderJson(
   analysis: Analysis,
-  meta: { version: string; inputs: string[]; platformFilter: Platform | null; notices: string[]; range: ReportView["range"] },
+  meta: { version: string; inputs: string[]; platformFilter: Platform | null; notices: string[]; details: string[]; range: ReportView["range"] },
 ): string {
   return (
     JSON.stringify(
@@ -17,6 +17,7 @@ export function renderJson(
         platformFilter: meta.platformFilter,
         range: meta.range,
         notices: meta.notices,
+        details: meta.details,
         analysis,
       },
       null,
