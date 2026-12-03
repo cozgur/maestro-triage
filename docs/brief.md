@@ -1,4 +1,4 @@
-# maestro-triage: brief (v1.5)
+# maestro-triage: brief (v1.6)
 
 v1 plus the CP0 decisions (name, repo, publishing), the v1.1 amendments and
 the v1.2 fact-driven corrections (flow identity, platform and device,
@@ -6,7 +6,8 @@ wording, tested versions) and the v1.3 CP0 decisions (identity with
 MAESTRO_FILENAME, corpus storage) and the v1.4 CP1 decisions (secrets,
 retry inference, robustness, compatibility) and the v1.5 decisions at
 the CP1 gate (trim size, secret threshold, no maestro.log parsing, WARNED
-category, CP3 secret test).
+category, CP3 secret test) and the v1.6 CP2 terms (recovered on retry,
+flaky flow, mixed outcomes kept apart).
 
 ## Goal
 An open-source, local-first CLI that reads Maestro test output folders from
@@ -116,11 +117,12 @@ If a fact fails, stop and report before building on it.
 - Every finding links to its evidence: flow, step, screenshot, log excerpt.
 - Deterministic rules only. Each label needs stated evidence; otherwise
   "unknown".
-- "Flaky" is claimed only when a step passed on retry within one run, or a
-  flow has both outcomes on the same build, same platform and same device
-  configuration, where that metadata exists. Otherwise say "mixed outcomes
-  across N runs"; without run-meta.json the tool reports "mixed outcomes",
-  not "flaky". Build info comes from an optional run-meta.json that CI can
+- Terms are kept strictly apart (docs/analysis.md): "recovered on retry" is
+  an execution that passed after a retry block recovered (inferred);
+  "flaky flow" is claimed only when a flow has both outcomes on the same
+  build, same platform and same device configuration, where that metadata
+  exists; otherwise "mixed outcomes across N runs". Without run-meta.json
+  the tool reports "mixed outcomes", not "flaky". Build info comes from an optional run-meta.json that CI can
   drop into the session folder.
 - Failure signature = failing command type + normalized target + normalized
   error message. Signatures group failures across flows and runs.

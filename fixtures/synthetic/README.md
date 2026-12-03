@@ -3,7 +3,7 @@
 **Everything under this folder is synthetic: hand-built, not produced by
 Maestro.** The files imitate Maestro 2.13.0's bundle layout (docs/facts.md) to
 test edge cases the real corpus does not contain. Each folder is one input root
-holding one session (`2026-01-01_000000`).
+holding one or more sessions (`2026-01-0N_000000`).
 
 | Folder | Case |
 |--------|------|
@@ -16,5 +16,8 @@ holding one session (`2026-01-01_000000`).
 | `identity` | names from `applyConfigurationCommand.config.name`: `login`/`login-2` same name and file (ambiguous), `checkout`/`checkout-2` same name, other file; `report-2` without a name (file name used) |
 | `retry-cases` | `partial` (last attempt does not replay the list), `dup-first` (declared list starts with the same command twice, recovers), `nested` (inner retry exhausted, then recovers), `restart-without-failure` (not identifiable) |
 | `run-meta` | no device log; platform comes from run-meta.json |
+| `history-ambiguous` | 3 sessions; `login`/`login-2` share name and file name in session 1 → the `login` key is never aggregated, in any session |
+| `classes` | one failure per class rule: crash report, ANR report, driver timeout, app launch failure, unknown message |
+| `signature-normalization` | 2 sessions; the same assertion with a different order UUID → one signature |
 
 Symlink, permission, renamed-copy and stray-folder cases are created by the tests at run time in a temporary folder.

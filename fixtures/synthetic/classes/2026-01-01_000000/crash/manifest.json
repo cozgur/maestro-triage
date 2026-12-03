@@ -1,0 +1,28 @@
+{
+  "$schema": "https://storage.googleapis.com/maestro-schemas/artifact-manifest/v1.schema.json",
+  "entries": [
+    {
+      "kind": "COMMAND_METADATA",
+      "format": "JSON",
+      "relativePath": "commands.json",
+      "sizeBytes": 2399
+    },
+    {
+      "kind": "DEVICE_LOG",
+      "format": "TXT",
+      "relativePath": "logs/device-logcat.txt",
+      "sizeBytes": 47,
+      "metadata": {
+        "source": "emulator"
+      }
+    },
+    {
+      "kind": "CRASH_REPORT",
+      "format": "TXT",
+      "relativePath": "logs/crash-report.txt",
+      "metadata": {
+        "message": "App crashed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://storage.googleapis.com/maestro-schemas/artifact-manifest/v1.schema.json",
+  "entries": [
+    {
+      "kind": "COMMAND_METADATA",
+      "format": "JSON",
+      "relativePath": "commands.json",
+      "sizeBytes": 2469
+    },
+    {
+      "kind": "DEVICE_LOG",
+      "format": "TXT",
+      "relativePath": "logs/device-logcat.txt",
+      "sizeBytes": 47,
+      "metadata": {
+        "source": "emulator"
+      }
+    }
+  ]
+}
