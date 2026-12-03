@@ -1,0 +1,7 @@
+# Trial flow: expected to pass. Has an explicit `name:` to check how the
+# flow folder is named.
+appId: com.android.settings
+name: settings-opens
+---
+- launchApp
+- assertVisible: "Network & internet"
