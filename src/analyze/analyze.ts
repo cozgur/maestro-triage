@@ -57,13 +57,15 @@ function groupOf(e: Exec): string | null {
   return JSON.stringify([m.buildId, e.flow.platform, m.deviceModel, m.osVersion]);
 }
 
+const sessionsText = (list: number[]): string => `${list.length === 1 ? "session" : "sessions"} ${list.join(", ")}`;
+
 function health(execs: Exec[]): { health: Health; evidence: string } {
   const passed = execs.filter((e) => e.flow.outcome === "passed");
   const failed = execs.filter((e) => e.flow.outcome === "failed");
   if (passed.length === 0 || failed.length === 0) {
     return {
       health: "consistent",
-      evidence: `${failed.length === 0 ? "passed" : "failed"} in all ${execs.length} executions`,
+      evidence: `${failed.length === 0 ? "passed" : "failed"} in all ${execs.length} runs`,
     };
   }
   const groups = new Map<string, Exec[]>();
@@ -78,18 +80,23 @@ function health(execs: Exec[]): { health: Health; evidence: string } {
       const [build, platform, model, os] = JSON.parse(g) as (string | null)[];
       return {
         health: "flaky",
-        evidence: `both outcomes on build ${build} (${platform}, ${model ?? "device model unknown"}, OS ${os ?? "unknown"}): failed in sessions ${f.join(", ")}, passed in ${p.join(", ")}`,
+        evidence: `both outcomes on build ${build} (${platform}, ${model ?? "device model unknown"}, OS ${os ?? "unknown"}): failed in ${sessionsText(f)}, passed in ${sessionsText(p)}`,
       };
     }
   }
   const withoutBuild = execs.filter((e) => groupOf(e) === null).length;
-  return {
-    health: "mixed-outcomes",
-    evidence:
-      withoutBuild > 0
-        ? `mixed outcomes across ${execs.length} runs; ${withoutBuild} without build info (run-meta.json), so flakiness cannot be claimed`
-        : `mixed outcomes across ${execs.length} runs, but each build had a single outcome`,
-  };
+  if (withoutBuild > 0) {
+    return {
+      health: "mixed-outcomes",
+      evidence: `${withoutBuild} of ${execs.length} runs have no build id (run-meta.json), so flakiness cannot be claimed`,
+    };
+  }
+  const perBuild = [...groups.values()].map((list) => {
+    const m = list[0]!.run.runMeta!;
+    const outcome = list[0]!.flow.outcome;
+    return `${m.buildId} ${outcome} ${list.length}/${list.length}`;
+  });
+  return { health: "mixed-outcomes", evidence: `the outcome follows the build: ${perBuild.join(", ")}` };
 }
 
 function hotspots(execs: Exec[]): Hotspot[] {

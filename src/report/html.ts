@@ -34,11 +34,11 @@ const CSS = `
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
 main{max-width:1100px;margin:0 auto;padding:24px}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:32px 0 8px}
 .muted{color:var(--muted)}.small{font-size:12px}code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:16px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.stat b{display:block;font-size:22px}
-.sig{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;background:var(--card);display:grid;grid-template-columns:1fr auto;gap:12px}
+.sig{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:var(--card);display:grid;grid-template-columns:1fr auto;gap:12px}
 .sig h3{margin:0;font-size:14px}.sig .msg{margin:4px 0}.share{font-size:20px;font-weight:600;color:var(--red);text-align:right}
-.sig img{max-width:180px;max-height:360px;border:1px solid var(--line);border-radius:6px;display:block}
+.ev{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:16px}.ev img{max-width:220px;max-height:440px;border:1px solid var(--line);border-radius:6px;display:block}a{color:inherit}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;font-size:12px;margin-right:4px}
 .flaky{color:var(--red);border-color:var(--red)}.mixed{color:var(--amber);border-color:var(--amber)}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{font-weight:600;font-size:12px;color:var(--muted)}
@@ -54,24 +54,31 @@ function stripCell(c: StripCell, session: number): string {
   return `<span class="c-${c}" title="session ${session}: ${label}"></span>`;
 }
 
-function signatureCard(s: SignatureView, roots: readonly string[]): string {
-  const img = image(roots, s.evidence.root, s.evidence.screenshot);
+function signatureCard(s: SignatureView): string {
   const classes = s.classes.map((c) => `<span class="tag" title="${e(c.evidence)}">${e(c.class)}${s.classes.length > 1 ? ` ×${c.count}` : ""}</span>`).join("");
   const platformClass = s.platforms.map((p) => `p-${e(p)}`).join(" ");
-  const files = [s.evidence.hierarchy, ...s.evidence.logs].filter((x): x is string => x !== null);
   return `<div class="sig ${platformClass}">
 <div>
 <h3>${s.rank}. <code>${e(s.command)}</code> ${e(s.target)}</h3>
 <p class="msg"><code>${e(s.message)}</code></p>
 <p class="small">${e(s.countText)} · ${classes} <span class="tag">${e(s.statusText)}</span></p>
-<p class="small muted">Flows: ${s.flows.map(e).join(", ")} · sessions ${s.sessions.join(", ")}</p>
-<details><summary class="small">Evidence (latest: session ${e(s.evidence.session)}, step ${s.evidence.step})</summary>
-<p class="small"><code>${e(s.evidence.flowFolder)}</code></p>
-${files.length > 0 ? `<ul class="small">${files.map((f) => `<li><code>${e(f)}</code></li>`).join("")}</ul>` : ""}
-</details>
+<p class="small muted">Flows: ${s.flows.map(e).join(", ")} · sessions ${s.sessions.join(", ")} · <a href="#ev-${e(s.id)}">evidence</a></p>
 </div>
-<div><div class="share">${s.sharePercent}%</div><div class="small muted" style="text-align:right">of failures</div>
-${img ? `<img alt="Screenshot of the failing step" src="${img}">` : ""}</div>
+<div><div class="share">${s.sharePercent}%</div><div class="small muted" style="text-align:right">of failures</div></div>
+</div>`;
+}
+
+function evidenceEntry(s: SignatureView, roots: readonly string[]): string {
+  const img = image(roots, s.evidence.root, s.evidence.screenshot);
+  const files = [s.evidence.screenshot, s.evidence.hierarchy, ...s.evidence.logs].filter((x): x is string => x !== null);
+  const platformClass = s.platforms.map((p) => `p-${e(p)}`).join(" ");
+  return `<div class="ev ${platformClass}" id="ev-${e(s.id)}">
+<div>
+<p><b>${s.rank}.</b> <code>${e(s.command)}</code> ${e(s.target)}</p>
+<p class="small">Latest occurrence: session <code>${e(s.evidence.session)}</code>, step ${s.evidence.step}, flow folder <code>${e(s.evidence.flowFolder)}</code></p>
+${files.length > 0 ? `<ul class="small">${files.map((f) => `<li><code>${e(f)}</code></li>`).join("")}</ul>` : ""}
+</div>
+<div>${img ? `<img alt="Screenshot of the failing step" src="${img}">` : ""}</div>
 </div>`;
 }
 
@@ -89,7 +96,7 @@ export function renderHtml(v: ReportView, roots: readonly string[]): string {
   ];
   const filter =
     v.platforms.length > 1
-      ? `<div class="filter small">Platform: <label><input type="radio" name="pf" id="pf-all" checked>all</label><label><input type="radio" name="pf" id="pf-android">Android</label><label><input type="radio" name="pf" id="pf-ios">iOS</label></div>`
+      ? `<div class="filter small">Platform: <label><input type="radio" name="pf" id="pf-all" checked>all</label><label><input type="radio" name="pf" id="pf-android">Android</label><label><input type="radio" name="pf" id="pf-ios">iOS</label> <span class="muted">(filters the sections below; the numbers above cover all platforms, use <code>--platform</code> for per-platform numbers)</span></div>`
       : "";
   const flowsRows = v.flows
     .map(
@@ -130,7 +137,7 @@ ${s.topShareText ? `<p>${e(s.topShareText)}.</p>` : ""}
 
 <h2>Recurring failure signatures</h2>
 <p class="small muted">Ranked by count. A signature is the failing command, its target and the normalized error message. A shared signature is not a shared root cause.</p>
-${v.signatures.length === 0 ? `<p>No failures.</p>` : v.signatures.map((x) => signatureCard(x, roots)).join("\n")}
+${v.signatures.length === 0 ? `<p>No failures.</p>` : v.signatures.map((x) => signatureCard(x)).join("\n")}
 
 <h2>Flow stability</h2>
 <p class="small muted">Last ${10} runs per flow, oldest first: <span class="strip"><span class="c-passed"></span></span> passed <span class="strip"><span class="c-failed"></span></span> failed <span class="strip"><span class="c-recovered"></span></span> passed after a retry recovered. Flows are matched across runs by name and file name.</p>
@@ -146,6 +153,11 @@ ${
     ? `<h2>Ambiguous identities</h2><p class="small">These runs share a name and file name with another flow in the same session, so they are shown per session and not aggregated.</p><ul class="small">${v.ambiguous
         .map((a) => `<li>session ${a.session}: <code>${e(a.folder)}</code> ${e(a.outcome)}</li>`)
         .join("")}</ul>`
+    : ""
+}
+${
+  v.signatures.length > 0
+    ? `<h2>Evidence</h2><p class="small muted">Latest occurrence of each signature. Paths are relative to the input folder.</p>\n${v.signatures.map((x) => evidenceEntry(x, roots)).join("\n")}`
     : ""
 }
 ${v.notices.length > 0 ? `<h2>Notes</h2><ul class="small">${v.notices.map((n) => `<li>${e(n)}</li>`).join("")}</ul>` : ""}

@@ -74,7 +74,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "failed in all 8 executions",
+      "healthEvidence": "failed in all 8 runs",
       "executions": [
         {
           "session": 1,
@@ -204,7 +204,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "mixed-outcomes",
-      "healthEvidence": "mixed outcomes across 8 runs, but each build had a single outcome",
+      "healthEvidence": "the outcome follows the build: build-a passed 4/4, build-b failed 4/4",
       "executions": [
         {
           "session": 1,
@@ -334,7 +334,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "passed in all 8 executions",
+      "healthEvidence": "passed in all 8 runs",
       "executions": [
         {
           "session": 1,
@@ -476,7 +476,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "flaky",
-      "healthEvidence": "both outcomes on build build-b (android, sdk_gphone64_x86_64, OS 14): failed in sessions 7, passed in 5, 6, 8",
+      "healthEvidence": "both outcomes on build build-b (android, sdk_gphone64_x86_64, OS 14): failed in session 7, passed in sessions 5, 6, 8",
       "executions": [
         {
           "session": 1,
@@ -621,7 +621,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "flaky",
-      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 2, 4, passed in 1, 3",
+      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 2, 4, passed in sessions 1, 3",
       "executions": [
         {
           "session": 1,
@@ -763,7 +763,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "flaky",
-      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 2, passed in 1, 3, 4",
+      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in session 2, passed in sessions 1, 3, 4",
       "executions": [
         {
           "session": 1,
@@ -893,7 +893,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "flaky",
-      "healthEvidence": "both outcomes on build build-b (android, sdk_gphone64_x86_64, OS 14): failed in sessions 8, passed in 5, 6, 7",
+      "healthEvidence": "both outcomes on build build-b (android, sdk_gphone64_x86_64, OS 14): failed in session 8, passed in sessions 5, 6, 7",
       "executions": [
         {
           "session": 1,
@@ -1023,7 +1023,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "passed in all 8 executions",
+      "healthEvidence": "passed in all 8 runs",
       "executions": [
         {
           "session": 1,
@@ -1177,7 +1177,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "flaky",
-      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 1, 2, passed in 3, 4",
+      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 1, 2, passed in sessions 3, 4",
       "executions": [
         {
           "session": 1,
@@ -1307,7 +1307,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "passed in all 8 executions",
+      "healthEvidence": "passed in all 8 runs",
       "executions": [
         {
           "session": 1,
@@ -1437,7 +1437,7 @@
       "suiteLabel": "maestro-triage-history",
       "matchedBy": "name+file",
       "health": "flaky",
-      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 4, passed in 1, 2, 3",
+      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in session 4, passed in sessions 1, 2, 3",
       "executions": [
         {
           "session": 1,

@@ -74,7 +74,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "failed in all 8 executions",
+      "healthEvidence": "failed in all 8 runs",
       "executions": [
         {
           "session": 1,
@@ -204,7 +204,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "mixed-outcomes",
-      "healthEvidence": "mixed outcomes across 8 runs; 8 without build info (run-meta.json), so flakiness cannot be claimed",
+      "healthEvidence": "8 of 8 runs have no build id (run-meta.json), so flakiness cannot be claimed",
       "executions": [
         {
           "session": 1,
@@ -334,7 +334,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "passed in all 8 executions",
+      "healthEvidence": "passed in all 8 runs",
       "executions": [
         {
           "session": 1,
@@ -476,7 +476,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "mixed-outcomes",
-      "healthEvidence": "mixed outcomes across 8 runs; 8 without build info (run-meta.json), so flakiness cannot be claimed",
+      "healthEvidence": "8 of 8 runs have no build id (run-meta.json), so flakiness cannot be claimed",
       "executions": [
         {
           "session": 1,
@@ -621,7 +621,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "mixed-outcomes",
-      "healthEvidence": "mixed outcomes across 8 runs; 8 without build info (run-meta.json), so flakiness cannot be claimed",
+      "healthEvidence": "8 of 8 runs have no build id (run-meta.json), so flakiness cannot be claimed",
       "executions": [
         {
           "session": 1,
@@ -763,7 +763,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "mixed-outcomes",
-      "healthEvidence": "mixed outcomes across 8 runs; 8 without build info (run-meta.json), so flakiness cannot be claimed",
+      "healthEvidence": "8 of 8 runs have no build id (run-meta.json), so flakiness cannot be claimed",
       "executions": [
         {
           "session": 1,
@@ -893,7 +893,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "mixed-outcomes",
-      "healthEvidence": "mixed outcomes across 8 runs; 8 without build info (run-meta.json), so flakiness cannot be claimed",
+      "healthEvidence": "8 of 8 runs have no build id (run-meta.json), so flakiness cannot be claimed",
       "executions": [
         {
           "session": 1,
@@ -1023,7 +1023,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "passed in all 8 executions",
+      "healthEvidence": "passed in all 8 runs",
       "executions": [
         {
           "session": 1,
@@ -1177,7 +1177,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "mixed-outcomes",
-      "healthEvidence": "mixed outcomes across 8 runs; 8 without build info (run-meta.json), so flakiness cannot be claimed",
+      "healthEvidence": "8 of 8 runs have no build id (run-meta.json), so flakiness cannot be claimed",
       "executions": [
         {
           "session": 1,
@@ -1307,7 +1307,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "passed in all 8 executions",
+      "healthEvidence": "passed in all 8 runs",
       "executions": [
         {
           "session": 1,
@@ -1437,7 +1437,7 @@
       "suiteLabel": null,
       "matchedBy": "name+file",
       "health": "mixed-outcomes",
-      "healthEvidence": "mixed outcomes across 8 runs; 8 without build info (run-meta.json), so flakiness cannot be claimed",
+      "healthEvidence": "8 of 8 runs have no build id (run-meta.json), so flakiness cannot be claimed",
       "executions": [
         {
           "session": 1,

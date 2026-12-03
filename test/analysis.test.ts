@@ -52,7 +52,7 @@ test("an identity that is ambiguous in one session is never aggregated, in any s
   assert.ok(a.signatures.every((s) => s.flows.every((k) => JSON.parse(k)[2] !== "login")));
   const home = a.flows.find((f) => f.flowName === "home")!;
   assert.equal(home.health, "mixed-outcomes");
-  assert.match(home.healthEvidence, /without build info/);
+  assert.match(home.healthEvidence, /no build id \(run-meta\.json\), so flakiness cannot be claimed/);
   assert.equal(home.matchedBy, "name+file");
 });
 

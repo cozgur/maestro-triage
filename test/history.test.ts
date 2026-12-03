@@ -49,20 +49,20 @@ test("flaky flow: both outcomes on the same build, with the build named as evide
   const a = run("with-meta").analysis;
   const f = flow(a, "intermittent");
   assert.equal(f.health, "flaky");
-  assert.match(f.healthEvidence, /^both outcomes on build build-a \(android, sdk_gphone64_x86_64, OS 14\): failed in sessions 2, passed in 1, 3, 4$/);
+  assert.match(f.healthEvidence, /^both outcomes on build build-a \(android, sdk_gphone64_x86_64, OS 14\): failed in session 2, passed in sessions 1, 3, 4$/);
 });
 
 test("mixed outcomes: the outcome follows the build, so not flaky", () => {
   const f = flow(run("with-meta").analysis, "build-break");
   assert.equal(f.health, "mixed-outcomes");
-  assert.match(f.healthEvidence, /each build had a single outcome/);
+  assert.equal(f.healthEvidence, "the outcome follows the build: build-a passed 4/4, build-b failed 4/4");
 });
 
 test("mixed outcomes: the same pattern without run-meta.json is never called flaky", () => {
   const a = run("no-meta").analysis;
   for (const name of ["intermittent", "resurfacing", "hotspot"]) {
     assert.equal(flow(a, name).health, "mixed-outcomes");
-    assert.match(flow(a, name).healthEvidence, /without build info/);
+    assert.match(flow(a, name).healthEvidence, /have no build id/);
   }
   assert.ok(a.flows.every((f) => f.health !== "flaky"));
 });

@@ -10,7 +10,8 @@ recurring, and at which step they break, with links to the evidence.
 
 ## Status
 
-Early development. Nothing is usable yet and nothing is published to npm.
+Early development, not yet published to npm. It works from a checkout (see
+Usage).
 
 What exists:
 
@@ -24,21 +25,52 @@ What exists:
   flow health (recovered on retry, flaky flow, mixed outcomes), failure
   signatures with status (new, recurring, resurfaced, inactive), failure
   classes,
-  step hotspots, flow definition changes. Library only; no command-line
-  interface yet.
+  step hotspots, flow definition changes.
+- A command line with a terminal summary, a self-contained HTML report and
+  JSON.
 - A CI job that runs Maestro on an Android emulator and checks its output.
 - A fixture corpus of real Maestro output in
   [fixtures/corpus](fixtures/corpus), imported from that job.
 
 Planned:
 
-- Terminal summary, HTML report, JSON.
-- `npx maestro-triage` with no arguments reads `~/.maestro/tests`.
+- npm package (`npx maestro-triage`).
+- A demo report and a GitHub Actions example.
 
 Supported Maestro versions will be the versions tested in CI, listed in
 [docs/facts.md](docs/facts.md). Android and iOS verified: Maestro 2.13.0 on
 an Android API 34 emulator and an iOS 18.5 simulator, Maestro 2.7.0 on
 Android.
+
+## Usage
+
+From a checkout (Node 22 or later):
+
+```sh
+npm ci && npm run build
+node dist/src/cli.js                       # reads ~/.maestro/tests
+node dist/src/cli.js path/to/test-output-dir --html report.html --json report.json
+```
+
+With no folder it reads Maestro's default output folder
+(`$XDG_STATE_HOME/maestro/tests` if set, else `~/.maestro/tests`). Maestro
+deletes folders older than 14 days there, so for history across weeks keep
+`--test-output-dir` output from CI. Options: `--platform android|ios`,
+`--label <suite>`, `--no-screenshots`, `--no-logs`, `--no-color`; see
+`--help`. Input folders are only read.
+
+For better results, drop a [run-meta.json](docs/run-meta.md) into each session
+folder in CI (build id, device): without a build id the tool reports "mixed
+outcomes", never "flaky".
+
+### Before you share a report
+
+The HTML report embeds a screenshot of each signature's latest failing step,
+and lists log file paths. Screenshots can show personal data from the app
+under test. Use `--no-screenshots` and `--no-logs` for reports you share.
+Values that came from `--env`, `MAESTRO_*` variables and `inputText` are
+redacted from all text; a secret written literally in a flow file cannot be
+detected.
 
 ## Conformance on the designed corpus
 

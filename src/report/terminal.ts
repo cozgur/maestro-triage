@@ -63,7 +63,8 @@ export function renderTerminal(v: ReportView, colour: boolean): string {
   const hot = v.flows.flatMap((f) => f.hotspots.map((h) => ({ flow: f.displayName, ...h }))).sort((a, b) => b.ratePercent - a.ratePercent || b.failed - a.failed);
   if (hot.length > 0) {
     out.push("", bold("Step hotspots") + dim(" (failed / runs that reached the step)"));
-    for (const h of hot.slice(0, 8)) out.push(`  ${String(h.ratePercent).padStart(5)}%  ${h.failed}/${h.reached}  ${safe(h.flow)}: ${safe(h.step)}`);
+    const cut = (t: string): string => (t.length > 90 ? `${t.slice(0, 89)}…` : t);
+    for (const h of hot.slice(0, 8)) out.push(`  ${String(h.ratePercent).padStart(5)}%  ${h.failed}/${h.reached}  ${safe(h.flow)}: ${cut(safe(h.step))}`);
   }
 
   if (v.ambiguous.length > 0) {
