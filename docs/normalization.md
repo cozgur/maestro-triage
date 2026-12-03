@@ -1,8 +1,10 @@
 # Normalization
 
-A failure signature is `command type + normalized target + normalized error
-message` of the failing step ([src/analyze/analyze.ts](../src/analyze/analyze.ts)).
-Step identities use the normalized *definition* target. Normalization
+A failure signature is `command type + target + normalized error message`
+of the failing step ([src/analyze/analyze.ts](../src/analyze/analyze.ts)).
+The rules below apply to **error messages only**. Targets (selector text,
+ids, app ids) and step identities keep their content; only whitespace is
+collapsed, and a point tap's target is `<point>`. Normalization
 ([src/analyze/normalize.ts](../src/analyze/normalize.ts)) removes values that
 change from run to run without meaning a different failure.
 
@@ -28,8 +30,11 @@ target is always `<point>`.
 Not normalized on purpose:
 
 - **Case.** `Login` and `login` may be different elements.
-- **Selector text and ids.** `text="Item 3"` and `text="Item 4"` are different
-  targets; `id="com.app:id/button_1"` is an identity, not noise.
+- **Targets.** `text="Item 3"` and `text="Item 4"`, `text="Order 100001"` and
+  `text="Order 100002"` are different targets (an order number, an OTP or a
+  SKU is the content under test); `id="com.app:id/button_1"` is an identity,
+  not noise. Because the target is part of the signature, two failures whose
+  messages normalize alike still differ when their targets differ.
 - **Secrets.** Already replaced by `[redacted]` at ingestion
   ([docs/model.md](model.md)); `[redacted]` is kept as is, so two failures
   that differ only in a secret share a signature.

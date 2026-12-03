@@ -48,9 +48,13 @@ export function normalize(text: string): string {
   return out.trim();
 }
 
-/** Targets of point taps are coordinates by definition (x,y or x%,y%). */
+/**
+ * Targets keep their content: selector text and ids are what the test acts
+ * on (an order number, an OTP, a SKU), so only whitespace is normalized. The
+ * one exception is a point tap, whose target is a coordinate by definition.
+ */
 export function normalizeTarget(commandType: string, target: string | null): string {
   if (target === null) return "";
   if (/^tapOnPoint/.test(commandType)) return "<point>";
-  return normalize(target);
+  return target.replace(/\s+/g, " ").trim();
 }

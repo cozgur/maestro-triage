@@ -32,7 +32,11 @@ pinned version):
   ([ci/flows/history](../ci/flows/history)). Kept out of git: untrimmed in
   the release asset
   [fixtures-history-r1](https://github.com/cozgur/maestro-triage/releases/tag/fixtures-history-r1),
-  pinned by SHA-256 in [fixtures/remote.json](../fixtures/remote.json). Confirms
+  pinned by SHA-256 in [fixtures/remote.json](../fixtures/remote.json).
+- History run [47067677965](https://github.com/cozgur/maestro-triage/actions/runs/47067677965)
+  (commit 1a37afe): the same plus `conditional-step` and `with-hook`; release
+  asset [fixtures-history-r2](https://github.com/cozgur/maestro-triage/releases/tag/fixtures-history-r2),
+  the one tests use now. Confirms
   that a `${...}` expression stays as written in the unevaluated `command`
   and is resolved in `evaluatedCommand` (basis of step identity vs
   signature target).
@@ -162,6 +166,13 @@ seq depth command                 status
 | 3a.4 | The `retryCommand` entry lists its declared children (`commands`), so attempts can be checked against that list (used by the parser). | ✅ |
 | 3a.5 | `repeat` produces `repeatCommand` with its iterations as depth+1 children, also without iteration numbers. | ✅ |
 | 3a.6 | The local CLI has no flow-level retry option (`TC` options); there are no whole-flow reruns within a session. | 📄 |
+
+### 3b. Conditions and hooks (history run 47067677965)
+
+| # | Fact | Status |
+|---|------|--------|
+| 3b.1 | A `runFlow` whose `when:` condition is false is recorded with status SKIPPED and no children; when true, its children follow at depth+1 (`conditional-step`). | ✅ |
+| 3b.2 | `onFlowComplete` hook steps are recorded at depth 0 after the flow's own steps, also after a failing step (they still run): `with-hook` session 4 shows the FAILED assertion at seq 3 and the hook's COMPLETED assertion at seq 4. | ✅ |
 
 ## 4. Screenshots and hierarchy
 

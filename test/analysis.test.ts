@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { analyze, load } from "../src/index.ts";
+import { normalizeTarget } from "../src/analyze/normalize.ts";
 import { fixture } from "./helpers.ts";
 
 const run = (...roots: string[]) => analyze(load(roots));
@@ -13,14 +14,16 @@ test("failure classes need stated evidence; otherwise unknown", () => {
   const byFlow = Object.fromEntries(a.signatures.map((s) => [s.flows[0]!, s]));
   const cls = (name: string) => {
     const key = Object.keys(byFlow).find((k) => JSON.parse(k)[2] === name)!;
-    return [byFlow[key]!.class, byFlow[key]!.classEvidence];
+    const c = byFlow[key]!.classes;
+    assert.equal(c.length, 1);
+    return [c[0]!.class, c[0]!.evidence];
   };
   assert.deepEqual(cls("crash"), ["app-crash", "the flow has a CRASH_REPORT artifact"]);
   assert.deepEqual(cls("anr"), ["anr", "the flow has an ANR_REPORT artifact"]);
   assert.equal(cls("timeout")[0], "timeout");
   assert.equal(cls("infra")[0], "driver-or-infrastructure");
   assert.deepEqual(cls("unknown"), ["unknown", "no rule matched the failing step's message or the flow's artifacts"]);
-  for (const s of a.signatures) assert.ok(s.classEvidence.length > 0);
+  for (const s of a.signatures) for (const c of s.classes) assert.ok(c.evidence.length > 0);
 });
 
 test("a generated id in the message does not split a signature", () => {
@@ -82,4 +85,40 @@ test("recovered on retry is reported per execution, not as flaky", () => {
   assert.equal(f.health, "consistent");
   assert.equal(f.recoveredOnRetry, 3);
   assert.ok(f.executions.every((e) => e.recoveredOnRetry && e.outcome === "passed"));
+});
+
+test("failure classes are decided per execution; a signature can hold two classes", () => {
+  const a = run(fixture("synthetic", "mixed-classes"));
+  assert.equal(a.signatures.length, 1);
+  assert.deepEqual(
+    a.signatures[0]!.classes.map((c) => [c.class, c.count]),
+    [
+      ["app-crash", 1],
+      ["element-not-found", 1],
+    ],
+  );
+  const f = a.flows[0]!;
+  assert.deepEqual(
+    f.executions.map((e) => e.failureClass),
+    ["element-not-found", "app-crash"],
+  );
+});
+
+test("different assertTrue scripts are different targets", () => {
+  const a = run(join(fixture("corpus", "android-api34-maestro-2.13.0"), "test-output-dir"));
+  const f = a.flows.find((x) => x.flowName === "passes-on-retry")!;
+  assert.ok(f.hotspots.some((h) => h.step.includes("assertCondition:scriptCondition ${output.attempts >= 2}")));
+});
+
+test("selector targets keep their numbers: different order numbers are different signatures", () => {
+  assert.notEqual(normalizeTarget("tapOnElement", 'text="Order 100001"'), normalizeTarget("tapOnElement", 'text="Order 100002"'));
+  assert.equal(normalizeTarget("tapOnElement", 'text="Pay  now"'), 'text="Pay now"');
+});
+
+test("an onFlowComplete hook after a failure is neither a definition change nor the cause", () => {
+  const a = run(fixture("synthetic", "hook-after-failure"));
+  const f = a.flows[0]!;
+  assert.deepEqual(f.definitionChanges, []);
+  const failed = f.executions.find((e) => e.outcome === "failed")!;
+  assert.equal(failed.failingStep, 'assertCondition:visible text="A"#1');
 });

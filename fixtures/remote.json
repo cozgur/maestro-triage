@@ -3,8 +3,8 @@
   "fixtures": [
     {
       "name": "history",
-      "url": "https://github.com/cozgur/maestro-triage/releases/download/fixtures-history-r1/history-android-api34-maestro-2.13.0-r1.tar.gz",
-      "sha256": "cb554d5e0d544545473d23e045e25df5d42d08172b1bde2543817d2deba1515a",
+      "url": "https://github.com/cozgur/maestro-triage/releases/download/fixtures-history-r2/history-android-api34-maestro-2.13.0-r2.tar.gz",
+      "sha256": "a68975b86a736e62232f8b923a027c348b33a35d19b2b3836f94d2c53d1e732e",
       "root": "history-android-api34-maestro-2.13.0"
     }
   ]

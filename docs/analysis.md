@@ -38,9 +38,12 @@ executions are listed per session only.
 - The **failing step** of a failed execution is the last FAILED step in the
   subtree of its last FAILED top-level step (the innermost failure: the
   assertion inside a `runFlow`, the last attempt inside an exhausted `retry`).
-- **Signature** = command type + normalized target + normalized error message
-  of the failing step ([docs/normalization.md](normalization.md)). Signatures
-  group failures across flows and sessions.
+- **Signature** = command type + target + normalized error message of the
+  failing step ([docs/normalization.md](normalization.md); targets keep their
+  content, only whitespace is normalized). Signatures group failures across
+  flows and sessions. Script steps are described by their unevaluated script
+  (`assertTrue` → `scriptCondition <expression>`, `evalScript` → the script,
+  `runScript` → the file), because their evaluated form is only true/false.
 - Wording: "N failures share this signature", "these signatures account for
   X% of failures". A shared signature is not a shared root cause.
 - **WARNED** steps (a failed `optional: true` step) are their own category:
@@ -62,13 +65,19 @@ Checked in this order; the first that applies wins:
 | new | first seen within the last W sessions |
 | recurring | seen in two or more sessions, last seen within the last W sessions |
 
-Each signature also reports how many such sessions passed without it before
-its latest appearance (`absentBeforeLatest`) and since (`absentSinceLatest`).
+Each signature also reports `absentBeforeLatest`: the sessions (in which an
+affected flow ran) between its previous appearance and its latest one, 0 when
+it appeared only once; and `absentSinceLatest`: such sessions after its
+latest appearance. Note that while the analysed range has W sessions or
+fewer, every signature is "new".
 Never called a "regression": the tool does not know what changed.
 
 ## Failure classes
 
 Checked in this order; the first match wins and its rule is the evidence.
+
+Classes are decided per execution (a crash report belongs to one run); a
+signature lists the classes of its executions with counts.
 
 | Class | Evidence |
 |-------|----------|
@@ -89,7 +98,8 @@ has neither.
   unevaluated command, so `${...}` expressions stay as written) + occurrence
   index among siblings with the same type and target, nested under the parent
   step's identity. Attempts of a retry and iterations of a repeat fold onto
-  the same identities.
+  the same identities; pass boundaries come from the declared command list
+  (`Step.pass`), else from the first child coming back.
 - **Hotspot**: per flow identity and step identity, `failed / reached`, where
   *reached* counts executions in which the step ran (not SKIPPED) and *failed*
   counts executions whose failing step it was. Both count at most once per
@@ -98,5 +108,8 @@ has neither.
 - **Definition change**: the definition is the sequence of top-level step
   identities. A passed execution shows all of it; a failed one shows a prefix
   up to its failing step. When an execution cannot belong to the definition
-  seen so far, a change is reported at that session with the added and
-  removed steps.
+  seen so far, a change is reported at that session with the added steps
+  and, when both the old and the new definition come from passed executions,
+  the removed steps. A change in order only can show empty added and removed
+  lists. SKIPPED steps (a `when:` condition that was false) are still listed by
+  Maestro, so they keep the definition stable.

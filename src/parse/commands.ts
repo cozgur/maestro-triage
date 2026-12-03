@@ -64,6 +64,13 @@ function collectSecrets(entries: RawEntry[], scrubber: Scrubber, env: Record<str
         }
       }
     }
+    if (e.key === "runScriptCommand") {
+      // runScript's own `env:` map is stored in plain text as well.
+      for (const side of [e.command, e.evaluated]) {
+        const vars = side && isRec(side["env"]) ? side["env"] : {};
+        for (const v of Object.values(vars)) scrubber.add(v);
+      }
+    }
     if (e.key === "inputTextCommand") {
       scrubber.add(str(e.command["text"]));
       scrubber.add(str(e.evaluated?.["text"]));
@@ -95,9 +102,12 @@ function stripQuery(link: string): string {
 
 /**
  * A short description of what the step acted on, every part scrubbed.
- * `c` is the evaluated command (what ran) or the unevaluated one (the definition).
+ * `c` is the evaluated command (what ran) or the unevaluated one (the
+ * definition). Script steps always use the unevaluated script (`def`): their
+ * evaluated form is only "true"/"false" or the script's side effect, which
+ * would merge unrelated steps.
  */
-function describeCommand(key: string, c: Rec, scrubber: Scrubber): string | null {
+function describeCommand(key: string, c: Rec, def: Rec, scrubber: Scrubber): string | null {
   const plain = (v: Json): string | null => {
     const t = str(v);
     return t === null ? null : scrubber.scrub(t);
@@ -109,9 +119,17 @@ function describeCommand(key: string, c: Rec, scrubber: Scrubber): string | null
       const cond = isRec(c["condition"]) ? c["condition"] : {};
       if (cond["visible"] !== undefined) return `visible ${describeSelector(cond["visible"], scrubber) ?? "?"}`;
       if (cond["notVisible"] !== undefined) return `notVisible ${describeSelector(cond["notVisible"], scrubber) ?? "?"}`;
-      if (cond["scriptCondition"] !== undefined) return "scriptCondition";
+      if (cond["scriptCondition"] !== undefined) {
+        const defCond = isRec(def["condition"]) ? def["condition"] : {};
+        const script = plain(defCond["scriptCondition"]);
+        return script === null ? "scriptCondition" : `scriptCondition ${script}`;
+      }
       return null;
     }
+    case "evalScriptCommand":
+      return plain(def["scriptString"]);
+    case "runScriptCommand":
+      return plain(def["sourceDescription"]);
     case "launchAppCommand":
     case "stopAppCommand":
     case "killAppCommand":
@@ -189,17 +207,27 @@ export function parseCommands(raw: Json, flowDir: string, root: string, scrubber
       depth,
       parentSeq,
       commandType: e.key.replace(/Command$/, ""),
-      target: describeCommand(e.key, e.evaluated ?? e.command, scrubber),
-      definitionTarget: describeCommand(e.key, e.command, scrubber),
+      target: describeCommand(e.key, e.evaluated ?? e.command, e.command, scrubber),
+      definitionTarget: describeCommand(e.key, e.command, e.command, scrubber),
       status,
       startedAtMs: num(m["timestamp"]),
       durationMs: num(m["duration"]),
       error,
       artifacts,
+      pass: null,
     });
   }
 
   const retries = entries.flatMap((e, i) => (e.key === "retryCommand" ? [inferRetry(entries, steps, i)] : []));
+  for (const r of retries) {
+    if (!r.identifiable) continue;
+    for (const a of r.attempts) {
+      for (const s of steps) if (s.parentSeq === r.seq && s.seq >= a.firstSeq && s.seq <= a.lastSeq) s.pass = a.number;
+    }
+  }
+  entries.forEach((e, i) => {
+    if (e.key === "repeatCommand") assignRepeatPasses(entries, steps, i);
+  });
   return { steps, retries, env, configName };
 }
 
@@ -276,4 +304,24 @@ function inferRetry(entries: RawEntry[], steps: Step[], index: number): RetryBlo
     return block(false, `${attempts.length} attempts exceed maxRetries ${maxRetries}`, []);
   }
   return block(true, null, attempts);
+}
+
+/**
+ * Iterations of a repeat: its direct children replay the declared command
+ * list in order, so child k belongs to iteration floor(k / list length) + 1.
+ * If the children do not follow the list, no pass is assigned.
+ */
+function assignRepeatPasses(entries: RawEntry[], steps: Step[], index: number): void {
+  const step = steps[index]!;
+  const declared = (Array.isArray(entries[index]!.command["commands"]) ? entries[index]!.command["commands"] : []) as Json[];
+  if (declared.length === 0) return;
+  const children: number[] = [];
+  for (let j = index + 1; j < steps.length && steps[j]!.depth > step.depth; j++) {
+    if (steps[j]!.depth === step.depth + 1) children.push(j);
+  }
+  const follows = children.every((ci, k) => isDeepStrictEqual({ [entries[ci]!.key]: entries[ci]!.command }, declared[k % declared.length]));
+  if (!follows) return;
+  children.forEach((ci, k) => {
+    steps[ci]!.pass = Math.floor(k / declared.length) + 1;
+  });
 }

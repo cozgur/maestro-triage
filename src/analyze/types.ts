@@ -41,6 +41,9 @@ export interface ExecutionSummary {
   signature: string | null;
   /** Step identity of the failing step, when failed. */
   failingStep: string | null;
+  /** Failure class of this execution, when failed, with the rule that matched. */
+  failureClass: FailureClass | null;
+  classEvidence: string | null;
 }
 
 export interface Hotspot {
@@ -86,8 +89,12 @@ export interface Signature {
   /** Normalized target and message (the signature key). */
   target: string;
   message: string;
-  class: FailureClass;
-  classEvidence: string;
+  /**
+   * Failure classes of the executions in this signature, most frequent first.
+   * Classes are decided per execution (a crash report belongs to one run), so
+   * one signature can hold more than one class.
+   */
+  classes: { class: FailureClass; count: number; evidence: string }[];
   count: number;
   /** count / all failures in the analysed executions. */
   shareOfFailures: number;

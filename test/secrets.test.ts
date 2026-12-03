@@ -21,6 +21,7 @@ const SYNTHETIC_MARKERS = [
   "synthetic typed phrase with many words 5c2d",
   "synthABCDoverlap",
   "overlapEFGHsynth",
+  "synthetic-runscript-a1b2",
 ];
 
 function rawText(dir: string): string {
@@ -42,6 +43,9 @@ test("synthetic markers are in the raw input but nowhere in the model", () => {
 
   const flow = result.sessions[0]!.flows[0]!;
   assert.equal(flow.fileName, "secret-flow", "allowlisted MAESTRO_FILENAME is kept");
+  // Script steps are described by their unevaluated script, not by "true"/"false".
+  assert.equal(flow.steps.find((s) => s.commandType === "runScript")?.target, "scripts/check.js");
+  assert.equal(flow.steps.at(-1)?.target, "scriptCondition ${output.ok === true}");
   assert.equal(flow.steps.find((s) => s.commandType === "inputText")?.target, REDACTED_INPUT);
   const failed = flow.steps.find((s) => s.status === "FAILED")!;
   assert.match(failed.error!.message, /\[redacted\]/);

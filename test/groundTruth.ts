@@ -27,6 +27,8 @@ export interface Check {
   expected: string;
   actual: string;
   ok: boolean;
+  /** The expectation is a finding (a failure, a recovery, a change), not its absence. */
+  positive: boolean;
 }
 
 export const CATEGORIES = [
@@ -39,16 +41,17 @@ export const CATEGORIES = [
   "flow health",
   "hotspot",
   "definition change",
+  "no extra findings",
 ] as const;
 
 const sessionsList = (n: number): number[] => Array.from({ length: n }, (_, i) => i + 1);
 
 export function compare(gt: GroundTruth, variant: string, analysis: Analysis, load: LoadResult): Check[] {
   const checks: Check[] = [];
-  const add = (category: string, what: string, expected: unknown, actual: unknown): void => {
+  const add = (category: string, what: string, expected: unknown, actual: unknown, positive = true): void => {
     const e = JSON.stringify(expected);
     const a = JSON.stringify(actual);
-    checks.push({ category, what: `${variant}: ${what}`, expected: e, actual: a, ok: e === a });
+    checks.push({ category, what: `${variant}: ${what}`, expected: e, actual: a, ok: e === a, positive });
   };
   add("execution outcome", "sessions analysed", gt.sessions, analysis.sessions.length);
 
@@ -59,18 +62,28 @@ export function compare(gt: GroundTruth, variant: string, analysis: Analysis, lo
     const flow = flowByName(name);
     for (const s of sessionsList(gt.sessions)) {
       const e = flow?.executions.find((x) => x.session === s);
-      add("execution outcome", `${name} session ${s}`, String(s) in exp.failures ? "failed" : "passed", e?.outcome ?? "missing");
-      add("recovered on retry", `${name} session ${s}`, (exp.recoveredOnRetry ?? []).includes(s), e?.recoveredOnRetry ?? "missing");
+      const fails = String(s) in exp.failures;
+      add("execution outcome", `${name} session ${s}`, fails ? "failed" : "passed", e?.outcome ?? "missing", fails);
+      const recovers = (exp.recoveredOnRetry ?? []).includes(s);
+      add("recovered on retry", `${name} session ${s}`, recovers, e?.recoveredOnRetry ?? "missing", recovers);
       const label = exp.failures[String(s)];
       if (label !== undefined) {
         const want = gt.failingSteps[`${name}/${label}`]!;
         const sig = e?.signature ? sigById.get(e.signature) : undefined;
         add("failing step", `${name} session ${s}`, [want.commandType, want.target], sig ? [sig.commandType, sig.target] : "missing");
-        add("failure class", `${name} session ${s}`, want.class, sig?.class ?? "missing");
+        add("failure class", `${name} session ${s}`, want.class, e?.failureClass ?? "missing");
       }
     }
-    add("flow health", name, exp.health[variant], flow?.health ?? "missing");
-    add("definition change", name, exp.definitionChangedAt ?? [], flow?.definitionChanges.map((c) => c.session) ?? "missing");
+    add("flow health", name, exp.health[variant], flow?.health ?? "missing", exp.health[variant] !== "consistent");
+    const changes = exp.definitionChangedAt ?? [];
+    add("definition change", name, changes, flow?.definitionChanges.map((c) => c.session) ?? "missing", changes.length > 0);
+    // Nothing beyond the designed findings: no failure leaks into a passed execution, every failure is in one hotspot.
+    const passedWithFinding = (flow?.executions ?? []).filter(
+      (x) => x.outcome === "passed" && (x.signature !== null || x.failingStep !== null || x.failureClass !== null),
+    );
+    add("no extra findings", `${name}: passed executions without a signature`, 0, passedWithFinding.length, false);
+    add("no extra findings", `${name}: hotspot failures = failed executions`, Object.keys(exp.failures).length,
+      (flow?.hotspots ?? []).reduce((n, h) => n + h.failed, 0), false);
   }
 
   // Each expected failure group is exactly one signature, with exactly its sessions and flow.
@@ -92,6 +105,13 @@ export function compare(gt: GroundTruth, variant: string, analysis: Analysis, lo
     add("signature status", ref, status, sig?.status ?? "missing");
   }
 
+  const expectedFailures = Object.values(gt.flows).reduce((n, f) => n + Object.keys(f.failures).length, 0);
+  add("no extra findings", "number of signatures", Object.keys(gt.signatureStatus).length, analysis.signatures.length, false);
+  add("no extra findings", "failures in signatures", expectedFailures, analysis.signatures.reduce((n, x) => n + x.count, 0), false);
+  add("no extra findings", "failed executions", expectedFailures, analysis.totals.failed, false);
+  add("no extra findings", "warnings", 0, analysis.warnings.length, false);
+  add("no extra findings", "ambiguous executions", 0, analysis.ambiguous.length, false);
+
   // Hotspots by 1-based YAML top-level position, named from the execution with the longest top level.
   for (const [name, list] of Object.entries(gt.hotspots)) {
     const flow = flowByName(name);
@@ -103,24 +123,27 @@ export function compare(gt: GroundTruth, variant: string, analysis: Analysis, lo
     for (const h of list) {
       const id = top[h.step - 1] ? ids.get(top[h.step - 1]!.seq) : undefined;
       const found = id ? flow?.hotspots.find((x) => x.step === id) : undefined;
-      add("hotspot", `${name} step ${h.step}`, [h.reached, h.failed], found ? [found.reached, found.failed] : "missing");
+      add("hotspot", `${name} step ${h.step}`, [h.reached, h.failed], found ? [found.reached, found.failed] : "missing", h.failed > 0);
     }
   }
   return checks;
 }
 
 export function accuracyTable(all: Check[]): string {
+  const pct = (ok: number, n: number): string => (n === 0 ? "n/a" : `${((ok / n) * 100).toFixed(1)}%`);
   const rows = CATEGORIES.map((c) => {
     const list = all.filter((x) => x.category === c);
+    const pos = list.filter((x) => x.positive);
     const ok = list.filter((x) => x.ok).length;
-    const pct = list.length === 0 ? "n/a" : `${((ok / list.length) * 100).toFixed(1)}%`;
-    return `| ${c} | ${list.length} | ${ok} | ${pct} |`;
+    return `| ${c} | ${list.length} | ${pos.length} | ${pos.filter((x) => x.ok).length} | ${list.length - pos.length} | ${list.filter((x) => !x.positive && x.ok).length} | ${pct(ok, list.length)} |`;
   });
+  const pos = all.filter((x) => x.positive);
+  const neg = all.filter((x) => !x.positive);
   const total = all.filter((x) => x.ok).length;
   return [
-    "| Check | Expected | Matched | Accuracy |",
-    "|-------|---------:|--------:|---------:|",
+    "| Check | Checks | Expected findings | Matched | Expected absences | Matched | Conformance |",
+    "|-------|-------:|------------------:|--------:|------------------:|--------:|------------:|",
     ...rows,
-    `| **all** | **${all.length}** | **${total}** | **${((total / all.length) * 100).toFixed(1)}%** |`,
+    `| **all** | **${all.length}** | **${pos.length}** | **${pos.filter((x) => x.ok).length}** | **${neg.length}** | **${neg.filter((x) => x.ok).length}** | **${pct(total, all.length)}** |`,
   ].join("\n");
 }

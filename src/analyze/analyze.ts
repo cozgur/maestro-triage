@@ -2,9 +2,9 @@
 // docs/analysis.md for each rule and the evidence it needs.
 import { createHash } from "node:crypto";
 import type { FlowExecution, LoadResult, Session } from "../model.ts";
-import { classify } from "./classify.ts";
+import { classify, type FailureClass } from "./classify.ts";
 import { normalize, normalizeTarget } from "./normalize.ts";
-import { failureLeaf, isYamlTopLevel, stepIdentities } from "./stepIds.ts";
+import { definitionPrefix, failureLeaf, stepIdentities } from "./stepIds.ts";
 import type {
   AmbiguousExecution,
   AnalysedSession,
@@ -129,7 +129,7 @@ function definitionChanges(execs: Exec[]): DefinitionChange[] {
   let since = 0;
   const isPrefix = (a: string[], b: string[]): boolean => a.length <= b.length && a.every((x, i) => x === b[i]);
   for (const e of execs) {
-    const seq = e.flow.steps.filter(isYamlTopLevel).map((s) => e.ids.get(s.seq)!);
+    const seq = definitionPrefix(e.flow).map((s) => e.ids.get(s.seq)!);
     const done = e.flow.outcome === "passed";
     if (current === null) {
       [current, complete, since] = [seq, done, e.session];
@@ -241,9 +241,14 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
     const sessionsWith = [...new Set(s.execs.map((e) => e.session))].sort((a, b) => a - b);
     const ranIn = [...new Set(execs.filter((e) => flows.includes(e.flow.identity.key)).map((e) => e.session))].sort((a, b) => a - b);
     const { status, absentBefore, absentSince } = signatureStatus(sessionsWith, ranIn, options.statusWindowSessions);
-    const first = s.execs[0]!;
-    const leaf = first.flow.steps.find((st) => st.seq === s.leafSeqs[0])!;
-    const c = classify(first.flow, leaf);
+    const byClass = new Map<string, { class: FailureClass; count: number; evidence: string }>();
+    s.execs.forEach((e, i) => {
+      const c = classify(e.flow, e.flow.steps.find((st) => st.seq === s.leafSeqs[i])!);
+      const entry = byClass.get(c.class) ?? { class: c.class, count: 0, evidence: c.evidence };
+      entry.count++;
+      byClass.set(c.class, entry);
+    });
+    const classes = [...byClass.values()].sort((a, b) => b.count - a.count || (a.class < b.class ? -1 : 1));
     const evidence: Evidence[] = s.execs.map((e, i) => {
       const st = e.flow.steps.find((x) => x.seq === s.leafSeqs[i])!;
       return {
@@ -257,8 +262,7 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
     return {
       id: shortId(key),
       ...s.exemplar,
-      class: c.class,
-      classEvidence: c.evidence,
+      classes,
       count: s.execs.length,
       shareOfFailures: totalFailures === 0 ? 0 : s.execs.length / totalFailures,
       flows,
@@ -290,6 +294,7 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
       healthEvidence: h.evidence,
       executions: list.map((e) => {
         const leaf = failureLeaf(e.flow);
+        const c = leaf ? classify(e.flow, leaf) : null;
         return {
           session: e.session,
           folder: e.flow.folder,
@@ -298,6 +303,8 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
           warnedSteps: e.flow.warnedSteps,
           signature: sigOf.get(e) ?? null,
           failingStep: leaf ? e.ids.get(leaf.seq)! : null,
+          failureClass: c?.class ?? null,
+          classEvidence: c?.evidence ?? null,
         };
       }),
       passed: list.filter((e) => e.flow.outcome === "passed").length,

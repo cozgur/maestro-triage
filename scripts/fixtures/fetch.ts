@@ -21,7 +21,7 @@ const { fixtures } = JSON.parse(readFileSync(join(repo, "fixtures", "remote.json
 
 for (const f of fixtures) {
   const dir = join(repo, ".cache", "fixtures", f.sha256);
-  if (existsSync(join(dir, ".complete"))) {
+  if (existsSync(join(dir, ".complete")) && readFileSync(join(dir, ".complete"), "utf8").trim() === f.sha256) {
     console.log(`${f.name}: cached`);
     continue;
   }
@@ -35,7 +35,15 @@ for (const f of fixtures) {
   rmSync(tmp, { recursive: true, force: true });
   mkdirSync(tmp, { recursive: true });
   writeFileSync(join(tmp, "archive.tar.gz"), bytes);
-  execFileSync("tar", ["-xzf", "archive.tar.gz"], { cwd: tmp });
+  // Only plain files and folders under the expected root: no links, no absolute or ".." paths.
+  const names = execFileSync("tar", ["-tzf", "archive.tar.gz"], { cwd: tmp, encoding: "utf8" }).split("\n").filter(Boolean);
+  const types = execFileSync("tar", ["-tvzf", "archive.tar.gz"], { cwd: tmp, encoding: "utf8" }).split("\n").filter(Boolean);
+  const bad = names.filter((n) => n.startsWith("/") || n.split("/").includes("..") || !(n === f.root || n.startsWith(`${f.root}/`)));
+  const links = types.filter((t) => !/^[-d]/.test(t));
+  if (bad.length > 0 || links.length > 0) {
+    throw new Error(`${f.name}: archive has unexpected entries: ${[...bad, ...links].slice(0, 5).join("; ")}`);
+  }
+  execFileSync("tar", ["-xzf", "archive.tar.gz", "--no-same-owner"], { cwd: tmp });
   rmSync(join(tmp, "archive.tar.gz"));
   if (!existsSync(join(tmp, f.root))) throw new Error(`${f.name}: archive has no ${f.root}/`);
   writeFileSync(join(tmp, ".complete"), `${f.sha256}\n`);

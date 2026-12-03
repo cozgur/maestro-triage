@@ -44,7 +44,8 @@
               "startedAtMs": 1796262419761,
               "durationMs": 7,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -57,7 +58,8 @@
               "startedAtMs": 1796262419770,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -70,7 +72,8 @@
               "startedAtMs": 1796262419771,
               "durationMs": 10309,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -83,7 +86,8 @@
               "startedAtMs": 1796262430080,
               "durationMs": 2807,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -96,7 +100,8 @@
               "startedAtMs": 1796262430082,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
@@ -109,7 +114,8 @@
               "startedAtMs": 1796262430083,
               "durationMs": 2803,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -160,7 +166,8 @@
               "startedAtMs": 1796262566443,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -173,7 +180,8 @@
               "startedAtMs": 1796262566444,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -186,7 +194,8 @@
               "startedAtMs": 1796262566445,
               "durationMs": 3111,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -199,7 +208,8 @@
               "startedAtMs": 1796262569560,
               "durationMs": 975,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -250,7 +260,8 @@
               "startedAtMs": 1796262578797,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -263,7 +274,8 @@
               "startedAtMs": 1796262578797,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -276,20 +288,22 @@
               "startedAtMs": 1796262578798,
               "durationMs": 3236,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
               "depth": 0,
               "parentSeq": null,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = 0}",
+              "definitionTarget": "${output.attempts = 0}",
               "status": "COMPLETED",
               "startedAtMs": 1796262582035,
               "durationMs": 67,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -302,28 +316,30 @@
               "startedAtMs": 1796262582102,
               "durationMs": 1362,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = output.attempts + 1}",
+              "definitionTarget": "${output.attempts = output.attempts + 1}",
               "status": "COMPLETED",
               "startedAtMs": 1796262582102,
               "durationMs": 9,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 1
             },
             {
               "seq": 6,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "assertCondition",
-              "target": "scriptCondition",
-              "definitionTarget": "scriptCondition",
+              "target": "scriptCondition ${output.attempts >= 2}",
+              "definitionTarget": "scriptCondition ${output.attempts >= 2}",
               "status": "FAILED",
               "startedAtMs": 1796262582111,
               "durationMs": 719,
@@ -340,33 +356,36 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/passes-on-retry/screenshots/step-007-assertCondition.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 7,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = output.attempts + 1}",
+              "definitionTarget": "${output.attempts = output.attempts + 1}",
               "status": "COMPLETED",
               "startedAtMs": 1796262583332,
               "durationMs": 5,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 8,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "assertCondition",
-              "target": "scriptCondition",
-              "definitionTarget": "scriptCondition",
+              "target": "scriptCondition ${output.attempts >= 2}",
+              "definitionTarget": "scriptCondition ${output.attempts >= 2}",
               "status": "COMPLETED",
               "startedAtMs": 1796262583337,
               "durationMs": 3,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 9,
@@ -379,7 +398,8 @@
               "startedAtMs": 1796262583340,
               "durationMs": 123,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             }
           ],
           "retries": [
@@ -462,7 +482,8 @@
               "startedAtMs": 1796262434683,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -475,7 +496,8 @@
               "startedAtMs": 1796262434685,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -488,7 +510,8 @@
               "startedAtMs": 1796262434686,
               "durationMs": 6836,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -501,7 +524,8 @@
               "startedAtMs": 1796262441522,
               "durationMs": 19413,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -514,7 +538,8 @@
               "startedAtMs": 1796262441524,
               "durationMs": 2585,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 1
             },
             {
               "seq": 5,
@@ -536,7 +561,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/repeat-loop/screenshots/step-006-assertCondition-Seeded_optional_miss.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 6,
@@ -549,7 +575,8 @@
               "startedAtMs": 1796262459921,
               "durationMs": 313,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 7,
@@ -571,7 +598,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/repeat-loop/screenshots/step-008-assertCondition-Seeded_optional_miss.png"
                 }
-              ]
+              ],
+              "pass": 2
             }
           ],
           "retries": [],
@@ -630,7 +658,8 @@
               "startedAtMs": 1796262512060,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -643,7 +672,8 @@
               "startedAtMs": 1796262512061,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -656,7 +686,8 @@
               "startedAtMs": 1796262512062,
               "durationMs": 3184,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -677,7 +708,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/retry-exhausted/screenshots/step-004-retry.png"
                 }
-              ]
+              ],
+              "pass": null
             },
             {
               "seq": 4,
@@ -702,7 +734,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/retry-exhausted/screenshots/step-005-assertCondition-Seeded_retry_miss.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 5,
@@ -727,7 +760,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/retry-exhausted/screenshots/step-006-assertCondition-Seeded_retry_miss.png"
                 }
-              ]
+              ],
+              "pass": 2
             }
           ],
           "retries": [
@@ -810,7 +844,8 @@
               "startedAtMs": 1796262533365,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -823,7 +858,8 @@
               "startedAtMs": 1796262533366,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -836,7 +872,8 @@
               "startedAtMs": 1796262533367,
               "durationMs": 3056,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -849,7 +886,8 @@
               "startedAtMs": 1796262536424,
               "durationMs": 4820,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -862,7 +900,8 @@
               "startedAtMs": 1796262541245,
               "durationMs": 7598,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
@@ -887,7 +926,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/secret-input/screenshots/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],
@@ -946,7 +986,8 @@
               "startedAtMs": 1796262570593,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -959,7 +1000,8 @@
               "startedAtMs": 1796262570594,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -972,7 +1014,8 @@
               "startedAtMs": 1796262570595,
               "durationMs": 3183,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -985,7 +1028,8 @@
               "startedAtMs": 1796262573778,
               "durationMs": 941,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -1036,7 +1080,8 @@
               "startedAtMs": 1796262574774,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -1049,7 +1094,8 @@
               "startedAtMs": 1796262574775,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -1062,7 +1108,8 @@
               "startedAtMs": 1796262574775,
               "durationMs": 3126,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -1075,7 +1122,8 @@
               "startedAtMs": 1796262577902,
               "durationMs": 833,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -1126,7 +1174,8 @@
               "startedAtMs": 1796262487478,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -1139,7 +1188,8 @@
               "startedAtMs": 1796262487480,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -1152,7 +1202,8 @@
               "startedAtMs": 1796262487481,
               "durationMs": 7013,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -1165,7 +1216,8 @@
               "startedAtMs": 1796262494494,
               "durationMs": 1110,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -1190,7 +1242,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/wrong-assertion/screenshots/step-005-assertCondition-Network_&_internet.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],
@@ -1249,7 +1302,8 @@
               "startedAtMs": 1796262461325,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -1262,7 +1316,8 @@
               "startedAtMs": 1796262461327,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -1275,7 +1330,8 @@
               "startedAtMs": 1796262461327,
               "durationMs": 7644,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -1300,7 +1356,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014644/wrong-selector/screenshots/step-004-tapOnElement-Seeded_missing_element.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],
@@ -1377,7 +1434,8 @@
               "startedAtMs": 1796262594067,
               "durationMs": 11,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -1390,7 +1448,8 @@
               "startedAtMs": 1796262594079,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -1403,7 +1462,8 @@
               "startedAtMs": 1796262594080,
               "durationMs": 3468,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -1416,7 +1476,8 @@
               "startedAtMs": 1796262597549,
               "durationMs": 902,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -1429,7 +1490,8 @@
               "startedAtMs": 1796262597551,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
@@ -1442,7 +1504,8 @@
               "startedAtMs": 1796262597551,
               "durationMs": 900,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -1493,7 +1556,8 @@
               "startedAtMs": 1796262714142,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -1506,7 +1570,8 @@
               "startedAtMs": 1796262714143,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -1519,7 +1584,8 @@
               "startedAtMs": 1796262714143,
               "durationMs": 3259,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -1532,7 +1598,8 @@
               "startedAtMs": 1796262717402,
               "durationMs": 959,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -1583,7 +1650,8 @@
               "startedAtMs": 1796262726692,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -1596,7 +1664,8 @@
               "startedAtMs": 1796262726692,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -1609,20 +1678,22 @@
               "startedAtMs": 1796262726693,
               "durationMs": 3237,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
               "depth": 0,
               "parentSeq": null,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = 0}",
+              "definitionTarget": "${output.attempts = 0}",
               "status": "COMPLETED",
               "startedAtMs": 1796262729930,
               "durationMs": 63,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -1635,28 +1706,30 @@
               "startedAtMs": 1796262729993,
               "durationMs": 1346,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = output.attempts + 1}",
+              "definitionTarget": "${output.attempts = output.attempts + 1}",
               "status": "COMPLETED",
               "startedAtMs": 1796262729994,
               "durationMs": 8,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 1
             },
             {
               "seq": 6,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "assertCondition",
-              "target": "scriptCondition",
-              "definitionTarget": "scriptCondition",
+              "target": "scriptCondition ${output.attempts >= 2}",
+              "definitionTarget": "scriptCondition ${output.attempts >= 2}",
               "status": "FAILED",
               "startedAtMs": 1796262730003,
               "durationMs": 749,
@@ -1673,33 +1746,36 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/passes-on-retry/screenshots/step-007-assertCondition.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 7,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = output.attempts + 1}",
+              "definitionTarget": "${output.attempts = output.attempts + 1}",
               "status": "COMPLETED",
               "startedAtMs": 1796262731253,
               "durationMs": 4,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 8,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "assertCondition",
-              "target": "scriptCondition",
-              "definitionTarget": "scriptCondition",
+              "target": "scriptCondition ${output.attempts >= 2}",
+              "definitionTarget": "scriptCondition ${output.attempts >= 2}",
               "status": "COMPLETED",
               "startedAtMs": 1796262731258,
               "durationMs": 2,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 9,
@@ -1712,7 +1788,8 @@
               "startedAtMs": 1796262731260,
               "durationMs": 79,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             }
           ],
           "retries": [
@@ -1795,7 +1872,8 @@
               "startedAtMs": 1796262599316,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -1808,7 +1886,8 @@
               "startedAtMs": 1796262599317,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -1821,7 +1900,8 @@
               "startedAtMs": 1796262599318,
               "durationMs": 3621,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -1834,7 +1914,8 @@
               "startedAtMs": 1796262602939,
               "durationMs": 18150,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -1847,7 +1928,8 @@
               "startedAtMs": 1796262602944,
               "durationMs": 873,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 1
             },
             {
               "seq": 5,
@@ -1869,7 +1951,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/repeat-loop/screenshots/step-006-assertCondition-Seeded_optional_miss.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 6,
@@ -1882,7 +1965,8 @@
               "startedAtMs": 1796262620479,
               "durationMs": 98,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 7,
@@ -1904,7 +1988,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/repeat-loop/screenshots/step-008-assertCondition-Seeded_optional_miss.png"
                 }
-              ]
+              ],
+              "pass": 2
             }
           ],
           "retries": [],
@@ -1963,7 +2048,8 @@
               "startedAtMs": 1796262662383,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -1976,7 +2062,8 @@
               "startedAtMs": 1796262662384,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -1989,7 +2076,8 @@
               "startedAtMs": 1796262662384,
               "durationMs": 3096,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -2010,7 +2098,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/retry-exhausted/screenshots/step-004-retry.png"
                 }
-              ]
+              ],
+              "pass": null
             },
             {
               "seq": 4,
@@ -2035,7 +2124,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/retry-exhausted/screenshots/step-005-assertCondition-Seeded_retry_miss.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 5,
@@ -2060,7 +2150,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/retry-exhausted/screenshots/step-006-assertCondition-Seeded_retry_miss.png"
                 }
-              ]
+              ],
+              "pass": 2
             }
           ],
           "retries": [
@@ -2143,7 +2234,8 @@
               "startedAtMs": 1796262683577,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -2156,7 +2248,8 @@
               "startedAtMs": 1796262683579,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -2169,7 +2262,8 @@
               "startedAtMs": 1796262683579,
               "durationMs": 2994,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -2182,7 +2276,8 @@
               "startedAtMs": 1796262686574,
               "durationMs": 4692,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -2195,7 +2290,8 @@
               "startedAtMs": 1796262691266,
               "durationMs": 5121,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
@@ -2220,7 +2316,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/secret-input/screenshots/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],
@@ -2279,7 +2376,8 @@
               "startedAtMs": 1796262718417,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -2292,7 +2390,8 @@
               "startedAtMs": 1796262718417,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -2305,7 +2404,8 @@
               "startedAtMs": 1796262718418,
               "durationMs": 3257,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -2318,7 +2418,8 @@
               "startedAtMs": 1796262721679,
               "durationMs": 885,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -2369,7 +2470,8 @@
               "startedAtMs": 1796262722625,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -2382,7 +2484,8 @@
               "startedAtMs": 1796262722626,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -2395,7 +2498,8 @@
               "startedAtMs": 1796262722626,
               "durationMs": 3194,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -2408,7 +2512,8 @@
               "startedAtMs": 1796262725821,
               "durationMs": 815,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -2459,7 +2564,8 @@
               "startedAtMs": 1796262641884,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -2472,7 +2578,8 @@
               "startedAtMs": 1796262641885,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -2485,7 +2592,8 @@
               "startedAtMs": 1796262641886,
               "durationMs": 3067,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -2498,7 +2606,8 @@
               "startedAtMs": 1796262644954,
               "durationMs": 909,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -2523,7 +2632,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/wrong-assertion/screenshots/step-005-assertCondition-Network_&_internet.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],
@@ -2582,7 +2692,8 @@
               "startedAtMs": 1796262621205,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -2595,7 +2706,8 @@
               "startedAtMs": 1796262621207,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -2608,7 +2720,8 @@
               "startedAtMs": 1796262621207,
               "durationMs": 3128,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -2633,7 +2746,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_014947/wrong-selector/screenshots/step-004-tapOnElement-Seeded_missing_element.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],
@@ -2710,7 +2824,8 @@
               "startedAtMs": 1796262741370,
               "durationMs": 5,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -2723,7 +2838,8 @@
               "startedAtMs": 1796262741377,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -2736,7 +2852,8 @@
               "startedAtMs": 1796262741377,
               "durationMs": 3505,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -2749,7 +2866,8 @@
               "startedAtMs": 1796262744882,
               "durationMs": 877,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -2762,7 +2880,8 @@
               "startedAtMs": 1796262744884,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
@@ -2775,7 +2894,8 @@
               "startedAtMs": 1796262744884,
               "durationMs": 874,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -2826,7 +2946,8 @@
               "startedAtMs": 1796262861013,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -2839,7 +2960,8 @@
               "startedAtMs": 1796262861014,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -2852,7 +2974,8 @@
               "startedAtMs": 1796262861015,
               "durationMs": 3149,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -2865,7 +2988,8 @@
               "startedAtMs": 1796262864164,
               "durationMs": 919,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -2916,7 +3040,8 @@
               "startedAtMs": 1796262873291,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -2929,7 +3054,8 @@
               "startedAtMs": 1796262873292,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -2942,20 +3068,22 @@
               "startedAtMs": 1796262873293,
               "durationMs": 3255,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
               "depth": 0,
               "parentSeq": null,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = 0}",
+              "definitionTarget": "${output.attempts = 0}",
               "status": "COMPLETED",
               "startedAtMs": 1796262876548,
               "durationMs": 74,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -2968,28 +3096,30 @@
               "startedAtMs": 1796262876622,
               "durationMs": 1512,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = output.attempts + 1}",
+              "definitionTarget": "${output.attempts = output.attempts + 1}",
               "status": "COMPLETED",
               "startedAtMs": 1796262876622,
               "durationMs": 9,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 1
             },
             {
               "seq": 6,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "assertCondition",
-              "target": "scriptCondition",
-              "definitionTarget": "scriptCondition",
+              "target": "scriptCondition ${output.attempts >= 2}",
+              "definitionTarget": "scriptCondition ${output.attempts >= 2}",
               "status": "FAILED",
               "startedAtMs": 1796262876632,
               "durationMs": 757,
@@ -3006,33 +3136,36 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/passes-on-retry/screenshots/step-007-assertCondition.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 7,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "evalScript",
-              "target": null,
-              "definitionTarget": null,
+              "target": "${output.attempts = output.attempts + 1}",
+              "definitionTarget": "${output.attempts = output.attempts + 1}",
               "status": "COMPLETED",
               "startedAtMs": 1796262878012,
               "durationMs": 6,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 8,
               "depth": 1,
               "parentSeq": 4,
               "commandType": "assertCondition",
-              "target": "scriptCondition",
-              "definitionTarget": "scriptCondition",
+              "target": "scriptCondition ${output.attempts >= 2}",
+              "definitionTarget": "scriptCondition ${output.attempts >= 2}",
               "status": "COMPLETED",
               "startedAtMs": 1796262878018,
               "durationMs": 3,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 9,
@@ -3045,7 +3178,8 @@
               "startedAtMs": 1796262878021,
               "durationMs": 113,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             }
           ],
           "retries": [
@@ -3128,7 +3262,8 @@
               "startedAtMs": 1796262746560,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -3141,7 +3276,8 @@
               "startedAtMs": 1796262746561,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -3154,7 +3290,8 @@
               "startedAtMs": 1796262746562,
               "durationMs": 3294,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -3167,7 +3304,8 @@
               "startedAtMs": 1796262749857,
               "durationMs": 18190,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -3180,7 +3318,8 @@
               "startedAtMs": 1796262749858,
               "durationMs": 1039,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 1
             },
             {
               "seq": 5,
@@ -3202,7 +3341,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/repeat-loop/screenshots/step-006-assertCondition-Seeded_optional_miss.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 6,
@@ -3215,7 +3355,8 @@
               "startedAtMs": 1796262767481,
               "durationMs": 47,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": 2
             },
             {
               "seq": 7,
@@ -3237,7 +3378,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/repeat-loop/screenshots/step-008-assertCondition-Seeded_optional_miss.png"
                 }
-              ]
+              ],
+              "pass": 2
             }
           ],
           "retries": [],
@@ -3296,7 +3438,8 @@
               "startedAtMs": 1796262809027,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -3309,7 +3452,8 @@
               "startedAtMs": 1796262809028,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -3322,7 +3466,8 @@
               "startedAtMs": 1796262809029,
               "durationMs": 3004,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -3343,7 +3488,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/retry-exhausted/screenshots/step-004-retry.png"
                 }
-              ]
+              ],
+              "pass": null
             },
             {
               "seq": 4,
@@ -3368,7 +3514,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/retry-exhausted/screenshots/step-005-assertCondition-Seeded_retry_miss.png"
                 }
-              ]
+              ],
+              "pass": 1
             },
             {
               "seq": 5,
@@ -3393,7 +3540,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/retry-exhausted/screenshots/step-006-assertCondition-Seeded_retry_miss.png"
                 }
-              ]
+              ],
+              "pass": 2
             }
           ],
           "retries": [
@@ -3476,7 +3624,8 @@
               "startedAtMs": 1796262830163,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -3489,7 +3638,8 @@
               "startedAtMs": 1796262830164,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -3502,7 +3652,8 @@
               "startedAtMs": 1796262830165,
               "durationMs": 2985,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -3515,7 +3666,8 @@
               "startedAtMs": 1796262833153,
               "durationMs": 5031,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -3528,7 +3680,8 @@
               "startedAtMs": 1796262838184,
               "durationMs": 5174,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 5,
@@ -3553,7 +3706,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/secret-input/screenshots/step-006-assertCondition-${MAESTRO_PLANTED_TOKEN}.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],
@@ -3612,7 +3766,8 @@
               "startedAtMs": 1796262865140,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -3625,7 +3780,8 @@
               "startedAtMs": 1796262865141,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -3638,7 +3794,8 @@
               "startedAtMs": 1796262865142,
               "durationMs": 3223,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -3651,7 +3808,8 @@
               "startedAtMs": 1796262868366,
               "durationMs": 844,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -3702,7 +3860,8 @@
               "startedAtMs": 1796262869269,
               "durationMs": 1,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -3715,7 +3874,8 @@
               "startedAtMs": 1796262869270,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -3728,7 +3888,8 @@
               "startedAtMs": 1796262869271,
               "durationMs": 3228,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -3741,7 +3902,8 @@
               "startedAtMs": 1796262872499,
               "durationMs": 734,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             }
           ],
           "retries": [],
@@ -3792,7 +3954,8 @@
               "startedAtMs": 1796262788617,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -3805,7 +3968,8 @@
               "startedAtMs": 1796262788618,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -3818,7 +3982,8 @@
               "startedAtMs": 1796262788618,
               "durationMs": 2936,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -3831,7 +3996,8 @@
               "startedAtMs": 1796262791555,
               "durationMs": 876,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 4,
@@ -3856,7 +4022,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/wrong-assertion/screenshots/step-005-assertCondition-Network_&_internet.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],
@@ -3915,7 +4082,8 @@
               "startedAtMs": 1796262768160,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 1,
@@ -3928,7 +4096,8 @@
               "startedAtMs": 1796262768161,
               "durationMs": 0,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 2,
@@ -3941,7 +4110,8 @@
               "startedAtMs": 1796262768162,
               "durationMs": 2976,
               "error": null,
-              "artifacts": []
+              "artifacts": [],
+              "pass": null
             },
             {
               "seq": 3,
@@ -3966,7 +4136,8 @@
                   "kind": "SCREENSHOT",
                   "path": "2026-12-03_015215/wrong-selector/screenshots/step-004-tapOnElement-Seeded_missing_element.png"
                 }
-              ]
+              ],
+              "pass": null
             }
           ],
           "retries": [],

@@ -44,6 +44,13 @@ export interface Step {
   durationMs: number | null;
   error: StepError | null;
   artifacts: ArtifactRef[];
+  /**
+   * For a direct child of a retry or repeat step: the 1-based attempt or
+   * iteration it ran in, when that can be told from the declared command
+   * list (identifiable retry; repeat children that follow the list in
+   * order). Null otherwise.
+   */
+  pass: number | null;
 }
 
 export interface RetryAttempt {
