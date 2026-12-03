@@ -1,0 +1,8 @@
+# app-permissions.yaml from session 5 on (release 2.4.0): one step added.
+appId: com.apple.Preferences
+name: App permissions
+---
+- runScript: data/targets.js
+- launchApp
+- assertVisible: ${output.homeTitle}
+- assertVisible: ${output.permissionsEntry}

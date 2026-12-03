@@ -1,0 +1,6 @@
+appId: com.apple.Preferences
+name: Search settings
+---
+- runScript: data/targets.js
+- launchApp
+- assertVisible: ${output.searchEntry}

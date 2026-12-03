@@ -1,0 +1,6 @@
+appId: com.apple.Preferences
+name: Turn on dark mode
+---
+- runScript: data/targets.js
+- launchApp
+- tapOn: ${output.displayEntry}

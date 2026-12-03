@@ -1,0 +1,6 @@
+appId: com.apple.Preferences
+name: Open Settings
+---
+- runScript: data/targets.js
+- launchApp
+- assertVisible: ${output.homeTitle}

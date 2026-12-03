@@ -1,0 +1,6 @@
+appId: com.apple.Preferences
+name: Pair a device
+---
+- runScript: data/targets.js
+- launchApp
+- tapOn: ${output.pairEntry}

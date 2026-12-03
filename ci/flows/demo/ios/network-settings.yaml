@@ -1,0 +1,6 @@
+appId: com.apple.Preferences
+name: Network settings
+---
+- runScript: data/targets.js
+- launchApp
+- assertVisible: ${output.networkEntry}

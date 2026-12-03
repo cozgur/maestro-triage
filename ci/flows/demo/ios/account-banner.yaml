@@ -1,0 +1,12 @@
+appId: com.apple.Preferences
+name: Account banner
+---
+- runScript: data/targets.js
+- launchApp
+- evalScript: ${output.attempts = 0}
+- retry:
+    maxRetries: 2
+    commands:
+      - evalScript: ${output.attempts = output.attempts + 1}
+      - assertTrue: ${output.attempts >= output.attemptsNeeded}
+      - assertVisible: ${output.accountEntry}

@@ -1,0 +1,6 @@
+appId: com.android.settings
+name: Turn on dark mode
+---
+- runScript: data/targets.js
+- launchApp
+- tapOn: ${output.displayEntry}

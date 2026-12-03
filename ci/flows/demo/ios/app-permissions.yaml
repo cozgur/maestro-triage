@@ -1,0 +1,6 @@
+appId: com.apple.Preferences
+name: App permissions
+---
+- runScript: data/targets.js
+- launchApp
+- assertVisible: ${output.homeTitle}

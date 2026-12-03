@@ -1,0 +1,6 @@
+appId: com.android.settings
+name: Network settings
+---
+- runScript: data/targets.js
+- launchApp
+- assertVisible: ${output.networkEntry}
