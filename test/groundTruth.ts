@@ -6,7 +6,7 @@ import type { FlowExecution, LoadResult } from "../src/index.ts";
 
 export interface GroundTruth {
   sessions: number;
-  resurfaceAfterAbsentSessions: number;
+  statusWindowSessions: number;
   flows: Record<
     string,
     {

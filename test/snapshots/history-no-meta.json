@@ -1169,6 +1169,7 @@
       ],
       "status": "recurring",
       "absentBeforeLatest": 0,
+      "absentSinceLatest": 0,
       "firstSeen": 1,
       "lastSeen": 8,
       "evidence": [
@@ -1250,6 +1251,7 @@
       ],
       "status": "recurring",
       "absentBeforeLatest": 0,
+      "absentSinceLatest": 0,
       "firstSeen": 5,
       "lastSeen": 8,
       "evidence": [
@@ -1302,6 +1304,7 @@
       ],
       "status": "resurfaced",
       "absentBeforeLatest": 5,
+      "absentSinceLatest": 0,
       "firstSeen": 1,
       "lastSeen": 8,
       "evidence": [
@@ -1347,6 +1350,7 @@
       ],
       "status": "recurring",
       "absentBeforeLatest": 1,
+      "absentSinceLatest": 1,
       "firstSeen": 2,
       "lastSeen": 7,
       "evidence": [
@@ -1389,8 +1393,9 @@
         2,
         4
       ],
-      "status": "recurring",
+      "status": "inactive",
       "absentBeforeLatest": 1,
+      "absentSinceLatest": 4,
       "firstSeen": 2,
       "lastSeen": 4,
       "evidence": [
@@ -1427,6 +1432,7 @@
       ],
       "status": "new",
       "absentBeforeLatest": 0,
+      "absentSinceLatest": 2,
       "firstSeen": 6,
       "lastSeen": 6,
       "evidence": [
@@ -1456,6 +1462,7 @@
       ],
       "status": "new",
       "absentBeforeLatest": 0,
+      "absentSinceLatest": 0,
       "firstSeen": 8,
       "lastSeen": 8,
       "evidence": [
@@ -1485,6 +1492,7 @@
       ],
       "status": "new",
       "absentBeforeLatest": 0,
+      "absentSinceLatest": 1,
       "firstSeen": 7,
       "lastSeen": 7,
       "evidence": [
@@ -1508,6 +1516,6 @@
     "warnedSteps": 0
   },
   "options": {
-    "resurfaceAfterAbsentSessions": 3
+    "statusWindowSessions": 3
   }
 }

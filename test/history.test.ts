@@ -5,18 +5,22 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { analyze, load } from "../src/index.ts";
+import { analyze, load, signatureStatus, STATUS_WINDOW_SESSIONS } from "../src/index.ts";
 import type { Analysis } from "../src/index.ts";
 import { compare, type GroundTruth } from "./groundTruth.ts";
-import { fixture, matchSnapshot } from "./helpers.ts";
+import { matchSnapshot, remoteFixture, repoRoot } from "./helpers.ts";
 
-const variants = readdirSync(fixture("history")).sort();
+const variants = readdirSync(remoteFixture("history"), { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name)
+  .sort();
+const GROUND_TRUTH = join(repoRoot, "ci", "flows", "history", "ground-truth.json");
 
 function run(variant: string): { gt: GroundTruth; analysis: Analysis; loaded: ReturnType<typeof load> } {
-  const dir = fixture("history", variant);
-  const gt = JSON.parse(readFileSync(join(dir, "ground-truth.json"), "utf8")) as GroundTruth;
+  const dir = remoteFixture("history", variant);
+  const gt = JSON.parse(readFileSync(GROUND_TRUTH, "utf8")) as GroundTruth;
   const loaded = load([join(dir, "test-output-dir")]);
-  return { gt, loaded, analysis: analyze(loaded, { resurfaceAfterAbsentSessions: gt.resurfaceAfterAbsentSessions }) };
+  return { gt, loaded, analysis: analyze(loaded, { statusWindowSessions: gt.statusWindowSessions }) };
 }
 
 test("both history variants exist", () => {
@@ -71,17 +75,35 @@ test("recovered on retry is per execution and does not make a flow flaky", () =>
   }
 });
 
-test("signature status: new, recurring and resurfaced", () => {
+test("signature status on the corpus: new, recurring, resurfaced and inactive (W = 3)", () => {
   const a = run("no-meta").analysis;
   const r = sig(a, "resurfacing", "Seeded resurfacing element");
-  assert.deepEqual([r.status, r.sessions, r.absentBeforeLatest], ["resurfaced", [1, 2, 8], 5]);
+  assert.deepEqual([r.status, r.sessions, r.absentBeforeLatest, r.absentSinceLatest], ["resurfaced", [1, 2, 8], 5, 0]);
   const n = sig(a, "new-failure", "Seeded new failure");
   assert.deepEqual([n.status, n.sessions], ["new", [8]]);
   const c = sig(a, "always-fails", "Seeded always missing");
   assert.deepEqual([c.status, c.count, c.shareOfFailures > 0], ["recurring", 8, true]);
-  // With a smaller threshold the 1-session gap of "intermittent" (5 → 7) counts as resurfaced.
-  const strict = analyze(load([fixture("history", "no-meta", "test-output-dir")]), { resurfaceAfterAbsentSessions: 1 });
-  assert.equal(sig(strict, "intermittent", "Seeded intermittent").status, "resurfaced");
+  const i = sig(a, "hotspot", "Seeded hotspot A");
+  assert.deepEqual([i.status, i.sessions, i.absentSinceLatest], ["inactive", [2, 4], 4]);
+  assert.equal(sig(a, "hotspot", "Seeded hotspot B").status, "new");
+  assert.equal(sig(a, "intermittent", "Seeded intermittent").status, "recurring");
+});
+
+test("signature status rule, each case and the order of checks (W = 3)", () => {
+  const ran = [1, 2, 3, 4, 5, 6, 7, 8];
+  const st = (seen: number[], ranIn = ran) => signatureStatus(seen, ranIn, STATUS_WINDOW_SESSIONS).status;
+  assert.equal(STATUS_WINDOW_SESSIONS, 3);
+  assert.equal(st([8]), "new");
+  assert.equal(st([6]), "new"); // first seen within the last 3
+  assert.equal(st([5]), "inactive"); // last seen more than 3 sessions ago
+  assert.equal(st([6, 7]), "new"); // new wins over recurring while first seen is in the window
+  assert.equal(st([5, 6]), "recurring");
+  assert.equal(st([1, 2, 6]), "resurfaced"); // gap 3, 4, 5 = 3 >= W
+  assert.equal(st([1, 3, 6]), "recurring"); // gap 4, 5 = 2 < W
+  assert.equal(st([1, 2]), "inactive"); // inactive wins over everything
+  // Only sessions in which the flow ran count: a flow that ran in 1, 2, 9, 10, 11
+  assert.equal(st([1], [1, 2, 9, 10, 11]), "inactive");
+  assert.equal(st([2], [1, 2, 9, 10]), "new");
 });
 
 test("changed flow definition: reported at session 5, hotspot counts only executions that reached the new step", () => {
@@ -95,7 +117,7 @@ test("changed flow definition: reported at session 5, hotspot counts only execut
   assert.deepEqual([h.reached, h.failed, h.rate], [4, 1, 0.25]);
 });
 
-test("hotspot rate is among executions that reached the step", () => {
+test("hotspot rate is among executions that reached the step, each counted once", () => {
   const f = flow(run("with-meta").analysis, "hotspot");
   const failing = f.hotspots.filter((h) => h.failed > 0).map((h) => [h.reached, h.failed]);
   assert.deepEqual(failing, [

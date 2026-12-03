@@ -9,7 +9,7 @@ import type { Platform } from "../model.ts";
 import type { FailureClass } from "./classify.ts";
 
 export type Health = "consistent" | "flaky" | "mixed-outcomes";
-export type SignatureStatus = "new" | "recurring" | "resurfaced";
+export type SignatureStatus = "new" | "recurring" | "resurfaced" | "inactive";
 
 export interface AnalysedSession {
   /** 1-based position in time order. */
@@ -97,6 +97,8 @@ export interface Signature {
   status: SignatureStatus;
   /** Sessions (in which an affected flow ran) without this signature before its latest appearance. */
   absentBeforeLatest: number;
+  /** Sessions (in which an affected flow ran) after its latest appearance, to the end of the range. */
+  absentSinceLatest: number;
   firstSeen: number;
   lastSeen: number;
   evidence: Evidence[];
@@ -132,6 +134,9 @@ export interface Analysis {
 }
 
 export interface AnalysisOptions {
-  /** A signature is "resurfaced" when absent for at least this many sessions in which its flows ran. */
-  resurfaceAfterAbsentSessions: number;
+  /**
+   * Signature status window W (docs/analysis.md): counted in sessions in
+   * which an affected flow ran, relative to the end of the analysed range.
+   */
+  statusWindowSessions: number;
 }

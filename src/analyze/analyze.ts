@@ -20,7 +20,9 @@ import type {
   Warning,
 } from "./types.ts";
 
-export const DEFAULT_OPTIONS: AnalysisOptions = { resurfaceAfterAbsentSessions: 3 };
+/** W: the signature status window, in sessions in which an affected flow ran. */
+export const STATUS_WINDOW_SESSIONS = 3;
+export const DEFAULT_OPTIONS: AnalysisOptions = { statusWindowSessions: STATUS_WINDOW_SESSIONS };
 
 interface Exec {
   session: number;
@@ -156,12 +158,32 @@ function definitionChanges(execs: Exec[]): DefinitionChange[] {
   return changes;
 }
 
-function statusOf(sessions: number[], ranIn: number[], resurfaceAfter: number): { status: SignatureStatus; absent: number } {
-  const latest = sessions[sessions.length - 1]!;
-  if (sessions.length === 1) return { status: "new", absent: 0 };
-  const previous = sessions[sessions.length - 2]!;
-  const absent = ranIn.filter((s) => s > previous && s < latest).length;
-  return { status: absent >= resurfaceAfter ? "resurfaced" : "recurring", absent };
+/**
+ * Signature status relative to the end of the analysed range. `ranIn` are the
+ * sessions in which an affected flow ran (in order); `seen` those with the
+ * signature. With W = window, checked in this order:
+ *   inactive   - last seen more than W sessions ago
+ *   resurfaced - last seen within the last W, after a gap of at least W
+ *   new        - first seen within the last W
+ *   recurring  - seen in two or more sessions, last seen within the last W
+ */
+export function signatureStatus(
+  seen: number[],
+  ranIn: number[],
+  window: number,
+): { status: SignatureStatus; absentBefore: number; absentSince: number } {
+  const first = seen[0]!;
+  const last = seen[seen.length - 1]!;
+  const recent = new Set(ranIn.slice(-window));
+  const absentSince = ranIn.filter((s) => s > last).length;
+  const previous = seen.length >= 2 ? seen[seen.length - 2]! : null;
+  const absentBefore = previous === null ? 0 : ranIn.filter((s) => s > previous && s < last).length;
+  let status: SignatureStatus;
+  if (!recent.has(last)) status = "inactive";
+  else if (previous !== null && absentBefore >= window) status = "resurfaced";
+  else if (recent.has(first)) status = "new";
+  else status = "recurring";
+  return { status, absentBefore, absentSince };
 }
 
 export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPTIONS): Analysis {
@@ -218,7 +240,7 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
     const flows = [...new Set(s.execs.map((e) => e.flow.identity.key))].sort();
     const sessionsWith = [...new Set(s.execs.map((e) => e.session))].sort((a, b) => a - b);
     const ranIn = [...new Set(execs.filter((e) => flows.includes(e.flow.identity.key)).map((e) => e.session))].sort((a, b) => a - b);
-    const { status, absent } = statusOf(sessionsWith, ranIn, options.resurfaceAfterAbsentSessions);
+    const { status, absentBefore, absentSince } = signatureStatus(sessionsWith, ranIn, options.statusWindowSessions);
     const first = s.execs[0]!;
     const leaf = first.flow.steps.find((st) => st.seq === s.leafSeqs[0])!;
     const c = classify(first.flow, leaf);
@@ -242,7 +264,8 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
       flows,
       sessions: sessionsWith,
       status,
-      absentBeforeLatest: absent,
+      absentBeforeLatest: absentBefore,
+      absentSinceLatest: absentSince,
       firstSeen: sessionsWith[0]!,
       lastSeen: sessionsWith[sessionsWith.length - 1]!,
       evidence,

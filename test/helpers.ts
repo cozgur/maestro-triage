@@ -56,3 +56,15 @@ export function assertNoLeak(value: unknown, needle: string, slugForm?: string):
   }
   assert.ok(!JSON.stringify(value).includes(needle), `leak of ${JSON.stringify(needle)} in serialized model`);
 }
+
+/** Path of a fixture from fixtures/remote.json, fetched by `npm run fixtures`. */
+export function remoteFixture(name: string, ...parts: string[]): string {
+  const { fixtures } = JSON.parse(readFileSync(join(repoRoot, "fixtures", "remote.json"), "utf8")) as {
+    fixtures: { name: string; sha256: string; root: string }[];
+  };
+  const f = fixtures.find((x) => x.name === name);
+  if (!f) throw new Error(`no remote fixture ${name}`);
+  const dir = join(repoRoot, ".cache", "fixtures", f.sha256);
+  if (!existsSync(join(dir, ".complete"))) throw new Error(`fixture ${name} is missing; run: npm run fixtures`);
+  return join(dir, f.root, ...parts);
+}

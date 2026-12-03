@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - ci/flows/history/**
+      - "!ci/flows/history/ground-truth.json"
+      - "!ci/flows/history/README.md"
       - scripts/ci/run-history.sh
       - .github/workflows/history.yml
   workflow_dispatch:

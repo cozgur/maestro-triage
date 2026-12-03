@@ -1,4 +1,4 @@
-# maestro-triage: brief (v1.6)
+# maestro-triage: brief (v1.7)
 
 v1 plus the CP0 decisions (name, repo, publishing), the v1.1 amendments and
 the v1.2 fact-driven corrections (flow identity, platform and device,
@@ -7,7 +7,8 @@ MAESTRO_FILENAME, corpus storage) and the v1.4 CP1 decisions (secrets,
 retry inference, robustness, compatibility) and the v1.5 decisions at
 the CP1 gate (trim size, secret threshold, no maestro.log parsing, WARNED
 category, CP3 secret test) and the v1.6 CP2 terms (recovered on retry,
-flaky flow, mixed outcomes kept apart).
+flaky flow, mixed outcomes kept apart) and the v1.7 CP2-gate decisions
+(windowed signature status with inactive, out-of-tree corpora).
 
 ## Goal
 An open-source, local-first CLI that reads Maestro test output folders from
@@ -129,8 +130,12 @@ If a fact fails, stop and report before building on it.
 - Signature normalization (CP2): rules for ids, UUIDs, timestamps, numbers
   and coordinates listed in docs/normalization.md with reason and example.
   Conservative: when unsure, do not merge.
-- Signature status (CP2): new, recurring, or resurfaced (absent for N
-  sessions, then back). Do not call it "regression".
+- Signature status (CP2), relative to the end of the analysed range, window
+  W = 3 sessions in which the flow ran (a documented constant): new (first
+  seen within the last W), recurring (seen in two or more sessions, last seen
+  within the last W), resurfaced (last seen within the last W after a gap of
+  at least W), inactive (last seen more than W sessions ago). Do not call it
+  "regression".
 - Step hotspot (CP2): failure rate per step among executions that reached
   that step.
 - Failure classes: element not found, assertion failed, timeout, app crash,
@@ -157,7 +162,10 @@ Committed under fixtures/corpus/ with device logs trimmed (head and tail
 kept: 200 lines each up to CP1, 50 lines each for corpora added later; a
 marker line in between, every trimmed file listed in NOTES.md);
 manifest.json and commands.json stay byte-exact. The full corpus is a
-compressed release asset with a SHA-256 checksum.
+compressed release asset with a SHA-256 checksum. From CP2 on, no raw
+corpus goes into git: new corpora are release assets pinned by SHA-256 in
+fixtures/remote.json, fetched by `npm run fixtures` and cached in CI. The
+two CP1 corpora already in fixtures/corpus stay.
 Real Maestro output, generated in GitHub Actions on an Android emulator
 (API 34, google_apis, x86_64) with a pinned Maestro version. Flows target
 system apps on the image, so no custom app is needed. Seed failures in the

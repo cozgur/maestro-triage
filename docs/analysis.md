@@ -50,16 +50,21 @@ executions are listed per session only.
 
 ### Signature status
 
-Counted over the sessions in which an affected flow ran:
+Relative to the end of the analysed range, counted over the sessions in which
+an affected flow ran. W is the window, a documented constant:
+`STATUS_WINDOW_SESSIONS = 3` ([src/analyze/analyze.ts](../src/analyze/analyze.ts)).
+Checked in this order; the first that applies wins:
 
 | Status | Rule |
 |--------|------|
-| new | the signature appeared once (its latest appearance is its first) |
-| recurring | it appeared before, and was absent for fewer than *N* sessions before its latest appearance |
-| resurfaced | it was absent for at least *N* sessions before its latest appearance |
+| inactive | last seen more than W sessions ago |
+| resurfaced | last seen within the last W sessions, after a gap of at least W sessions without it |
+| new | first seen within the last W sessions |
+| recurring | seen in two or more sessions, last seen within the last W sessions |
 
-*N* is `resurfaceAfterAbsentSessions`, default 3. Never called a
-"regression": the tool does not know what changed.
+Each signature also reports how many such sessions passed without it before
+its latest appearance (`absentBeforeLatest`) and since (`absentSinceLatest`).
+Never called a "regression": the tool does not know what changed.
 
 ## Failure classes
 
@@ -87,7 +92,9 @@ has neither.
   the same identities.
 - **Hotspot**: per flow identity and step identity, `failed / reached`, where
   *reached* counts executions in which the step ran (not SKIPPED) and *failed*
-  counts executions whose failing step it was.
+  counts executions whose failing step it was. Both count at most once per
+  execution, however many retry attempts or repeat iterations ran or failed
+  (attempts fold onto one identity; an execution has one failing step).
 - **Definition change**: the definition is the sequence of top-level step
   identities. A passed execution shows all of it; a failed one shows a prefix
   up to its failing step. When an execution cannot belong to the definition

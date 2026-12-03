@@ -27,6 +27,12 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: node --version
       - run: npm ci
+      - name: Cache remote fixtures (pinned by SHA-256 in fixtures/remote.json)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/fixtures
+          key: fixtures-${{ hashFiles('fixtures/remote.json') }}
+      - run: npm run fixtures
       - run: npm run typecheck
       - run: npm test
       - name: Accuracy table (README up to date, no mismatches)

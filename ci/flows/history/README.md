@@ -16,5 +16,5 @@ the expected analysis. `grows-a-step.yaml` is replaced by
 | intermittent | 2, 5, 7 | both outcomes on the same build (flaky with run-meta; mixed outcomes without) |
 | build-break | 5, 6, 7, 8 | fails only on the second build (not flaky; mixed outcomes across builds) |
 | recovers-on-retry | none; recovers on retry in 3 and 6 | recovered on retry |
-| hotspot | step A in 2, 4; step B in 6 | hotspot rate among executions that reached the step |
+| hotspot | step A in 2, 4; step B in 6 | hotspot rate among executions that reached the step; A is inactive at the end (last seen more than 3 sessions ago), B is new |
 | grows-a-step | new step fails in 7 | definition changes at session 5 |

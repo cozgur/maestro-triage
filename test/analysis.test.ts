@@ -29,7 +29,8 @@ test("a generated id in the message does not split a signature", () => {
   assert.equal(a.signatures[0]!.count, 2);
   assert.equal(a.signatures[0]!.message, 'Assertion is false: "Order <uuid>" is visible');
   assert.deepEqual(a.signatures[0]!.sessions, [1, 2]);
-  assert.equal(a.signatures[0]!.status, "recurring");
+  // Both sessions are within the last W = 3, so it is still "new" (new wins over recurring).
+  assert.equal(a.signatures[0]!.status, "new");
 });
 
 test("an identity that is ambiguous in one session is never aggregated, in any session", () => {
@@ -67,8 +68,12 @@ test("an exhausted retry fails at its last attempt; the step identity folds atte
   const a = run(join(fixture("corpus", "android-api34-maestro-2.13.0"), "test-output-dir"));
   const f = a.flows.find((x) => x.flowName === "retry-exhausted")!;
   for (const e of f.executions) assert.equal(e.failingStep, 'retry:#1/assertCondition:visible text="Seeded retry miss"#1');
+  // Each execution failed in 2 attempts; the folded step counts once per execution.
   const h = f.hotspots.find((x) => x.failed > 0)!;
   assert.deepEqual([h.reached, h.failed], [3, 3]);
+  // A repeat runs its body twice per execution; reached still counts once per execution.
+  const repeat = a.flows.find((x) => x.flowName === "repeat-loop")!;
+  assert.ok(repeat.hotspots.every((x) => x.reached === 3));
 });
 
 test("recovered on retry is reported per execution, not as flaky", () => {
