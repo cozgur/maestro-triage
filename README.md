@@ -17,13 +17,15 @@ What exists:
 - [docs/brief.md](docs/brief.md): scope and design rules.
 - [docs/facts.md](docs/facts.md): what Maestro's output contains, checked
   against Maestro's source code and real output.
+- A parser that reads Maestro's per-flow output (`manifest.json`,
+  `commands.json`, `run-meta.json`) into a run model
+  ([docs/model.md](docs/model.md)). No command-line interface for it yet.
 - A CI job that runs Maestro on an Android emulator and checks its output.
 - A fixture corpus of real Maestro output in
   [fixtures/corpus](fixtures/corpus), imported from that job.
 
 Planned:
 
-- Parse Maestro per-flow output (`manifest.json`, `commands.json`).
 - Flow stability, recurring failure signatures, step hotspots.
 - Terminal summary, HTML report, JSON.
 - `npx maestro-triage` with no arguments reads `~/.maestro/tests`.

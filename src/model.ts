@@ -32,8 +32,13 @@ export interface Step {
   parentSeq: number | null;
   /** commands.json key without the "Command" suffix, e.g. tapOnElement, assertCondition, retry. */
   commandType: string;
-  /** Short description of what the step acted on, scrubbed; null when there is none. */
+  /** What the step acted on as it ran (evaluated command), scrubbed; null when there is none. */
   target: string | null;
+  /**
+   * The same from the unevaluated command, i.e. the flow definition (e.g. a
+   * `${...}` expression instead of its value), scrubbed. Stable across runs.
+   */
+  definitionTarget: string | null;
   status: StepStatus;
   startedAtMs: number | null;
   durationMs: number | null;
@@ -60,8 +65,10 @@ export interface RetryBlock {
   /** Why the block is not identifiable. */
   reason: string | null;
   attempts: RetryAttempt[];
-  /** A failed attempt followed by a final attempt that passed. Inferred from command order. */
+  /** Every earlier attempt failed and the final attempt passed. Inferred from command order. */
   recovered: boolean;
+  /** Always true: attempts are inferred, Maestro records none. */
+  inferred: true;
 }
 
 export interface FlowIdentity {
@@ -77,8 +84,11 @@ export interface FlowExecution {
   /** Root-relative flow folder. */
   folder: string;
   flowName: string;
-  /** "folder-suffix-removed" when a "-N" collision suffix was stripped from the folder name. */
-  nameSource: "folder" | "folder-suffix-removed";
+  /**
+   * Where flowName came from: the flow's `name:` (applyConfigurationCommand),
+   * else MAESTRO_FILENAME (Maestro's own fallback), else the folder name.
+   */
+  nameSource: "config" | "file-name" | "folder";
   /** MAESTRO_FILENAME: the flow file's base name without extension. */
   fileName: string | null;
   platform: Platform;

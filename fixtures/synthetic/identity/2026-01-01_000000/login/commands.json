@@ -34,7 +34,8 @@
     "command": {
       "applyConfigurationCommand": {
         "config": {
-          "appId": "com.example.app"
+          "appId": "com.example.app",
+          "name": "login"
         },
         "optional": false
       }
@@ -48,7 +49,8 @@
       "evaluatedCommand": {
         "applyConfigurationCommand": {
           "config": {
-            "appId": "com.example.app"
+            "appId": "com.example.app",
+            "name": "login"
           },
           "optional": false
         }

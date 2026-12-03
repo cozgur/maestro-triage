@@ -6,7 +6,7 @@ the OS version (docs/facts.md §9). CI can add them in an optional
 
 ```
 <test-output-dir>/
-  2026-12-03_011400/
+  2026-12-03_014639/
     run-meta.json        ← this file
     settings-opens/
       manifest.json
@@ -18,7 +18,7 @@ Schema: [schemas/run-meta.v1.schema.json](../schemas/run-meta.v1.schema.json).
 ```json
 {
   "version": 1,
-  "commit": "1e993e28439d1d0be66434d3cc2c2e0f9c2cfbdb",
+  "commit": "fc4c0ee8893aa112b6cd5b82152df993be96dcee",
   "branch": "main",
   "buildId": "47014117495-1-run1",
   "suiteLabel": "my-app",

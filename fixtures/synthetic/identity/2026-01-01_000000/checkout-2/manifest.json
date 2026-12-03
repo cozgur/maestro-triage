@@ -11,7 +11,7 @@
       "kind": "COMMAND_METADATA",
       "format": "JSON",
       "relativePath": "commands.json",
-      "sizeBytes": 2354
+      "sizeBytes": 2416
     },
     {
       "kind": "DEVICE_LOG",

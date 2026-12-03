@@ -17,9 +17,21 @@ export const ENV_ALLOWLIST: ReadonlySet<string> = new Set(["MAESTRO_FILENAME"]);
 export const REDACTED = "[redacted]";
 export const REDACTED_INPUT = "[redacted input]";
 
-/** Values too short or too common to scrub without destroying unrelated text. */
 const MIN_SECRET_LENGTH = 4;
-const NOT_SECRETS: ReadonlySet<string> = new Set(["true", "false", "null", "undefined"]);
+const NOT_SECRETS: ReadonlySet<string> = new Set(["true", "false", "null"]);
+
+/**
+ * Maestro's file-name slug for a step argument (StepArtifactNaming at
+ * cli-2.13.0): illegal characters removed, whitespace and slashes to "_",
+ * runs of "-" or "_" collapsed, edge "-_. " trimmed.
+ */
+export function maestroSlug(raw: string): string {
+  return raw
+    .replace(/[<>:"|?*\p{Cc}]/gu, "")
+    .replace(/[/\\\s]+/g, "_")
+    .replace(/([-_])\1+/g, "$1")
+    .replace(/^[-_. ]+|[-_. ]+$/g, "");
+}
 
 export class Scrubber {
   private readonly secrets: string[] = [];
@@ -28,11 +40,7 @@ export class Scrubber {
     if (typeof value !== "string") return;
     const v = value.trim();
     if (v.length < MIN_SECRET_LENGTH || NOT_SECRETS.has(v.toLowerCase())) return;
-    if (!this.secrets.includes(v)) {
-      this.secrets.push(v);
-      // Longest first, so a secret that contains another is replaced whole.
-      this.secrets.sort((a, b) => b.length - a.length);
-    }
+    if (!this.secrets.includes(v)) this.secrets.push(v);
   }
 
   /** True when text contains a known secret. */
@@ -40,10 +48,45 @@ export class Scrubber {
     return this.secrets.some((s) => text.includes(s));
   }
 
+  /**
+   * True when an artifact path may carry a secret: the raw value, its Maestro
+   * file-name slug, or a slug prefix of at least MIN_SECRET_LENGTH characters
+   * where Maestro cut the slug (end of the file stem).
+   */
+  pathMayContain(path: string): boolean {
+    if (this.contains(path)) return true;
+    const stem = (path.split("/").pop() ?? path).replace(/\.[^.]*$/, "").replace(/-diff$/, "");
+    for (const s of this.secrets) {
+      const slug = maestroSlug(s);
+      if (slug.length < MIN_SECRET_LENGTH) continue;
+      if (stem.includes(slug)) return true;
+      for (let k = slug.length - 1; k >= MIN_SECRET_LENGTH; k--) {
+        if (stem.endsWith(slug.slice(0, k))) return true;
+      }
+    }
+    return false;
+  }
+
+  /** Replaces every range covered by any secret (overlaps merged) with REDACTED. */
   scrub(text: string): string {
-    let out = text;
-    for (const s of this.secrets) out = out.split(s).join(REDACTED);
-    return out;
+    const ranges: [number, number][] = [];
+    for (const s of this.secrets) {
+      for (let i = text.indexOf(s); i >= 0; i = text.indexOf(s, i + 1)) ranges.push([i, i + s.length]);
+    }
+    if (ranges.length === 0) return text;
+    ranges.sort((a, b) => a[0] - b[0]);
+    let out = "";
+    let pos = 0;
+    let [start, end] = ranges[0]!;
+    for (const [a, b] of ranges.slice(1)) {
+      if (a <= end) end = Math.max(end, b);
+      else {
+        out += text.slice(pos, start) + REDACTED;
+        pos = end;
+        [start, end] = [a, b];
+      }
+    }
+    return out + text.slice(pos, start) + REDACTED + text.slice(end);
   }
 
   scrubOrNull(text: string | null): string | null {

@@ -12,9 +12,9 @@ holding one session (`2026-01-01_000000`).
 | `size-mismatch` | manifest `sizeBytes` differs from the file; an unknown manifest kind |
 | `incomplete` | a flow folder without manifest.json → session listed as incomplete |
 | `malformed` | truncated commands.json → session listed as incomplete |
-| `secrets` | marker values in env, inputText, an assertion, an error message and a screenshot file name |
-| `identity` | `-2` collision folders: same file name (ambiguous), different file name, and `report-2` without `report` |
-| `retry-unidentifiable` | a retry block whose executed children do not split into attempts |
+| `secrets` | marker values in env, inputText, an assertion, an error message, a screenshot file name, a manifest path; a value with `"` and `\`; typed text that appears as a Maestro file-name slug; overlapping secrets |
+| `identity` | names from `applyConfigurationCommand.config.name`: `login`/`login-2` same name and file (ambiguous), `checkout`/`checkout-2` same name, other file; `report-2` without a name (file name used) |
+| `retry-cases` | `partial` (last attempt does not replay the list), `dup-first` (declared list starts with the same command twice, recovers), `nested` (inner retry exhausted, then recovers), `restart-without-failure` (not identifiable) |
 | `run-meta` | no device log; platform comes from run-meta.json |
 
-Symlink cases are created by the tests at run time in a temporary folder.
+Symlink, permission, renamed-copy and stray-folder cases are created by the tests at run time in a temporary folder.

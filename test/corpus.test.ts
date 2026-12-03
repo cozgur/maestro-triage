@@ -21,7 +21,8 @@ for (const name of corpora) {
     assert.deepEqual(result.incomplete, []);
     assert.deepEqual(result.duplicates, []);
     assert.equal(result.sessions.length, 3);
-    // default-dir holds only session logs.
+    // default-dir holds only session logs, one per session.
+    assert.equal(result.skipped.length, 3);
     assert.ok(result.skipped.every((s) => s.root === 1 && s.reason.startsWith("session log only")));
 
     const expected = (JSON.parse(readFileSync(join(dir, "expected.json"), "utf8")) as { outcomes: Record<string, string> })

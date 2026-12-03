@@ -21,8 +21,15 @@ export function run(args: readonly string[]): { code: number; stdout: string } {
 }
 
 // import.meta.main needs Node >= 22.18; compare paths instead (works through npm bin symlinks).
-const invokedPath = process.argv[1] ? realpathSync(process.argv[1]) : "";
-if (invokedPath === realpathSync(fileURLToPath(import.meta.url))) {
+function invokedDirectly(): boolean {
+  try {
+    return process.argv[1] !== undefined && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (invokedDirectly()) {
   const result = run(process.argv.slice(2));
   process.stdout.write(result.stdout);
   process.exitCode = result.code;

@@ -28,8 +28,9 @@ for (const corpus of readdirSync(fixture("corpus")).sort()) {
     }
   });
 
-  const repeat = flowsByFile(corpus, "repeat-loop");
-  test(`${corpus}: a repeat loop is not a retry`, { skip: repeat.length === 0 && "no repeat-loop flow" }, () => {
+  test(`${corpus}: a repeat loop is not a retry`, () => {
+    const repeat = flowsByFile(corpus, "repeat-loop");
+    assert.equal(repeat.length, 3);
     for (const f of repeat) {
       assert.equal(f.retries.length, 0);
       assert.equal(f.recoveredOnRetry, false);
@@ -37,8 +38,9 @@ for (const corpus of readdirSync(fixture("corpus")).sort()) {
     }
   });
 
-  const exhausted = flowsByFile(corpus, "retry-exhausted");
-  test(`${corpus}: exhausted retries are not a recovery`, { skip: exhausted.length === 0 && "no retry-exhausted flow" }, () => {
+  test(`${corpus}: exhausted retries are not a recovery`, () => {
+    const exhausted = flowsByFile(corpus, "retry-exhausted");
+    assert.equal(exhausted.length, 3);
     for (const f of exhausted) {
       assert.equal(f.outcome, "failed");
       assert.equal(f.recoveredOnRetry, false);
@@ -47,10 +49,42 @@ for (const corpus of readdirSync(fixture("corpus")).sort()) {
   });
 }
 
-test("a retry block whose children do not split into attempts is not identifiable", () => {
-  const flow = load([fixture("synthetic", "retry-unidentifiable")]).sessions[0]!.flows[0]!;
-  assert.equal(flow.retries.length, 1);
-  assert.equal(flow.retries[0]!.identifiable, false);
-  assert.equal(flow.retries[0]!.recovered, false);
-  assert.match(flow.retries[0]!.reason!, /restarted without a failed step/);
+function retryCase(name: string): FlowExecution {
+  const flows = load([fixture("synthetic", "retry-cases")]).sessions[0]!.flows;
+  return flows.find((f) => f.fileName === name)!;
+}
+
+test("a restart without a failed step is not identifiable", () => {
+  const r = retryCase("restart-without-failure").retries[0]!;
+  assert.equal(r.identifiable, false);
+  assert.equal(r.recovered, false);
+  assert.match(r.reason!, /do not follow the declared list/);
+});
+
+test("a last attempt that does not replay the declared list is not a recovery", () => {
+  const f = retryCase("partial");
+  assert.equal(f.retries[0]!.identifiable, false);
+  assert.equal(f.recoveredOnRetry, false);
+  assert.match(f.retries[0]!.reason!, /did not replay the whole declared list/);
+});
+
+test("a declared list that starts with the same command twice still splits into attempts", () => {
+  const f = retryCase("dup-first");
+  assert.equal(f.retries[0]!.identifiable, true);
+  assert.deepEqual(f.retries[0]!.attempts.map((a) => [a.firstSeq, a.lastSeq, a.failed]), [
+    [4, 6, true],
+    [7, 9, false],
+  ]);
+  assert.equal(f.recoveredOnRetry, true);
+});
+
+test("nested retries: an inner recovery does not fail the outer attempt", () => {
+  const f = retryCase("nested");
+  const [outer, innerExhausted, innerRecovered] = f.retries;
+  assert.deepEqual(outer!.attempts.map((a) => a.failed), [true, false]);
+  assert.equal(outer!.recovered, true);
+  assert.equal(innerExhausted!.recovered, false);
+  assert.equal(innerExhausted!.attempts.length, 2);
+  assert.equal(innerRecovered!.recovered, true);
+  for (const r of f.retries) assert.equal(r.inferred, true);
 });

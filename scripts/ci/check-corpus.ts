@@ -30,6 +30,10 @@ if (!root || !expectedPath) {
 }
 const runsFlag = rest.indexOf("--runs");
 const runs = runsFlag >= 0 ? Number(rest[runsFlag + 1]) : undefined;
+if (runs !== undefined && !(Number.isInteger(runs) && runs > 0)) {
+  console.error("--runs needs a positive integer");
+  process.exit(2);
+}
 const expected = (JSON.parse(readFileSync(expectedPath, "utf8")) as { outcomes: Record<string, Outcome> }).outcomes;
 
 const problems: string[] = [];

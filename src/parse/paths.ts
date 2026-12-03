@@ -1,31 +1,49 @@
 // Path safety: a relativePath from Maestro's artifacts must stay inside its
-// flow folder, also after resolving symlinks.
-import { existsSync, realpathSync } from "node:fs";
-import { isAbsolute, relative, resolve, sep } from "node:path";
+// flow folder, also after resolving symlinks. Nothing is read from a rejected
+// path; the rejection reason quotes it (callers scrub notes for secrets).
+import { existsSync, lstatSync, realpathSync } from "node:fs";
+import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 
 export type SafePath = { ok: true; abs: string; exists: boolean } | { ok: false; reason: string };
 
-function inside(root: string, candidate: string): boolean {
+/** candidate is strictly inside root (both already resolved). */
+export function isInside(root: string, candidate: string): boolean {
   const rel = relative(root, candidate);
-  return rel !== "" && !rel.startsWith("..") && !isAbsolute(rel);
+  return rel !== "" && rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
 }
 
-export function resolveInside(flowDir: string, relativePath: string): SafePath {
+function lexists(p: string): boolean {
+  try {
+    lstatSync(p);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function resolveInside(baseDir: string, relativePath: string): SafePath {
   if (relativePath.length === 0) return { ok: false, reason: "empty path" };
   if (isAbsolute(relativePath) || /^[a-zA-Z]:[\\/]/.test(relativePath)) {
     return { ok: false, reason: `absolute path ${JSON.stringify(relativePath)}` };
   }
   if (relativePath.includes("\0")) return { ok: false, reason: "path contains a NUL byte" };
-  const root = realpathSync(flowDir);
+  const root = realpathSync(baseDir);
   const abs = resolve(root, relativePath);
-  if (!inside(root, abs)) return { ok: false, reason: `path ${JSON.stringify(relativePath)} leaves the flow folder` };
+  if (!isInside(root, abs)) return { ok: false, reason: `path ${JSON.stringify(relativePath)} leaves the folder` };
   if (!existsSync(abs)) {
-    // A dangling symlink also lands here; nothing is read from it.
+    if (lexists(abs)) return { ok: false, reason: `path ${JSON.stringify(relativePath)} is a dangling symlink` };
+    // Missing: the nearest existing ancestor must still resolve inside.
+    let parent = dirname(abs);
+    while (!existsSync(parent)) parent = dirname(parent);
+    const realParent = realpathSync(parent);
+    if (realParent !== root && !isInside(root, realParent)) {
+      return { ok: false, reason: `path ${JSON.stringify(relativePath)} resolves outside the folder (symlink)` };
+    }
     return { ok: true, abs, exists: false };
   }
   const real = realpathSync(abs);
-  if (!inside(root, real)) {
-    return { ok: false, reason: `path ${JSON.stringify(relativePath)} resolves outside the flow folder (symlink)` };
+  if (!isInside(root, real)) {
+    return { ok: false, reason: `path ${JSON.stringify(relativePath)} resolves outside the folder (symlink)` };
   }
   return { ok: true, abs: real, exists: true };
 }

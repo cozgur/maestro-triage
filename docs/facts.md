@@ -69,7 +69,7 @@ messages are identical; only the workflow's `MAESTRO_VERSION` and
 | # | Fact | Status | Source |
 |---|------|--------|--------|
 | 1.1 | The per-flow bundle with `manifest.json` arrived in 2.7.0 (released 2026-07-20). | 📄 | `CL` 2.7.0, `REL` |
-| 1.2 | Session folder `yyyy-MM-dd_HHmmss`, no time zone. Seen in UTC only: the corpus session `2026-12-03_011400` has its earliest command at 01:14:18 UTC. That it is the host's local time is from source (`LocalDateTime.now()`). | ✅ / 📄 local time | `TDR` |
+| 1.2 | Session folder `yyyy-MM-dd_HHmmss`, no time zone. Seen in UTC only: cp0 session `2026-12-03_011400` (in the `cp0` release asset) has its earliest command at 01:14:18 UTC. That it is the host's local time is from source (`LocalDateTime.now()`). | ✅ / 📄 local time | `TDR` |
 | 1.3 | `--test-output-dir <d>` gives `<d>/<session>/<flow>/…`. The session-level `maestro.log` stays in `~/.maestro/tests/<session>/maestro.log`, under the **same session folder name**. Nothing else is written there. | ✅ | `TDR` `install`, `getDebugOutputPath` |
 | 1.4 | Flow folder contents seen: `manifest.json`, `commands.json`, `logs/maestro.log`, `logs/device-logcat.txt`, and on failure `screenshots/` and `screen-hierarchy/`. Also possible (from source): `takeScreenshot/`, `startRecording/`, `assert-screenshot/`, `ai-analysis/`, and with `maestro test --analyze` (local CLI too) or on Maestro Cloud `screenshots/final.png` and `screen-recording.mp4`. | ✅ / 📄 | `BL` |
 | 1.5 | Flow folder name: see §8. | ✅ | — |
@@ -129,7 +129,7 @@ Real sample (failed step, trial run):
 | 3.3 | Every flow starts with `defineVariablesCommand` (seq 0) and `applyConfigurationCommand` (seq 1). They count in `sequenceNumber`, so the first YAML step is seq 2 / `step-003`. | ✅ | — |
 | 3.4 | `metadata`: `status`, `timestamp` (epoch ms, start), `duration` (ms), `error` `{message, debugMessage}`, `sequenceNumber`, `depth`, `evaluatedCommand`, `artifacts` `[{type, path}]`. Zero values (`sequenceNumber: 0`, `depth: 0`, `duration: 0`) are kept; null/empty `error` and `artifacts` are omitted. | ✅ | `FDO`, `TOW` |
 | 3.5 | Statuses seen: COMPLETED, FAILED, WARNED (a failed `optional: true` step, `repeat-loop`). Also possible: PENDING, RUNNING, SKIPPED. | ✅ / 📄 | CommandStatus.kt |
-| 3.6 | No flow-level status. Rule that matched the CI console in all 15 corpus flows: flow failed ⇔ some depth-0 step is FAILED. | ✅ | corpus run |
+| 3.6 | No flow-level status. Rule: flow failed ⇔ some depth-0 step is FAILED. It matched the console in run 47009559426 and the expected outcome of all 60 flow executions in the committed corpora. | ✅ | corpus runs |
 | 3.7 | Error messages seen: `Element not found: Text matching regex: <text>` (tapOn); `Assertion is false: "<text>" is not visible` (assertNotVisible); `Assertion is false: false is true` (assertTrue). A failed `assertVisible` is also `Assertion is false: …`, not "Element not found". | ✅ / 📄 last sentence | corpus run |
 
 ### 3a. Retries (passes-on-retry, all 3 sessions identical)
@@ -158,7 +158,7 @@ seq depth command                 status
 | # | Fact | Status | Source |
 |---|------|--------|--------|
 | 4.1 | In a normal run only FAILED and WARNED steps get a screenshot + hierarchy pair (same in 2.7.0). Flows with no FAILED/WARNED step have neither folder; a flow that passed on retry keeps the failed attempt's pair. | ✅ ⚠️ WARNED not in brief | `AG` |
-| 4.2 | With `maestro test --analyze` (local CLI) and on Maestro Cloud, every visible step and composite gets a pre-step screenshot, plus `screenshots/final.png` and a full-run `screen-recording.mp4`. The 2.7.0 changelog says "capture a screenshot before every step"; 2.7.0 may differ from 2.13.0 here (checked in CP1). | 📄 | `AG` `captureFullArtifacts`, `TC` line 622 |
+| 4.2 | With `maestro test --analyze` (local CLI) and on Maestro Cloud, every visible step and composite gets a pre-step screenshot, plus `screenshots/final.png` and a full-run `screen-recording.mp4`. The 2.7.0 changelog says "capture a screenshot before every step"; that is this mode. `--analyze` was not run; not covered. | 📄 | `AG` `captureFullArtifacts`, `TC` line 622 |
 | 4.3 | Stem `step-<NNN>[-<type>[-<arg>]]`, NNN = seq + 1, zero-padded to 3. Seen: `step-004-tapOnElement-This_element_does_not_exist`, `step-005-assertCondition-Network_&_internet`, `step-007-assertCondition` (no arg). Spaces and path separators become `_`; `&` is kept; `<>:"\|?*` and control characters are removed; the slug is cut at 40 characters. | ✅ / 📄 removals and cut | `SAN` |
 | 4.4 | Screenshot and hierarchy share the stem (`.png` / `.json`). The schema text's `step-<N>.json` is wrong; the code is right. | ✅ | `SAN`, `SCH` |
 | 4.5 | Hierarchy JSON: a tree with a top-level `children` key, 66 KB for one settings screen. | ✅ | — |
@@ -171,7 +171,7 @@ seq depth command                 status
 |---|------|--------|--------|
 | 5.1 | `logs/maestro.log` is per flow (~32 KB). | ✅ | `AG` |
 | 5.2 | **The local CLI writes device logs** (the "worker/cloud only" comments in `BL`/`SCH` are out of date). Android: `logs/device-logcat.txt`, DEVICE_LOG, `metadata.source = "emulator"`. | ✅ | `AD` |
-| 5.3 | Android logcat is device-wide (all processes), cleared at flow start and dumped at flow end (`logcat -v time -d`). Size seen: 0.14–3.5 MB per flow; about 22 MB for 15 flows. Lines have no year. | ✅ | `AD` |
+| 5.3 | Android logcat is device-wide (all processes), cleared at flow start and dumped at flow end (`logcat -v time -d`). Size seen: 0.14–4.9 MB per flow (60 flows in the committed corpora, 92 MB before trimming). Lines have no year. | ✅ | `AD` |
 | 5.4 | `source = "emulator"` is hard-coded for every Android device, physical ones included. | 📄 ⚠️ | `AD` |
 | 5.5 | iOS: `device-simulator.log` (`source = "simulator"`) and `device-xctest.log` (`source = "xctest"`). | 📄 | `ID`, `DAF` |
 | 5.6 | Crash and ANR: `logs/crash-report.txt` (CRASH_REPORT), `logs/anr-report.txt` (ANR_REPORT), with `metadata.message`. Not observed. | 📄 | `AG`, `DAF` |
@@ -188,7 +188,7 @@ seq depth command                 status
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 7.1 | **`commands.json` contains environment values in plain text.** The first `defineVariablesCommand` holds every `--env` value and every shell variable whose name starts with `MAESTRO_`. `evaluatedCommand` holds interpolated values (e.g. a typed password). In the corpus this was `MAESTRO_OUT`, `MAESTRO_VERSION`, `MAESTRO_ZIP_SHA256`, `MAESTRO_CLI_NO_ANALYTICS` and `MAESTRO_DISABLE_UPDATE_CHECK` from the workflow, plus Maestro's own `MAESTRO_FILENAME`, `MAESTRO_DEVICE_UDID`, `MAESTRO_SHARD_ID` and `MAESTRO_SHARD_INDEX`. No secrets. | ✅ ⚠️ | `ENVK` `withInjectedShellEnvVars` |
+| 7.1 | **`commands.json` contains environment values in plain text.** The first `defineVariablesCommand` holds every `--env` value and every shell variable whose name starts with `MAESTRO_`. `evaluatedCommand` holds interpolated values (e.g. typed text). The committed corpora hold the corpus job's values (`MAESTRO_OUT`, `MAESTRO_VERSION`, `MAESTRO_ZIP_SHA256`, two flags), Maestro's own (`MAESTRO_FILENAME`, `MAESTRO_DEVICE_UDID`, shard ids) and two planted fake secrets (`SECRET_MARKER`, `MAESTRO_PLANTED_TOKEN`, flow `secret-input`). No real secrets. | ✅ ⚠️ | `ENVK` `withInjectedShellEnvVars` |
 | 7.2 | Device logcat is device-wide, so on a real phone it holds other apps' logs. | ✅ (emulator) | `AD` |
 | 7.3 | The session `maestro.log` holds absolute paths of the flow files and of the output folder. | ✅ | — |
 
@@ -196,7 +196,7 @@ seq depth command                 status
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 8.1 | Flow name = config `name:` if set, else the file name without extension. Confirmed both ways: `settings-opens` (from `name:`), `no-name` (from the file name). | ✅ | `TSI`, TestRunner.kt |
+| 8.1 | Flow name = config `name:` if set, else the file name without extension. Confirmed both ways: `settings-opens` (from `name:`), `no-name` (from the file name). **The name is also recorded**: the top-level `applyConfigurationCommand.config.name` in `commands.json` holds it exactly (absent when the flow has no `name:`). | ✅ | `TSI`, TestRunner.kt, corpus |
 | 8.2 | The flow folder is that name, sanitized: `/` → `_`, `-shard-N` when sharded, `-2`, `-3`… on collision; names over 234 bytes (255 minus room for hash, shard and collision suffixes) are cut and get `-<8 hex chars>`. | ✅ `-2`; rest 📄 | `TDR` |
 | 8.3 | **`-2` depends on run order, not file order, and the order changes.** Run 47009559426: `settings-opens.yaml` → `settings-opens`, `duplicate-name.yaml` → `settings-opens-2`. Run 47014117495 (more files): the same under 2.7.0, but **the other way round under 2.13.0**, in all 3 sessions. | ✅ | corpus runs |
 | 8.4 | **`commands.json` carries `MAESTRO_FILENAME`** (the flow file's base name, no extension, no directory) in the `defineVariablesCommand` env. From source, Maestro sets it after user values, so it overrides them. It distinguished the two `settings-opens*` folders in every session. | ✅ / 📄 override; ⚠️ new | `ENVK` `withDefaultEnvVars` |
@@ -212,7 +212,7 @@ seq depth command                 status
 | 9.3 | Shard: `MAESTRO_SHARD_ID` / `MAESTRO_SHARD_INDEX` in the same env (always set; `1`/`0` when not sharded). | ✅ | `ENVK` |
 | 9.4 | App id: from `applyConfigurationCommand.config.appId` and `launchAppCommand.appId`. | ✅ | — |
 | 9.5 | Session `maestro.log` (log text): Maestro version, CI provider (`github`), host OS, architecture, Java, Xcode, and `DeviceInfo(platform=ANDROID, widthPixels=320, heightPixels=640, …)`. | ✅ | `TDR` |
-| 9.6 | **Device model and OS version appear nowhere in the output** (no `sdk_gphone` in any JSON, `maestro.log` or logcat file; no Android/API version in any JSON or `maestro.log`). | ✅ | — |
+| 9.6 | **Device model and OS version appear nowhere in Maestro's output** (no `sdk_gphone` in any Maestro-written JSON, `maestro.log` or logcat file; no Android/API version in any JSON or `maestro.log`). The committed corpora carry them only in the corpus job's own `run-meta.json`. | ✅ | — |
 | 9.7 | JUnit report (`--format junit`) has a suite `device` attribute. Not tested. | 📄 | JUnitTestSuiteReporter.kt |
 
 ## 10. Versions tested

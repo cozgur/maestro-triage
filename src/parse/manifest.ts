@@ -1,7 +1,6 @@
 // manifest.json: the documented contract of a Maestro flow bundle.
 // Versioning lives only in the $schema URL path (docs/facts.md §2.2).
-import { readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { statSync } from "node:fs";
 import { resolveInside } from "./paths.ts";
 
 export const SUPPORTED_MANIFEST_VERSIONS: readonly number[] = [1];
@@ -23,7 +22,10 @@ export const KNOWN_KINDS: ReadonlySet<string> = new Set([
   "AI_ANALYSIS",
 ]);
 
+/** The manifest names a schema version this tool does not read. A hard error. */
 export class UnsupportedManifestError extends Error {}
+/** The manifest is not readable as a v1 manifest. The session is incomplete, not an error. */
+export class MalformedManifestError extends Error {}
 
 export interface ManifestEntry {
   kind: string;
@@ -44,10 +46,19 @@ export interface Manifest {
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** Reads and checks <flowDir>/manifest.json. Throws UnsupportedManifestError for an unknown schema. */
-export function readManifest(flowDir: string, displayPath: string): Manifest {
-  const raw: unknown = JSON.parse(readFileSync(join(flowDir, "manifest.json"), "utf8"));
-  if (!isRecord(raw)) throw new UnsupportedManifestError(`${displayPath}/manifest.json is not a JSON object`);
+/**
+ * Reads and checks a manifest. `bytes` is the content of <flowDir>/manifest.json,
+ * already read through the path check. Throws UnsupportedManifestError for an
+ * unknown schema and MalformedManifestError for anything else unreadable.
+ */
+export function parseManifest(bytes: Buffer, flowDir: string, displayPath: string): Manifest {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(bytes.toString("utf8"));
+  } catch {
+    throw new MalformedManifestError(`${displayPath}/manifest.json is not valid JSON`);
+  }
+  if (!isRecord(raw)) throw new MalformedManifestError(`${displayPath}/manifest.json is not a JSON object`);
   const schema = raw["$schema"];
   const match = typeof schema === "string" ? SCHEMA_URL.exec(schema) : null;
   const version = match ? Number(match[1]) : NaN;
@@ -62,7 +73,7 @@ export function readManifest(flowDir: string, displayPath: string): Manifest {
   const notes: string[] = [];
   const entries: ManifestEntry[] = [];
   const list = raw["entries"] ?? [];
-  if (!Array.isArray(list)) throw new UnsupportedManifestError(`${displayPath}/manifest.json: "entries" is not an array`);
+  if (!Array.isArray(list)) throw new MalformedManifestError(`${displayPath}/manifest.json: "entries" is not an array`);
   for (const item of list) {
     if (!isRecord(item) || typeof item["kind"] !== "string" || typeof item["relativePath"] !== "string") {
       notes.push("manifest entry without kind or relativePath skipped");

@@ -30,6 +30,8 @@ export interface ParsedCommands {
   retries: RetryBlock[];
   /** Allowlisted env values, e.g. MAESTRO_FILENAME. */
   env: Record<string, string>;
+  /** The flow's `name:` from the top-level applyConfigurationCommand, scrubbed; null when the flow has none. */
+  configName: string | null;
 }
 
 function splitEntry(entry: Json, index: number): RawEntry {
@@ -69,13 +71,14 @@ function collectSecrets(entries: RawEntry[], scrubber: Scrubber, env: Record<str
   }
 }
 
-function describeSelector(sel: Json): string | null {
+/** Each part is scrubbed before it is quoted, so escaping cannot hide a secret. */
+function describeSelector(sel: Json, scrubber: Scrubber): string | null {
   if (!isRec(sel)) return null;
   const parts: string[] = [];
   const text = str(sel["textRegex"]);
   const id = str(sel["idRegex"]);
-  if (text !== null) parts.push(`text=${JSON.stringify(text)}`);
-  if (id !== null) parts.push(`id=${JSON.stringify(id)}`);
+  if (text !== null) parts.push(`text=${JSON.stringify(scrubber.scrub(text))}`);
+  if (id !== null) parts.push(`id=${JSON.stringify(scrubber.scrub(id))}`);
   const index = str(sel["index"]) ?? (num(sel["index"]) !== null ? String(sel["index"]) : null);
   if (index !== null) parts.push(`index=${index}`);
   const relations = ["below", "above", "leftOf", "rightOf", "childOf", "containsChild", "containsDescendants"].filter(
@@ -90,16 +93,22 @@ function stripQuery(link: string): string {
   return q >= 0 ? `${link.slice(0, q)}?[redacted]` : link;
 }
 
-/** A short, non-secret description of what the step acted on. */
-function targetOf(e: RawEntry): string | null {
-  const c = e.evaluated ?? e.command;
-  switch (e.key) {
+/**
+ * A short description of what the step acted on, every part scrubbed.
+ * `c` is the evaluated command (what ran) or the unevaluated one (the definition).
+ */
+function describeCommand(key: string, c: Rec, scrubber: Scrubber): string | null {
+  const plain = (v: Json): string | null => {
+    const t = str(v);
+    return t === null ? null : scrubber.scrub(t);
+  };
+  switch (key) {
     case "inputTextCommand":
       return REDACTED_INPUT;
     case "assertConditionCommand": {
       const cond = isRec(c["condition"]) ? c["condition"] : {};
-      if (cond["visible"] !== undefined) return `visible ${describeSelector(cond["visible"]) ?? "?"}`;
-      if (cond["notVisible"] !== undefined) return `notVisible ${describeSelector(cond["notVisible"]) ?? "?"}`;
+      if (cond["visible"] !== undefined) return `visible ${describeSelector(cond["visible"], scrubber) ?? "?"}`;
+      if (cond["notVisible"] !== undefined) return `notVisible ${describeSelector(cond["notVisible"], scrubber) ?? "?"}`;
       if (cond["scriptCondition"] !== undefined) return "scriptCondition";
       return null;
     }
@@ -107,20 +116,20 @@ function targetOf(e: RawEntry): string | null {
     case "stopAppCommand":
     case "killAppCommand":
     case "clearStateCommand":
-      return str(c["appId"]);
+      return plain(c["appId"]);
     case "openLinkCommand": {
-      const link = str(c["link"]);
+      const link = plain(c["link"]);
       return link === null ? null : stripQuery(link);
     }
     case "pressKeyCommand":
-      return str(c["code"]);
+      return plain(c["code"]);
     case "runFlowCommand":
-      return str(c["sourceDescription"]);
+      return plain(c["sourceDescription"]);
     case "retryCommand":
     case "repeatCommand":
       return null;
     default:
-      return describeSelector(c["selector"]);
+      return describeSelector(c["selector"], scrubber);
   }
 }
 
@@ -135,11 +144,17 @@ export function parseCommands(raw: Json, flowDir: string, root: string, scrubber
   const env: Record<string, string> = {};
   collectSecrets(entries, scrubber, env);
 
+  const config = entries.find((e) => e.key === "applyConfigurationCommand" && (num(e.metadata["depth"]) ?? 0) === 0);
+  const configRaw = config && isRec(config.command["config"]) ? str(config.command["config"]["name"]) : null;
+  const configName = configRaw === null ? null : scrubber.scrub(configRaw);
+
   const steps: Step[] = [];
   const lastAtDepth: number[] = [];
   for (const [i, e] of entries.entries()) {
     const m = e.metadata;
     const seq = num(m["sequenceNumber"]) ?? i;
+    const status = statusOf(m["status"]);
+    if (status === "UNKNOWN") throw new InvalidCommandsError(`entry ${i} has an unknown status ${JSON.stringify(m["status"] ?? null)}`);
     const depth = num(m["depth"]) ?? 0;
     const parentSeq = depth > 0 ? (lastAtDepth[depth - 1] ?? null) : null;
     lastAtDepth[depth] = seq;
@@ -159,7 +174,7 @@ export function parseCommands(raw: Json, flowDir: string, root: string, scrubber
       const kind = str(a["type"]) ?? "UNKNOWN";
       const path = str(a["path"]);
       if (path === null) continue;
-      if (scrubber.contains(path)) {
+      if (scrubber.pathMayContain(path)) {
         artifacts.push({ kind, path: null, dropped: "redacted" });
         continue;
       }
@@ -169,14 +184,14 @@ export function parseCommands(raw: Json, flowDir: string, root: string, scrubber
       else artifacts.push({ kind, path: toRootRelative(root, safe.abs) });
     }
 
-    const target = targetOf(e);
     steps.push({
       seq,
       depth,
       parentSeq,
       commandType: e.key.replace(/Command$/, ""),
-      target: target === null || target === REDACTED_INPUT ? target : scrubber.scrub(target),
-      status: statusOf(m["status"]),
+      target: describeCommand(e.key, e.evaluated ?? e.command, scrubber),
+      definitionTarget: describeCommand(e.key, e.command, scrubber),
+      status,
       startedAtMs: num(m["timestamp"]),
       durationMs: num(m["duration"]),
       error,
@@ -185,7 +200,7 @@ export function parseCommands(raw: Json, flowDir: string, root: string, scrubber
   }
 
   const retries = entries.flatMap((e, i) => (e.key === "retryCommand" ? [inferRetry(entries, steps, i)] : []));
-  return { steps, retries, env };
+  return { steps, retries, env, configName };
 }
 
 /**
@@ -193,17 +208,22 @@ export function parseCommands(raw: Json, flowDir: string, root: string, scrubber
  *
  * Maestro records no attempt number (docs/facts.md §3a). The retry command
  * lists its children; an attempt replays that list from the start until a
- * child fails. A child list is matched by deep-equal on the unevaluated
- * command. The block is "identifiable" only if every attempt is a prefix of
- * the declared list, every non-final attempt ends with a FAILED child, and
- * the attempt count fits maxRetries + 1.
+ * child fails. Children are matched to the declared list by deep-equal on the
+ * unevaluated command. A new attempt starts only right after a FAILED direct
+ * child, at the first declared child. The block is "identifiable" only if
+ * every attempt follows the declared list in order, every non-final attempt
+ * ends with a FAILED direct child, the final attempt either ends with a
+ * FAILED child or replays the whole list, and the attempt count fits
+ * maxRetries + 1. An attempt counts as failed only from its direct children's
+ * status, so a nested retry that recovered does not fail the outer attempt.
  */
 function inferRetry(entries: RawEntry[], steps: Step[], index: number): RetryBlock {
   const retry = entries[index]!;
   const step = steps[index]!;
   const declared = (Array.isArray(retry.command["commands"]) ? retry.command["commands"] : []) as Json[];
   const maxRaw = retry.evaluated?.["maxRetries"] ?? retry.command["maxRetries"];
-  const maxRetries = num(maxRaw) ?? (str(maxRaw) !== null && /^\d+$/.test(str(maxRaw)!) ? Number(maxRaw) : null);
+  const maxStr = str(maxRaw);
+  const maxRetries = num(maxRaw) ?? (maxStr !== null && /^\d+$/.test(maxStr) ? Number(maxStr) : null);
   const block = (identifiable: boolean, reason: string | null, attempts: RetryAttempt[]): RetryBlock => ({
     seq: step.seq,
     status: step.status,
@@ -215,40 +235,42 @@ function inferRetry(entries: RawEntry[], steps: Step[], index: number): RetryBlo
       identifiable &&
       step.status === "COMPLETED" &&
       attempts.length >= 2 &&
-      attempts.slice(0, -1).some((a) => a.failed) &&
+      attempts.slice(0, -1).every((a) => a.failed) &&
       !attempts[attempts.length - 1]!.failed,
+    inferred: true,
   });
   if (declared.length === 0) return block(false, "retry command lists no children", []);
 
-  // Direct children and, for "failed", every descendant until the next direct child.
-  const children: { i: number; failed: boolean }[] = [];
+  const children: number[] = [];
   for (let j = index + 1; j < steps.length && steps[j]!.depth > step.depth; j++) {
-    const s = steps[j]!;
-    if (s.depth === step.depth + 1) children.push({ i: j, failed: s.status === "FAILED" });
-    else if (s.status === "FAILED" && children.length > 0) children[children.length - 1]!.failed = true;
+    if (steps[j]!.depth === step.depth + 1) children.push(j);
   }
   if (children.length === 0) return block(false, "no executed children", []);
 
   const attempts: RetryAttempt[] = [];
   let pos = 0; // position in the declared list
-  for (const child of children) {
-    const raw = { [entries[child.i]!.key]: entries[child.i]!.command };
-    const startsOver = pos > 0 && isDeepStrictEqual(raw, declared[0]);
-    if (pos === 0 || startsOver) {
-      const prev = attempts[attempts.length - 1];
-      if (prev && !prev.failed) return block(false, "an attempt restarted without a failed step", []);
-      attempts.push({ number: attempts.length + 1, firstSeq: steps[child.i]!.seq, lastSeq: steps[child.i]!.seq, failed: false });
+  let prevFailed = false;
+  for (const ci of children) {
+    const raw = { [entries[ci]!.key]: entries[ci]!.command };
+    const child = steps[ci]!;
+    if (attempts.length === 0 || (prevFailed && isDeepStrictEqual(raw, declared[0]))) {
+      attempts.push({ number: attempts.length + 1, firstSeq: child.seq, lastSeq: child.seq, failed: false });
       pos = 0;
+    } else if (prevFailed) {
+      return block(false, "a failed child was not followed by a restart of the declared list", []);
     }
-    if (!isDeepStrictEqual(raw, declared[pos])) return block(false, "executed children do not follow the declared list", []);
+    if (pos >= declared.length || !isDeepStrictEqual(raw, declared[pos])) {
+      return block(false, "executed children do not follow the declared list", []);
+    }
     const current = attempts[attempts.length - 1]!;
-    current.lastSeq = steps[child.i]!.seq;
-    current.failed ||= child.failed;
+    current.lastSeq = child.seq;
+    current.failed ||= child.status === "FAILED";
+    prevFailed = child.status === "FAILED";
     pos++;
   }
-  for (const a of attempts.slice(0, -1)) {
-    const last = steps.find((s) => s.seq === a.lastSeq);
-    if (!a.failed || last?.status !== "FAILED") return block(false, "a non-final attempt did not end with a failed step", []);
+  const last = attempts[attempts.length - 1]!;
+  if (!last.failed && pos !== declared.length) {
+    return block(false, "the last attempt did not replay the whole declared list", []);
   }
   if (maxRetries !== null && attempts.length > maxRetries + 1) {
     return block(false, `${attempts.length} attempts exceed maxRetries ${maxRetries}`, []);
