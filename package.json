@@ -1,13 +1,23 @@
 {
   "name": "maestro-triage",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.0.1",
   "description": "Find unstable flows, recurring failures and failing steps across Maestro test runs. A local-first CLI for Maestro.",
+  "keywords": [
+    "maestro",
+    "mobile testing",
+    "flaky tests",
+    "test reports",
+    "cli"
+  ],
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/cozgur/maestro-triage.git"
+  },
+  "homepage": "https://github.com/cozgur/maestro-triage#readme",
+  "bugs": {
+    "url": "https://github.com/cozgur/maestro-triage/issues"
   },
   "engines": {
     "node": ">=22"

@@ -8,7 +8,7 @@ import { run } from "../src/cli.ts";
 const ext = import.meta.url.endsWith(".ts") ? "ts" : "js";
 const cliPath = fileURLToPath(new URL(`../src/cli.${ext}`, import.meta.url));
 const ENV = { env: {}, home: "/nonexistent-home", isTTY: false };
-const VERSION = "0.0.0";
+const VERSION = "0.0.1";
 
 test("--version prints the package version", () => {
   assert.deepEqual(run(["--version"], ENV), { code: 0, stdout: `${VERSION}\n`, stderr: "" });

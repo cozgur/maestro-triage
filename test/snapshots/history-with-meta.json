@@ -67,362 +67,97 @@
   ],
   "flows": [
     {
-      "key": "[\"maestro-triage-history\",\"android\",\"always-fails\",\"always-fails\"]",
-      "flowName": "always-fails",
-      "fileName": "always-fails",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
-      "matchedBy": "name+file",
-      "health": "consistent",
-      "healthEvidence": "failed in all 8 runs",
-      "executions": [
-        {
-          "session": 1,
-          "folder": "2026-12-03_083554/always-fails",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "1db5c2dbc2",
-          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
-        },
-        {
-          "session": 2,
-          "folder": "2026-12-03_083826/always-fails",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "1db5c2dbc2",
-          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
-        },
-        {
-          "session": 3,
-          "folder": "2026-12-03_084037/always-fails",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "1db5c2dbc2",
-          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
-        },
-        {
-          "session": 4,
-          "folder": "2026-12-03_084206/always-fails",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "1db5c2dbc2",
-          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
-        },
-        {
-          "session": 5,
-          "folder": "2026-12-03_084405/always-fails",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "1db5c2dbc2",
-          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
-        },
-        {
-          "session": 6,
-          "folder": "2026-12-03_084605/always-fails",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "1db5c2dbc2",
-          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
-        },
-        {
-          "session": 7,
-          "folder": "2026-12-03_084801/always-fails",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "1db5c2dbc2",
-          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
-        },
-        {
-          "session": 8,
-          "folder": "2026-12-03_085015/always-fails",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "1db5c2dbc2",
-          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
-        }
-      ],
-      "passed": 0,
-      "failed": 8,
-      "recoveredOnRetry": 0,
-      "hotspots": [
-        {
-          "step": "tapOnElement:text=\"Seeded always missing\"#1",
-          "reached": 8,
-          "failed": 8,
-          "rate": 1
-        },
-        {
-          "step": "applyConfiguration:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "defineVariables:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "launchApp:com.android.settings#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        }
-      ],
-      "definitionChanges": []
-    },
-    {
-      "key": "[\"maestro-triage-history\",\"android\",\"build-break\",\"build-break\"]",
-      "flowName": "build-break",
-      "fileName": "build-break",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
-      "matchedBy": "name+file",
-      "health": "mixed-outcomes",
-      "healthEvidence": "the outcome follows the build: build-a passed 4/4, build-b failed 4/4",
-      "executions": [
-        {
-          "session": 1,
-          "folder": "2026-12-03_083554/build-break",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 2,
-          "folder": "2026-12-03_083826/build-break",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 3,
-          "folder": "2026-12-03_084037/build-break",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 4,
-          "folder": "2026-12-03_084206/build-break",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 5,
-          "folder": "2026-12-03_084405/build-break",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "8d9129b251",
-          "failingStep": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 6,
-          "folder": "2026-12-03_084605/build-break",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "8d9129b251",
-          "failingStep": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 7,
-          "folder": "2026-12-03_084801/build-break",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "8d9129b251",
-          "failingStep": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 8,
-          "folder": "2026-12-03_085015/build-break",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "8d9129b251",
-          "failingStep": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        }
-      ],
-      "passed": 4,
-      "failed": 4,
-      "recoveredOnRetry": 0,
-      "hotspots": [
-        {
-          "step": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
-          "reached": 8,
-          "failed": 4,
-          "rate": 0.5
-        },
-        {
-          "step": "applyConfiguration:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "defineVariables:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "launchApp:com.android.settings#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        }
-      ],
-      "definitionChanges": []
-    },
-    {
-      "key": "[\"maestro-triage-history\",\"android\",\"conditional-step\",\"conditional-step\"]",
-      "flowName": "conditional-step",
-      "fileName": "conditional-step",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
+      "id": "01bd56de08",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "stable-pass",
+        "fileName": "stable-pass"
+      },
       "matchedBy": "name+file",
       "health": "consistent",
       "healthEvidence": "passed in all 8 runs",
+      "changedWithBuild": null,
       "executions": [
         {
           "session": 1,
-          "folder": "2026-12-03_083554/conditional-step",
+          "folder": "2026-12-03_083554/stable-pass",
           "outcome": "passed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 2,
-          "folder": "2026-12-03_083826/conditional-step",
+          "folder": "2026-12-03_083826/stable-pass",
           "outcome": "passed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 3,
-          "folder": "2026-12-03_084037/conditional-step",
+          "folder": "2026-12-03_084037/stable-pass",
           "outcome": "passed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 4,
-          "folder": "2026-12-03_084206/conditional-step",
+          "folder": "2026-12-03_084206/stable-pass",
           "outcome": "passed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 5,
-          "folder": "2026-12-03_084405/conditional-step",
+          "folder": "2026-12-03_084405/stable-pass",
           "outcome": "passed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 6,
-          "folder": "2026-12-03_084605/conditional-step",
+          "folder": "2026-12-03_084605/stable-pass",
           "outcome": "passed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 7,
-          "folder": "2026-12-03_084801/conditional-step",
+          "folder": "2026-12-03_084801/stable-pass",
           "outcome": "passed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 8,
-          "folder": "2026-12-03_085015/conditional-step",
+          "folder": "2026-12-03_085015/stable-pass",
           "outcome": "passed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         }
       ],
       "passed": 8,
@@ -431,37 +166,37 @@
       "hotspots": [
         {
           "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "assertCondition:visible text=\"Network & internet\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"Network & internet\"",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
           "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "runFlow:#1",
-          "reached": 2,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "runFlow:#1/assertCondition:visible text=\"Network & internet\"#1",
-          "reached": 2,
           "failed": 0,
           "rate": 0
         }
@@ -469,14 +204,329 @@
       "definitionChanges": []
     },
     {
-      "key": "[\"maestro-triage-history\",\"android\",\"grows-a-step\",\"grows-a-step\"]",
-      "flowName": "grows-a-step",
-      "fileName": "grows-a-step",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
+      "id": "24a4efc750",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "recovers-on-retry",
+        "fileName": "recovers-on-retry"
+      },
+      "matchedBy": "name+file",
+      "health": "consistent",
+      "healthEvidence": "passed in all 8 runs",
+      "changedWithBuild": null,
+      "executions": [
+        {
+          "session": 1,
+          "folder": "2026-12-03_083554/recovers-on-retry",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 2,
+          "folder": "2026-12-03_083826/recovers-on-retry",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 3,
+          "folder": "2026-12-03_084037/recovers-on-retry",
+          "outcome": "passed",
+          "recoveredOnRetry": true,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 4,
+          "folder": "2026-12-03_084206/recovers-on-retry",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 5,
+          "folder": "2026-12-03_084405/recovers-on-retry",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 6,
+          "folder": "2026-12-03_084605/recovers-on-retry",
+          "outcome": "passed",
+          "recoveredOnRetry": true,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 7,
+          "folder": "2026-12-03_084801/recovers-on-retry",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 8,
+          "folder": "2026-12-03_085015/recovers-on-retry",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        }
+      ],
+      "passed": 8,
+      "failed": 0,
+      "recoveredOnRetry": 2,
+      "hotspots": [
+        {
+          "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "evalScript:${output.attempts = 0}#1",
+          "commandType": "evalScript",
+          "definitionTarget": "${output.attempts = 0}",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "retry:#1",
+          "commandType": "retry",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "retry:#1/assertCondition:scriptCondition ${output.attempts >= (['3','6'].includes(SESSION) ? 2 : 1)}#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "scriptCondition ${output.attempts >= (['3','6'].includes(SESSION) ? 2 : 1)}",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "retry:#1/assertCondition:visible text=\"Network & internet\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"Network & internet\"",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "retry:#1/evalScript:${output.attempts = output.attempts + 1}#1",
+          "commandType": "evalScript",
+          "definitionTarget": "${output.attempts = output.attempts + 1}",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        }
+      ],
+      "definitionChanges": []
+    },
+    {
+      "id": "357113a3ce",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "intermittent",
+        "fileName": "intermittent"
+      },
+      "matchedBy": "name+file",
+      "health": "flaky",
+      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in session 2, passed in sessions 1, 3, 4",
+      "changedWithBuild": null,
+      "executions": [
+        {
+          "session": 1,
+          "folder": "2026-12-03_083554/intermittent",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 2,
+          "folder": "2026-12-03_083826/intermittent",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "fb0f0aca15",
+          "failingStep": "assertCondition:visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 3,
+          "folder": "2026-12-03_084037/intermittent",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 4,
+          "folder": "2026-12-03_084206/intermittent",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 5,
+          "folder": "2026-12-03_084405/intermittent",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "fb0f0aca15",
+          "failingStep": "assertCondition:visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 6,
+          "folder": "2026-12-03_084605/intermittent",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 7,
+          "folder": "2026-12-03_084801/intermittent",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "fb0f0aca15",
+          "failingStep": "assertCondition:visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 8,
+          "folder": "2026-12-03_085015/intermittent",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        }
+      ],
+      "passed": 5,
+      "failed": 3,
+      "recoveredOnRetry": 0,
+      "hotspots": [
+        {
+          "step": "assertCondition:visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"",
+          "failedTargets": [
+            "visible text=\"Seeded intermittent\""
+          ],
+          "reached": 8,
+          "failed": 3,
+          "rate": 0.375
+        },
+        {
+          "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        }
+      ],
+      "definitionChanges": []
+    },
+    {
+      "id": "35f2f194db",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "grows-a-step",
+        "fileName": "grows-a-step"
+      },
       "matchedBy": "name+file",
       "health": "flaky",
       "healthEvidence": "both outcomes on build build-b (android, sdk_gphone64_x86_64, OS 14): failed in session 7, passed in sessions 5, 6, 8",
+      "changedWithBuild": null,
       "executions": [
         {
           "session": 1,
@@ -486,8 +536,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 2,
@@ -497,8 +546,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 3,
@@ -508,8 +556,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 4,
@@ -519,8 +566,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 5,
@@ -530,8 +576,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 6,
@@ -541,8 +586,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 7,
@@ -552,8 +596,7 @@
           "warnedSteps": 0,
           "signature": "9c1bcd6875",
           "failingStep": "assertCondition:visible text=\"${SESSION == '7' ? 'Seeded new step miss' : 'Notifications'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "failureClass": "assertion-failed"
         },
         {
           "session": 8,
@@ -563,8 +606,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         }
       ],
       "passed": 7,
@@ -573,30 +615,47 @@
       "hotspots": [
         {
           "step": "assertCondition:visible text=\"${SESSION == '7' ? 'Seeded new step miss' : 'Notifications'}\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"${SESSION == '7' ? 'Seeded new step miss' : 'Notifications'}\"",
+          "failedTargets": [
+            "visible text=\"Seeded new step miss\""
+          ],
           "reached": 4,
           "failed": 1,
           "rate": 0.25
         },
         {
           "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "assertCondition:visible text=\"Network & internet\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"Network & internet\"",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
@@ -614,554 +673,137 @@
       ]
     },
     {
-      "key": "[\"maestro-triage-history\",\"android\",\"hotspot\",\"hotspot\"]",
-      "flowName": "hotspot",
-      "fileName": "hotspot",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
-      "matchedBy": "name+file",
-      "health": "flaky",
-      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 2, 4, passed in sessions 1, 3",
-      "executions": [
-        {
-          "session": 1,
-          "folder": "2026-12-03_083554/hotspot",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 2,
-          "folder": "2026-12-03_083826/hotspot",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "2fe178e8f7",
-          "failingStep": "assertCondition:visible text=\"${['2','4'].includes(SESSION) ? 'Seeded hotspot A' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 3,
-          "folder": "2026-12-03_084037/hotspot",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 4,
-          "folder": "2026-12-03_084206/hotspot",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "2fe178e8f7",
-          "failingStep": "assertCondition:visible text=\"${['2','4'].includes(SESSION) ? 'Seeded hotspot A' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 5,
-          "folder": "2026-12-03_084405/hotspot",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 6,
-          "folder": "2026-12-03_084605/hotspot",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "2bdb91af45",
-          "failingStep": "assertCondition:visible text=\"${SESSION == '6' ? 'Seeded hotspot B' : 'Connected devices'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 7,
-          "folder": "2026-12-03_084801/hotspot",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 8,
-          "folder": "2026-12-03_085015/hotspot",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        }
-      ],
-      "passed": 5,
-      "failed": 3,
-      "recoveredOnRetry": 0,
-      "hotspots": [
-        {
-          "step": "assertCondition:visible text=\"${['2','4'].includes(SESSION) ? 'Seeded hotspot A' : 'Network & internet'}\"#1",
-          "reached": 8,
-          "failed": 2,
-          "rate": 0.25
-        },
-        {
-          "step": "assertCondition:visible text=\"${SESSION == '6' ? 'Seeded hotspot B' : 'Connected devices'}\"#1",
-          "reached": 6,
-          "failed": 1,
-          "rate": 0.16666666666666666
-        },
-        {
-          "step": "applyConfiguration:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "assertCondition:visible text=\"Apps\"#1",
-          "reached": 5,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "defineVariables:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "launchApp:com.android.settings#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        }
-      ],
-      "definitionChanges": []
-    },
-    {
-      "key": "[\"maestro-triage-history\",\"android\",\"intermittent\",\"intermittent\"]",
-      "flowName": "intermittent",
-      "fileName": "intermittent",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
-      "matchedBy": "name+file",
-      "health": "flaky",
-      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in session 2, passed in sessions 1, 3, 4",
-      "executions": [
-        {
-          "session": 1,
-          "folder": "2026-12-03_083554/intermittent",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 2,
-          "folder": "2026-12-03_083826/intermittent",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "fb0f0aca15",
-          "failingStep": "assertCondition:visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 3,
-          "folder": "2026-12-03_084037/intermittent",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 4,
-          "folder": "2026-12-03_084206/intermittent",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 5,
-          "folder": "2026-12-03_084405/intermittent",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "fb0f0aca15",
-          "failingStep": "assertCondition:visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 6,
-          "folder": "2026-12-03_084605/intermittent",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 7,
-          "folder": "2026-12-03_084801/intermittent",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "fb0f0aca15",
-          "failingStep": "assertCondition:visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        },
-        {
-          "session": 8,
-          "folder": "2026-12-03_085015/intermittent",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        }
-      ],
-      "passed": 5,
-      "failed": 3,
-      "recoveredOnRetry": 0,
-      "hotspots": [
-        {
-          "step": "assertCondition:visible text=\"${['2','5','7'].includes(SESSION) ? 'Seeded intermittent' : 'Network & internet'}\"#1",
-          "reached": 8,
-          "failed": 3,
-          "rate": 0.375
-        },
-        {
-          "step": "applyConfiguration:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "defineVariables:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "launchApp:com.android.settings#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        }
-      ],
-      "definitionChanges": []
-    },
-    {
-      "key": "[\"maestro-triage-history\",\"android\",\"new-failure\",\"new-failure\"]",
-      "flowName": "new-failure",
-      "fileName": "new-failure",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
-      "matchedBy": "name+file",
-      "health": "flaky",
-      "healthEvidence": "both outcomes on build build-b (android, sdk_gphone64_x86_64, OS 14): failed in session 8, passed in sessions 5, 6, 7",
-      "executions": [
-        {
-          "session": 1,
-          "folder": "2026-12-03_083554/new-failure",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 2,
-          "folder": "2026-12-03_083826/new-failure",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 3,
-          "folder": "2026-12-03_084037/new-failure",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 4,
-          "folder": "2026-12-03_084206/new-failure",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 5,
-          "folder": "2026-12-03_084405/new-failure",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 6,
-          "folder": "2026-12-03_084605/new-failure",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 7,
-          "folder": "2026-12-03_084801/new-failure",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 8,
-          "folder": "2026-12-03_085015/new-failure",
-          "outcome": "failed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": "7c9ed822e2",
-          "failingStep": "assertCondition:visible text=\"${SESSION == '8' ? 'Seeded new failure' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
-        }
-      ],
-      "passed": 7,
-      "failed": 1,
-      "recoveredOnRetry": 0,
-      "hotspots": [
-        {
-          "step": "assertCondition:visible text=\"${SESSION == '8' ? 'Seeded new failure' : 'Network & internet'}\"#1",
-          "reached": 8,
-          "failed": 1,
-          "rate": 0.125
-        },
-        {
-          "step": "applyConfiguration:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "defineVariables:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "launchApp:com.android.settings#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        }
-      ],
-      "definitionChanges": []
-    },
-    {
-      "key": "[\"maestro-triage-history\",\"android\",\"recovers-on-retry\",\"recovers-on-retry\"]",
-      "flowName": "recovers-on-retry",
-      "fileName": "recovers-on-retry",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
+      "id": "4d3e353d09",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "always-fails",
+        "fileName": "always-fails"
+      },
       "matchedBy": "name+file",
       "health": "consistent",
-      "healthEvidence": "passed in all 8 runs",
+      "healthEvidence": "failed in all 8 runs",
+      "changedWithBuild": null,
       "executions": [
         {
           "session": 1,
-          "folder": "2026-12-03_083554/recovers-on-retry",
-          "outcome": "passed",
+          "folder": "2026-12-03_083554/always-fails",
+          "outcome": "failed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "signature": "1db5c2dbc2",
+          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
+          "failureClass": "element-not-found"
         },
         {
           "session": 2,
-          "folder": "2026-12-03_083826/recovers-on-retry",
-          "outcome": "passed",
+          "folder": "2026-12-03_083826/always-fails",
+          "outcome": "failed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "signature": "1db5c2dbc2",
+          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
+          "failureClass": "element-not-found"
         },
         {
           "session": 3,
-          "folder": "2026-12-03_084037/recovers-on-retry",
-          "outcome": "passed",
-          "recoveredOnRetry": true,
+          "folder": "2026-12-03_084037/always-fails",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
           "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "signature": "1db5c2dbc2",
+          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
+          "failureClass": "element-not-found"
         },
         {
           "session": 4,
-          "folder": "2026-12-03_084206/recovers-on-retry",
-          "outcome": "passed",
+          "folder": "2026-12-03_084206/always-fails",
+          "outcome": "failed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "signature": "1db5c2dbc2",
+          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
+          "failureClass": "element-not-found"
         },
         {
           "session": 5,
-          "folder": "2026-12-03_084405/recovers-on-retry",
-          "outcome": "passed",
+          "folder": "2026-12-03_084405/always-fails",
+          "outcome": "failed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "signature": "1db5c2dbc2",
+          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
+          "failureClass": "element-not-found"
         },
         {
           "session": 6,
-          "folder": "2026-12-03_084605/recovers-on-retry",
-          "outcome": "passed",
-          "recoveredOnRetry": true,
+          "folder": "2026-12-03_084605/always-fails",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
           "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "signature": "1db5c2dbc2",
+          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
+          "failureClass": "element-not-found"
         },
         {
           "session": 7,
-          "folder": "2026-12-03_084801/recovers-on-retry",
-          "outcome": "passed",
+          "folder": "2026-12-03_084801/always-fails",
+          "outcome": "failed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "signature": "1db5c2dbc2",
+          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
+          "failureClass": "element-not-found"
         },
         {
           "session": 8,
-          "folder": "2026-12-03_085015/recovers-on-retry",
-          "outcome": "passed",
+          "folder": "2026-12-03_085015/always-fails",
+          "outcome": "failed",
           "recoveredOnRetry": false,
           "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "signature": "1db5c2dbc2",
+          "failingStep": "tapOnElement:text=\"Seeded always missing\"#1",
+          "failureClass": "element-not-found"
         }
       ],
-      "passed": 8,
-      "failed": 0,
-      "recoveredOnRetry": 2,
+      "passed": 0,
+      "failed": 8,
+      "recoveredOnRetry": 0,
       "hotspots": [
         {
+          "step": "tapOnElement:text=\"Seeded always missing\"#1",
+          "commandType": "tapOnElement",
+          "definitionTarget": "text=\"Seeded always missing\"",
+          "failedTargets": [
+            "text=\"Seeded always missing\""
+          ],
+          "reached": 8,
+          "failed": 8,
+          "rate": 1
+        },
+        {
           "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "defineVariables:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "evalScript:${output.attempts = 0}#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "launchApp:com.android.settings#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "retry:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "retry:#1/assertCondition:scriptCondition ${output.attempts >= (['3','6'].includes(SESSION) ? 2 : 1)}#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "retry:#1/assertCondition:visible text=\"Network & internet\"#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "retry:#1/evalScript:${output.attempts = output.attempts + 1}#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
@@ -1170,14 +812,17 @@
       "definitionChanges": []
     },
     {
-      "key": "[\"maestro-triage-history\",\"android\",\"resurfacing\",\"resurfacing\"]",
-      "flowName": "resurfacing",
-      "fileName": "resurfacing",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
+      "id": "a27450941b",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "resurfacing",
+        "fileName": "resurfacing"
+      },
       "matchedBy": "name+file",
       "health": "flaky",
       "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 1, 2, passed in sessions 3, 4",
+      "changedWithBuild": null,
       "executions": [
         {
           "session": 1,
@@ -1187,8 +832,7 @@
           "warnedSteps": 0,
           "signature": "840b8461ea",
           "failingStep": "tapOnElement:text=\"${['1','2','8'].includes(SESSION) ? 'Seeded resurfacing element' : 'Network & internet'}\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
+          "failureClass": "element-not-found"
         },
         {
           "session": 2,
@@ -1198,8 +842,7 @@
           "warnedSteps": 0,
           "signature": "840b8461ea",
           "failingStep": "tapOnElement:text=\"${['1','2','8'].includes(SESSION) ? 'Seeded resurfacing element' : 'Network & internet'}\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
+          "failureClass": "element-not-found"
         },
         {
           "session": 3,
@@ -1209,8 +852,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 4,
@@ -1220,8 +862,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 5,
@@ -1231,8 +872,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 6,
@@ -1242,8 +882,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 7,
@@ -1253,8 +892,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 8,
@@ -1264,8 +902,7 @@
           "warnedSteps": 0,
           "signature": "840b8461ea",
           "failingStep": "tapOnElement:text=\"${['1','2','8'].includes(SESSION) ? 'Seeded resurfacing element' : 'Network & internet'}\"#1",
-          "failureClass": "element-not-found",
-          "classEvidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
+          "failureClass": "element-not-found"
         }
       ],
       "passed": 5,
@@ -1274,24 +911,38 @@
       "hotspots": [
         {
           "step": "tapOnElement:text=\"${['1','2','8'].includes(SESSION) ? 'Seeded resurfacing element' : 'Network & internet'}\"#1",
+          "commandType": "tapOnElement",
+          "definitionTarget": "text=\"${['1','2','8'].includes(SESSION) ? 'Seeded resurfacing element' : 'Network & internet'}\"",
+          "failedTargets": [
+            "text=\"Seeded resurfacing element\""
+          ],
           "reached": 8,
           "failed": 3,
           "rate": 0.375
         },
         {
           "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
@@ -1300,144 +951,17 @@
       "definitionChanges": []
     },
     {
-      "key": "[\"maestro-triage-history\",\"android\",\"stable-pass\",\"stable-pass\"]",
-      "flowName": "stable-pass",
-      "fileName": "stable-pass",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
-      "matchedBy": "name+file",
-      "health": "consistent",
-      "healthEvidence": "passed in all 8 runs",
-      "executions": [
-        {
-          "session": 1,
-          "folder": "2026-12-03_083554/stable-pass",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 2,
-          "folder": "2026-12-03_083826/stable-pass",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 3,
-          "folder": "2026-12-03_084037/stable-pass",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 4,
-          "folder": "2026-12-03_084206/stable-pass",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 5,
-          "folder": "2026-12-03_084405/stable-pass",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 6,
-          "folder": "2026-12-03_084605/stable-pass",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 7,
-          "folder": "2026-12-03_084801/stable-pass",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        },
-        {
-          "session": 8,
-          "folder": "2026-12-03_085015/stable-pass",
-          "outcome": "passed",
-          "recoveredOnRetry": false,
-          "warnedSteps": 0,
-          "signature": null,
-          "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
-        }
-      ],
-      "passed": 8,
-      "failed": 0,
-      "recoveredOnRetry": 0,
-      "hotspots": [
-        {
-          "step": "applyConfiguration:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "assertCondition:visible text=\"Network & internet\"#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "defineVariables:#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        },
-        {
-          "step": "launchApp:com.android.settings#1",
-          "reached": 8,
-          "failed": 0,
-          "rate": 0
-        }
-      ],
-      "definitionChanges": []
-    },
-    {
-      "key": "[\"maestro-triage-history\",\"android\",\"with-hook\",\"with-hook\"]",
-      "flowName": "with-hook",
-      "fileName": "with-hook",
-      "platform": "android",
-      "suiteLabel": "maestro-triage-history",
+      "id": "ad015e5d72",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "with-hook",
+        "fileName": "with-hook"
+      },
       "matchedBy": "name+file",
       "health": "flaky",
       "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in session 4, passed in sessions 1, 2, 3",
+      "changedWithBuild": null,
       "executions": [
         {
           "session": 1,
@@ -1447,8 +971,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 2,
@@ -1458,8 +981,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 3,
@@ -1469,8 +991,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 4,
@@ -1480,8 +1001,7 @@
           "warnedSteps": 0,
           "signature": "c3d387c864",
           "failingStep": "assertCondition:visible text=\"${SESSION == '4' ? 'Seeded hook flow miss' : 'Network & internet'}\"#1",
-          "failureClass": "assertion-failed",
-          "classEvidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "failureClass": "assertion-failed"
         },
         {
           "session": 5,
@@ -1491,8 +1011,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 6,
@@ -1502,8 +1021,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 7,
@@ -1513,8 +1031,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         },
         {
           "session": 8,
@@ -1524,8 +1041,7 @@
           "warnedSteps": 0,
           "signature": null,
           "failingStep": null,
-          "failureClass": null,
-          "classEvidence": null
+          "failureClass": null
         }
       ],
       "passed": 7,
@@ -1534,31 +1050,643 @@
       "hotspots": [
         {
           "step": "assertCondition:visible text=\"${SESSION == '4' ? 'Seeded hook flow miss' : 'Network & internet'}\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"${SESSION == '4' ? 'Seeded hook flow miss' : 'Network & internet'}\"",
+          "failedTargets": [
+            "visible text=\"Seeded hook flow miss\""
+          ],
           "reached": 8,
           "failed": 1,
           "rate": 0.125
         },
         {
           "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "assertCondition:visible text=\"Network & internet\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"Network & internet\"",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
           "reached": 8,
           "failed": 0,
           "rate": 0
         },
         {
           "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
           "reached": 8,
+          "failed": 0,
+          "rate": 0
+        }
+      ],
+      "definitionChanges": []
+    },
+    {
+      "id": "cb19e5ae7b",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "new-failure",
+        "fileName": "new-failure"
+      },
+      "matchedBy": "name+file",
+      "health": "flaky",
+      "healthEvidence": "both outcomes on build build-b (android, sdk_gphone64_x86_64, OS 14): failed in session 8, passed in sessions 5, 6, 7",
+      "changedWithBuild": null,
+      "executions": [
+        {
+          "session": 1,
+          "folder": "2026-12-03_083554/new-failure",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 2,
+          "folder": "2026-12-03_083826/new-failure",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 3,
+          "folder": "2026-12-03_084037/new-failure",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 4,
+          "folder": "2026-12-03_084206/new-failure",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 5,
+          "folder": "2026-12-03_084405/new-failure",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 6,
+          "folder": "2026-12-03_084605/new-failure",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 7,
+          "folder": "2026-12-03_084801/new-failure",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 8,
+          "folder": "2026-12-03_085015/new-failure",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "7c9ed822e2",
+          "failingStep": "assertCondition:visible text=\"${SESSION == '8' ? 'Seeded new failure' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        }
+      ],
+      "passed": 7,
+      "failed": 1,
+      "recoveredOnRetry": 0,
+      "hotspots": [
+        {
+          "step": "assertCondition:visible text=\"${SESSION == '8' ? 'Seeded new failure' : 'Network & internet'}\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"${SESSION == '8' ? 'Seeded new failure' : 'Network & internet'}\"",
+          "failedTargets": [
+            "visible text=\"Seeded new failure\""
+          ],
+          "reached": 8,
+          "failed": 1,
+          "rate": 0.125
+        },
+        {
+          "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        }
+      ],
+      "definitionChanges": []
+    },
+    {
+      "id": "dce9de8a9e",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "hotspot",
+        "fileName": "hotspot"
+      },
+      "matchedBy": "name+file",
+      "health": "flaky",
+      "healthEvidence": "both outcomes on build build-a (android, sdk_gphone64_x86_64, OS 14): failed in sessions 2, 4, passed in sessions 1, 3",
+      "changedWithBuild": null,
+      "executions": [
+        {
+          "session": 1,
+          "folder": "2026-12-03_083554/hotspot",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 2,
+          "folder": "2026-12-03_083826/hotspot",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "2fe178e8f7",
+          "failingStep": "assertCondition:visible text=\"${['2','4'].includes(SESSION) ? 'Seeded hotspot A' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 3,
+          "folder": "2026-12-03_084037/hotspot",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 4,
+          "folder": "2026-12-03_084206/hotspot",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "2fe178e8f7",
+          "failingStep": "assertCondition:visible text=\"${['2','4'].includes(SESSION) ? 'Seeded hotspot A' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 5,
+          "folder": "2026-12-03_084405/hotspot",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 6,
+          "folder": "2026-12-03_084605/hotspot",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "2bdb91af45",
+          "failingStep": "assertCondition:visible text=\"${SESSION == '6' ? 'Seeded hotspot B' : 'Connected devices'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 7,
+          "folder": "2026-12-03_084801/hotspot",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 8,
+          "folder": "2026-12-03_085015/hotspot",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        }
+      ],
+      "passed": 5,
+      "failed": 3,
+      "recoveredOnRetry": 0,
+      "hotspots": [
+        {
+          "step": "assertCondition:visible text=\"${['2','4'].includes(SESSION) ? 'Seeded hotspot A' : 'Network & internet'}\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"${['2','4'].includes(SESSION) ? 'Seeded hotspot A' : 'Network & internet'}\"",
+          "failedTargets": [
+            "visible text=\"Seeded hotspot A\""
+          ],
+          "reached": 8,
+          "failed": 2,
+          "rate": 0.25
+        },
+        {
+          "step": "assertCondition:visible text=\"${SESSION == '6' ? 'Seeded hotspot B' : 'Connected devices'}\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"${SESSION == '6' ? 'Seeded hotspot B' : 'Connected devices'}\"",
+          "failedTargets": [
+            "visible text=\"Seeded hotspot B\""
+          ],
+          "reached": 6,
+          "failed": 1,
+          "rate": 0.16666666666666666
+        },
+        {
+          "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "assertCondition:visible text=\"Apps\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"Apps\"",
+          "failedTargets": [],
+          "reached": 5,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        }
+      ],
+      "definitionChanges": []
+    },
+    {
+      "id": "ea9fbeb0e7",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "build-break",
+        "fileName": "build-break"
+      },
+      "matchedBy": "name+file",
+      "health": "changed-with-build",
+      "healthEvidence": "failing since build build-b: build-a passed 4/4, build-b failed 4/4",
+      "changedWithBuild": {
+        "since": "build-b",
+        "outcome": "failed"
+      },
+      "executions": [
+        {
+          "session": 1,
+          "folder": "2026-12-03_083554/build-break",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 2,
+          "folder": "2026-12-03_083826/build-break",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 3,
+          "folder": "2026-12-03_084037/build-break",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 4,
+          "folder": "2026-12-03_084206/build-break",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 5,
+          "folder": "2026-12-03_084405/build-break",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "8d9129b251",
+          "failingStep": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 6,
+          "folder": "2026-12-03_084605/build-break",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "8d9129b251",
+          "failingStep": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 7,
+          "folder": "2026-12-03_084801/build-break",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "8d9129b251",
+          "failingStep": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        },
+        {
+          "session": 8,
+          "folder": "2026-12-03_085015/build-break",
+          "outcome": "failed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": "8d9129b251",
+          "failingStep": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
+          "failureClass": "assertion-failed"
+        }
+      ],
+      "passed": 4,
+      "failed": 4,
+      "recoveredOnRetry": 0,
+      "hotspots": [
+        {
+          "step": "assertCondition:visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}\"",
+          "failedTargets": [
+            "visible text=\"Seeded build regression\""
+          ],
+          "reached": 8,
+          "failed": 4,
+          "rate": 0.5
+        },
+        {
+          "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        }
+      ],
+      "definitionChanges": []
+    },
+    {
+      "id": "f2555c1671",
+      "identity": {
+        "suiteLabel": "maestro-triage-history",
+        "platform": "android",
+        "flowName": "conditional-step",
+        "fileName": "conditional-step"
+      },
+      "matchedBy": "name+file",
+      "health": "consistent",
+      "healthEvidence": "passed in all 8 runs",
+      "changedWithBuild": null,
+      "executions": [
+        {
+          "session": 1,
+          "folder": "2026-12-03_083554/conditional-step",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 2,
+          "folder": "2026-12-03_083826/conditional-step",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 3,
+          "folder": "2026-12-03_084037/conditional-step",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 4,
+          "folder": "2026-12-03_084206/conditional-step",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 5,
+          "folder": "2026-12-03_084405/conditional-step",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 6,
+          "folder": "2026-12-03_084605/conditional-step",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 7,
+          "folder": "2026-12-03_084801/conditional-step",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        },
+        {
+          "session": 8,
+          "folder": "2026-12-03_085015/conditional-step",
+          "outcome": "passed",
+          "recoveredOnRetry": false,
+          "warnedSteps": 0,
+          "signature": null,
+          "failingStep": null,
+          "failureClass": null
+        }
+      ],
+      "passed": 8,
+      "failed": 0,
+      "recoveredOnRetry": 0,
+      "hotspots": [
+        {
+          "step": "applyConfiguration:#1",
+          "commandType": "applyConfiguration",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "assertCondition:visible text=\"Network & internet\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"Network & internet\"",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "defineVariables:#1",
+          "commandType": "defineVariables",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "launchApp:com.android.settings#1",
+          "commandType": "launchApp",
+          "definitionTarget": "com.android.settings",
+          "failedTargets": [],
+          "reached": 8,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "runFlow:#1",
+          "commandType": "runFlow",
+          "definitionTarget": "",
+          "failedTargets": [],
+          "reached": 2,
+          "failed": 0,
+          "rate": 0
+        },
+        {
+          "step": "runFlow:#1/assertCondition:visible text=\"Network & internet\"#1",
+          "commandType": "assertCondition",
+          "definitionTarget": "visible text=\"Network & internet\"",
+          "failedTargets": [],
+          "reached": 2,
           "failed": 0,
           "rate": 0
         }
@@ -1575,14 +1703,13 @@
       "classes": [
         {
           "class": "element-not-found",
-          "count": 8,
-          "evidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
+          "count": 8
         }
       ],
       "count": 8,
       "shareOfFailures": 0.3333333333333333,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"always-fails\",\"always-fails\"]"
+        "4d3e353d09"
       ],
       "sessions": [
         1,
@@ -1666,14 +1793,13 @@
       "classes": [
         {
           "class": "assertion-failed",
-          "count": 4,
-          "evidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "count": 4
         }
       ],
       "count": 4,
       "shareOfFailures": 0.16666666666666666,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"build-break\",\"build-break\"]"
+        "ea9fbeb0e7"
       ],
       "sessions": [
         5,
@@ -1725,14 +1851,13 @@
       "classes": [
         {
           "class": "element-not-found",
-          "count": 3,
-          "evidence": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)"
+          "count": 3
         }
       ],
       "count": 3,
       "shareOfFailures": 0.125,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"resurfacing\",\"resurfacing\"]"
+        "a27450941b"
       ],
       "sessions": [
         1,
@@ -1776,14 +1901,13 @@
       "classes": [
         {
           "class": "assertion-failed",
-          "count": 3,
-          "evidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "count": 3
         }
       ],
       "count": 3,
       "shareOfFailures": 0.125,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"intermittent\",\"intermittent\"]"
+        "357113a3ce"
       ],
       "sessions": [
         2,
@@ -1827,14 +1951,13 @@
       "classes": [
         {
           "class": "assertion-failed",
-          "count": 2,
-          "evidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "count": 2
         }
       ],
       "count": 2,
       "shareOfFailures": 0.08333333333333333,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"hotspot\",\"hotspot\"]"
+        "dce9de8a9e"
       ],
       "sessions": [
         2,
@@ -1870,14 +1993,13 @@
       "classes": [
         {
           "class": "assertion-failed",
-          "count": 1,
-          "evidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "count": 1
         }
       ],
       "count": 1,
       "shareOfFailures": 0.041666666666666664,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"hotspot\",\"hotspot\"]"
+        "dce9de8a9e"
       ],
       "sessions": [
         6
@@ -1905,14 +2027,13 @@
       "classes": [
         {
           "class": "assertion-failed",
-          "count": 1,
-          "evidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "count": 1
         }
       ],
       "count": 1,
       "shareOfFailures": 0.041666666666666664,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"new-failure\",\"new-failure\"]"
+        "cb19e5ae7b"
       ],
       "sessions": [
         8
@@ -1940,14 +2061,13 @@
       "classes": [
         {
           "class": "assertion-failed",
-          "count": 1,
-          "evidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "count": 1
         }
       ],
       "count": 1,
       "shareOfFailures": 0.041666666666666664,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"grows-a-step\",\"grows-a-step\"]"
+        "35f2f194db"
       ],
       "sessions": [
         7
@@ -1975,14 +2095,13 @@
       "classes": [
         {
           "class": "assertion-failed",
-          "count": 1,
-          "evidence": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+          "count": 1
         }
       ],
       "count": 1,
       "shareOfFailures": 0.041666666666666664,
       "flows": [
-        "[\"maestro-triage-history\",\"android\",\"with-hook\",\"with-hook\"]"
+        "ad015e5d72"
       ],
       "sessions": [
         4
@@ -2004,6 +2123,10 @@
     }
   ],
   "warnings": [],
+  "classRules": {
+    "element-not-found": "message starts with \"Element not found: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L1538)",
+    "assertion-failed": "message starts with \"Assertion is false: \" (https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-orchestra/src/main/java/maestro/orchestra/Orchestra.kt#L572)"
+  },
   "ambiguous": [],
   "totals": {
     "executions": 88,

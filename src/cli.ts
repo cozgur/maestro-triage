@@ -35,20 +35,27 @@ With no folder, reads Maestro's default output folder
 A folder can hold session folders (like ~/.maestro/tests or a --test-output-dir)
 or be one session folder.
 
+With no folder it also writes maestro-triage-report.html to the current
+folder (--no-html skips it).
+
 Options:
   --html <file>       Write a self-contained HTML report
+  --no-html           Do not write the default HTML report (zero-argument run)
   --json <file>       Write JSON ("-" for stdout; the terminal summary is then skipped)
   --platform <name>   Only android or ios
   --label <name>      Suite label for sessions without run-meta.json (keeps apps apart)
   --no-screenshots    Leave screenshots out of the HTML report
   --no-logs           Leave log file references out of the reports
   --no-color          Plain terminal output (also when NO_COLOR is set)
+  --verbose           Inputs, evidence paths and every unstable flow in the terminal
   --version           Print the version
   --help              Print this help
 
 Exit codes: 0 analysed (failures found or not), 1 nothing readable or an
 unsupported input, 2 bad usage.
 `;
+
+export const DEFAULT_HTML = "maestro-triage-report.html";
 
 export interface RunResult {
   code: number;
@@ -65,7 +72,16 @@ export interface RunEnv {
 /** "~/…" for paths under the home folder, so reports do not carry the user's home path. */
 function display(path: string, home: string): string {
   const abs = resolve(path);
-  return abs === home || abs.startsWith(`${home}/`) ? `~${abs.slice(home.length)}` : path;
+  let realHome = home;
+  try {
+    realHome = realpathSync(home);
+  } catch {
+    // home may not exist (tests, containers)
+  }
+  for (const h of [home, realHome]) {
+    if (abs === h || abs.startsWith(`${h}/`)) return `~${abs.slice(h.length)}`;
+  }
+  return path;
 }
 
 export function defaultInput(env: RunEnv["env"], home: string): string {
@@ -87,6 +103,8 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
         "no-screenshots": { type: "boolean" },
         "no-logs": { type: "boolean" },
         "no-color": { type: "boolean" },
+        "no-html": { type: "boolean" },
+        verbose: { type: "boolean" },
         version: { type: "boolean" },
         help: { type: "boolean" },
       },
@@ -117,7 +135,7 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
   const filtered: LoadResult =
     platform === null ? loaded : { ...loaded, sessions: loaded.sessions.map((s) => ({ ...s, flows: s.flows.filter((f) => f.platform === platform) })).filter((s) => s.flows.length > 0) };
   const analysis: Analysis = analyze(filtered);
-  const view = buildView(filtered, analysis, { version: VERSION, inputs: shown, platformFilter: platform as Platform | null }, {
+  const view = buildView(filtered, analysis, { version: VERSION, inputs: shown, platformFilter: platform as Platform | null, defaultFolder: usedDefault }, {
     screenshots: !o["no-screenshots"],
     logs: !o["no-logs"],
   });
@@ -131,9 +149,12 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
       return resolve(i);
     }
   });
-  if (o.html) {
-    writeFileSync(o.html, renderHtml(view, roots));
-    stderr += `HTML report: ${o.html}\n`;
+  const htmlPath = o.html ?? (usedDefault && !o["no-html"] ? DEFAULT_HTML : null);
+  let htmlLine = "";
+  if (htmlPath !== null && analysis.sessions.length > 0) {
+    const existed = existsSync(htmlPath);
+    writeFileSync(htmlPath, renderHtml(view, roots));
+    htmlLine = `HTML report: ${display(resolve(htmlPath), runEnv.home)}${existed ? " (replaced the existing file)" : ""}\n`;
   }
   if (o.json) {
     // JSON carries paths only (no images, no log content), so --no-screenshots and --no-logs do not change it.
@@ -146,7 +167,9 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
   }
   if (o.json !== "-") {
     const colour = runEnv.isTTY && !o["no-color"] && !runEnv.env["NO_COLOR"];
-    stdout = renderTerminal(view, colour) + stdout;
+    stdout = renderTerminal(view, { colour, verbose: Boolean(o.verbose) }) + (htmlLine ? `\n${htmlLine}` : "") + stdout;
+  } else {
+    stderr = htmlLine + stderr;
   }
   const code = loaded.errors.length > 0 || (analysis.sessions.length === 0 && loaded.incomplete.length === 0) ? 1 : 0;
   return { code, stdout, stderr };

@@ -1,4 +1,4 @@
-# maestro-triage: brief (v1.7)
+# maestro-triage: brief (v1.8)
 
 v1 plus the CP0 decisions (name, repo, publishing), the v1.1 amendments and
 the v1.2 fact-driven corrections (flow identity, platform and device,
@@ -8,7 +8,8 @@ retry inference, robustness, compatibility) and the v1.5 decisions at
 the CP1 gate (trim size, secret threshold, no maestro.log parsing, WARNED
 category, CP3 secret test) and the v1.6 CP2 terms (recovered on retry,
 flaky flow, mixed outcomes kept apart) and the v1.7 CP2-gate decisions
-(windowed signature status with inactive, out-of-tree corpora).
+(windowed signature status with inactive, out-of-tree corpora) and the v1.8 CP3 gate decisions
+(analysed range, report design, changed with build, JSON ids, 0.0.1 preview).
 
 ## Goal
 An open-source, local-first CLI that reads Maestro test output folders from
@@ -122,8 +123,11 @@ If a fact fails, stop and report before building on it.
   an execution that passed after a retry block recovered (inferred);
   "flaky flow" is claimed only when a flow has both outcomes on the same
   build, same platform and same device configuration, where that metadata
-  exists; otherwise "mixed outcomes across N runs". Without run-meta.json
-  the tool reports "mixed outcomes", not "flaky". Build info comes from an optional run-meta.json that CI can
+  exists; "changed with build" when every run has a build id and the
+  outcome is consistent within each build but differs between builds
+  (named "failing since <build>"); otherwise "mixed outcomes across N
+  runs". Without run-meta.json the tool reports "mixed outcomes", not
+  "flaky". Build info comes from an optional run-meta.json that CI can
   drop into the session folder.
 - Failure signature = failing command type + normalized target + normalized
   error message. Signatures group failures across flows and runs.
@@ -145,6 +149,28 @@ If a fact fails, stop and report before building on it.
   signature.
 - Outputs: terminal summary, one self-contained HTML file, JSON;
   --format markdown for $GITHUB_STEP_SUMMARY (CP4).
+- Every output states the analysed range (first and last session, session
+  and run counts) and warns that older sessions may be gone when the input
+  is Maestro's default folder or the range spans 13 days or more (Maestro
+  deletes output folders older than 14 days on every run).
+- Terminal (CP3): about 30 lines by default: header with the analysed range,
+  the lead sentence, top 5 signatures at two lines each, only flows that did
+  not pass every run (the rest as one count line), top 5 hotspots, the path
+  of the HTML report. No zero-value items; evidence paths only with
+  --verbose. A zero-argument run writes maestro-triage-report.html to the
+  current folder and says when it replaces a file; --no-html skips it.
+- HTML (CP3): the lead sentence is the most prominent text; at most five
+  tiles without zero values; one compact row per signature (count, share
+  bar, command + target, class, short status, flows, per-session presence);
+  active signatures first, inactive ones after and muted; red marks
+  failures only; flow strips aligned by session in a fixed grid of the last
+  20 sessions with build boundaries, a glyph per state, all-pass flows
+  collapsed; hotspots show the resolved target (the expression as written in
+  the title); evidence as a grid of thumbnail cards; affiliation line in the
+  footer. No wrapped strips and no horizontal scroll at 1280 and 390 px.
+- JSON (CP3): flows have a short stable id and structured identity fields;
+  signatures reference flows by id; class rules appear once. The JSON shape
+  is unstable until 0.1.0.
 - Report layout (CP3), in this order: summary numbers; recurring failure
   signatures ranked by count, with flows affected and share of failures;
   flow stability strip (last N executions per flow: passed, failed, passed

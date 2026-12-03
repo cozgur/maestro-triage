@@ -1,78 +1,120 @@
-// Terminal summary. Plain text; colour only when asked (a TTY without NO_COLOR).
-import type { ReportView, StripCell } from "./view.ts";
+// Terminal summary: about 30 lines by default. Colour only when asked (a TTY
+// without NO_COLOR). Artifact-derived text never reaches the terminal raw.
+import type { ReportView, RunCell } from "./view.ts";
 
-const MAX_SIGNATURES = 10;
+const TOP_SIGNATURES = 5;
+const TOP_FLOWS = 6;
+const TOP_HOTSPOTS = 5;
 
 /** Artifact-derived text must not drive the terminal: control characters (ESC etc.) become "?". */
 export function safe(text: string): string {
   return text.replace(/[\u0000-\u001f\u007f-\u009f]/g, "?");
 }
 
-const MAX_FLOWS = 15;
+/** [1,2,3,5,7,8] → "1–3, 5, 7–8". */
+export function ranges(list: number[]): string {
+  const out: string[] = [];
+  for (let i = 0; i < list.length; i++) {
+    let j = i;
+    while (j + 1 < list.length && list[j + 1] === list[j]! + 1) j++;
+    out.push(j > i ? `${list[i]}–${list[j]}` : String(list[i]));
+    i = j;
+  }
+  return out.join(", ");
+}
 
-export function renderTerminal(v: ReportView, colour: boolean): string {
-  const c = (code: string, s: string): string => (colour ? `\u001b[${code}m${s}\u001b[0m` : s);
+export interface TerminalOptions {
+  colour: boolean;
+  verbose: boolean;
+}
+
+export function renderTerminal(v: ReportView, o: TerminalOptions): string {
+  const c = (code: string, s: string): string => (o.colour ? `\u001b[${code}m${s}\u001b[0m` : s);
   const bold = (s: string): string => c("1", s);
   const dim = (s: string): string => c("2", s);
   const red = (s: string): string => c("31", s);
   const green = (s: string): string => c("32", s);
   const yellow = (s: string): string => c("33", s);
-  const cell = (x: StripCell): string => (x === "failed" ? red("✗") : x === "recovered" ? yellow("↻") : green("✓"));
+  const glyph = (x: RunCell): string => (x === "failed" ? red("✗") : x === "recovered" ? yellow("↻") : x === "passed" ? green("✓") : " ");
+  const cut = (t: string, n: number): string => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
   const out: string[] = [];
-  const s = v.summary;
+  const r = v.range;
 
-  out.push(bold(`maestro-triage ${v.tool.version}`) + dim(`  ${v.inputs.map(safe).join(", ")}${v.platformFilter ? `  (platform: ${v.platformFilter})` : ""}`));
-  out.push("");
-  if (s.sessions === 0) {
+  const range = r.text ?? "";
+  out.push(
+    `${bold(`maestro-triage ${v.tool.version}`)}${range ? ` · ${range}` : ""} · ${r.sessions} sessions · ${r.runs} runs` +
+      (v.platforms.length > 0 ? ` · ${v.platforms.join(", ")}` : "") +
+      (v.platformFilter ? dim(` (only ${v.platformFilter})`) : ""),
+  );
+  if (o.verbose) out.push(dim(`input: ${v.inputs.map(safe).join(", ")}`));
+  if (r.sessions === 0) {
     out.push("No Maestro sessions with per-flow output (manifest.json) were found.");
     for (const n of v.notices) out.push(`  ${safe(n)}`);
     return out.join("\n") + "\n";
   }
+  if (v.lead) out.push(bold(v.lead));
   out.push(
-    `${bold(String(s.sessions))} sessions · ${bold(String(s.executions))} flow runs · ${green(`${s.passed} passed`)} · ${red(`${s.failed} failed`)}` +
-      ` · ${s.recoveredOnRetry} recovered on retry · ${s.warnedSteps} warned steps`,
+    [...v.tiles.filter((t) => t.label !== "flow runs").map((t) => (t.failure ? red(`${t.value} ${t.label}`) : `${t.value} ${t.label}`)), ...(v.minor ? [v.minor] : [])].join(" · "),
   );
-  out.push(`${s.flows} flows · ${s.flaky} flaky · ${s.mixedOutcomes} with mixed outcomes · ${s.signatures} failure signatures`);
-  if (s.topShareText) out.push(dim(s.topShareText + "."));
+  if (r.retentionWarning) out.push(yellow(r.retentionWarning));
 
   if (v.signatures.length > 0) {
-    out.push("", bold("Recurring failure signatures") + dim(" (a shared signature is not a shared root cause)"));
-    for (const sig of v.signatures.slice(0, MAX_SIGNATURES)) {
-      const classes = sig.classes.map((x) => (sig.classes.length > 1 ? `${x.class} ×${x.count}` : x.class)).join(", ");
-      out.push(`${String(sig.rank).padStart(2)}. ${red(`${sig.count}×`)} ${bold(`${safe(sig.command)} ${safe(sig.target)}`)}  ${dim(`${sig.sharePercent}% of failures`)}`);
-      out.push(`    ${safe(sig.message)}`);
-      out.push(dim(`    ${sig.countText} · ${classes} · ${sig.statusText}`));
-      out.push(dim(`    flows: ${sig.flows.map(safe).join(", ")} · sessions ${sig.sessions.join(", ")}`));
-      out.push(dim(`    evidence: ${safe(sig.evidence.flowFolder)} step ${sig.evidence.step}${sig.evidence.screenshot ? ` · ${safe(sig.evidence.screenshot)}` : ""}`));
+    out.push("", bold("Failure signatures") + dim(" (a shared signature is not a shared root cause)"));
+    for (const s of v.signatures.slice(0, TOP_SIGNATURES)) {
+      const head = `${String(s.rank).padStart(2)}  ${String(s.count).padStart(3)}×  ${`${s.sharePercent}%`.padStart(5)}  ${safe(s.command)} ${safe(s.target)}`;
+      out.push(s.active ? head : dim(head));
+      const classes = s.classes.map((x) => (s.classes.length > 1 ? `${x.class} ×${x.count}` : x.class)).join(", ");
+      const flows = s.flows.length === 1 ? safe(s.flows[0]!) : `${s.flows.length} flows`;
+      const second = [classes, s.status, flows, `sessions ${ranges(s.sessions)}`, ...(s.message ? [safe(s.message)] : [])].join(" · ");
+      out.push(dim(`                  ${cut(second, 100)}`));
+      if (o.verbose) {
+        const e = s.evidence;
+        out.push(dim(`                  evidence: ${safe(e.flowFolder)} step ${e.step}${e.screenshot ? ` · ${safe(e.screenshot)}` : ""}`));
+      }
     }
-    if (v.signatures.length > MAX_SIGNATURES) out.push(dim(`    … ${v.signatures.length - MAX_SIGNATURES} more in the HTML or JSON report`));
+    if (v.signatures.length > TOP_SIGNATURES) out.push(dim(`    + ${v.signatures.length - TOP_SIGNATURES} more in the HTML report`));
   }
 
-  out.push("", bold("Flow stability") + dim(` (last ${10} runs, oldest first: ✓ passed ✗ failed ↻ recovered on retry; matched by name and file name)`));
-  const width = Math.min(32, Math.max(...v.flows.map((f) => f.displayName.length)));
-  for (const f of v.flows.slice(0, MAX_FLOWS)) {
-    const label = f.health === "flaky" ? red("flaky flow") : f.health === "mixed-outcomes" ? yellow(f.healthText) : dim(f.healthText);
-    const platform = v.platforms.length > 1 ? dim(` [${f.platform}]`) : "";
-    out.push(`  ${f.strip.map((x) => cell(x.cell)).join("")}${" ".repeat(Math.max(0, 10 - f.strip.length))}  ${safe(f.displayName).padEnd(width)}${platform}  ${label}`);
-    if (f.health !== "consistent") out.push(dim(`  ${" ".repeat(10)}  ${safe(f.healthEvidence)}`));
-    if (f.recoveredText) out.push(dim(`  ${" ".repeat(10)}  ${f.recoveredText}`));
-    for (const ch of f.definitionChanges) out.push(dim(`  ${" ".repeat(10)}  ${ch}`));
+  const unstable = v.flows.filter((f) => !f.allPassed || f.recovered > 0);
+  const passing = v.flows.length - unstable.length;
+  if (unstable.length > 0) {
+    out.push("", bold("Flows") + dim(" (last 10 runs, oldest first: ✓ passed ✗ failed ↻ recovered on retry; matched by name and file name)"));
+    const shown = o.verbose ? unstable : unstable.slice(0, TOP_FLOWS);
+    const width = Math.min(28, Math.max(...shown.map((f) => f.displayName.length)));
+    for (const f of shown) {
+      const strip = f.recent.map(glyph).join("") + " ".repeat(Math.max(0, 10 - f.recent.length));
+      const label = f.health === "flaky" ? red(f.label) : f.health === "consistent" ? dim(f.label) : yellow(f.label);
+      const extra = [
+        v.platforms.length > 1 ? f.platform : null,
+        f.recovered > 0 ? `recovered on retry ${f.recovered}×` : null,
+        f.definitionChanges.length > 0 ? "definition changed" : null,
+      ].filter((x): x is string => x !== null);
+      out.push(`  ${strip}  ${cut(safe(f.displayName), 28).padEnd(width)}  ${label}${extra.length ? dim(` · ${extra.join(" · ")}`) : ""}`);
+      if (o.verbose) out.push(dim(`              ${safe(f.detail)}`));
+    }
+    const rest = [
+      shown.length < unstable.length ? `+ ${unstable.length - shown.length} more in the HTML report` : null,
+      passing > 0 ? `${passing} ${passing === 1 ? "flow" : "flows"} passed every run` : null,
+    ].filter((x): x is string => x !== null);
+    if (rest.length > 0) out.push(dim(`    ${rest.join(" · ")}`));
+  } else if (passing > 0) {
+    out.push("", dim(`All ${passing} flows passed every run.`));
   }
-  if (v.flows.length > MAX_FLOWS) out.push(dim(`  … ${v.flows.length - MAX_FLOWS} more flows in the HTML or JSON report`));
 
-  const hot = v.flows.flatMap((f) => f.hotspots.map((h) => ({ flow: f.displayName, ...h }))).sort((a, b) => b.ratePercent - a.ratePercent || b.failed - a.failed);
-  if (hot.length > 0) {
+  if (v.hotspots.length > 0) {
     out.push("", bold("Step hotspots") + dim(" (failed / runs that reached the step)"));
-    const cut = (t: string): string => (t.length > 90 ? `${t.slice(0, 89)}…` : t);
-    for (const h of hot.slice(0, 8)) out.push(`  ${String(h.ratePercent).padStart(5)}%  ${h.failed}/${h.reached}  ${safe(h.flow)}: ${cut(safe(h.step))}`);
+    for (const h of v.hotspots.slice(0, TOP_HOTSPOTS)) {
+      out.push(`  ${`${h.ratePercent}%`.padStart(6)}  ${`${h.failed}/${h.reached}`.padStart(5)}  ${cut(`${safe(h.flow)} · ${safe(h.command)} ${safe(h.target)}`, 90)}`);
+    }
   }
 
   if (v.ambiguous.length > 0) {
-    out.push("", yellow(`${v.ambiguous.length} flow runs have an ambiguous identity (same name and file name in one session); shown per session only, not aggregated.`));
+    out.push("", yellow(`${v.ambiguous.length} runs have an ambiguous identity (same name and file name in one session): shown in the HTML report per session only.`));
   }
   if (v.notices.length > 0) {
     out.push("", bold("Notes"));
-    for (const n of v.notices) out.push(`  ${safe(n)}`);
+    for (const n of v.notices.slice(0, o.verbose ? undefined : 3)) out.push(`  ${safe(n)}`);
+    if (!o.verbose && v.notices.length > 3) out.push(dim(`  + ${v.notices.length - 3} more (--verbose)`));
   }
   return out.join("\n") + "\n";
 }

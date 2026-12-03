@@ -2,7 +2,7 @@
 // characters, the zero-argument default path and the --no-* switches.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run } from "../src/cli.ts";
@@ -31,7 +31,8 @@ function outputs(roots: string[], extra: string[] = []): { terminal: string; htm
     const html = join(t.dir, "r.html");
     const json = join(t.dir, "r.json");
     const r = run([...roots, "--html", html, "--json", json, ...extra], { env: {}, home: "/nonexistent-home", isTTY: false });
-    return { terminal: r.stdout, html: readFileSync(html, "utf8"), json: readFileSync(json, "utf8"), code: r.code };
+    const read = (f: string): string => (existsSync(f) ? readFileSync(f, "utf8") : "");
+    return { terminal: r.stdout, html: read(html), json: read(json), code: r.code };
   } finally {
     t.done();
   }
@@ -88,26 +89,48 @@ test("HTML escapes artifact text, has no script and a strict CSP; the terminal g
   }
 });
 
-test("zero arguments read ~/.maestro/tests, or $XDG_STATE_HOME/maestro/tests when set", () => {
+test("zero arguments read ~/.maestro/tests (or $XDG_STATE_HOME/maestro/tests) and write the default HTML report", () => {
   const t = tmp();
+  const cwd = process.cwd();
   try {
     mkdirSync(join(t.dir, ".maestro"), { recursive: true });
     cpSync(fixture("corpus", "android-api34-maestro-2.13.0", "test-output-dir"), join(t.dir, ".maestro", "tests"), { recursive: true });
+    const work = join(t.dir, "work");
+    mkdirSync(work);
+    process.chdir(work);
     const r = run([], { env: {}, home: t.dir, isTTY: false });
     assert.equal(r.code, 0);
-    assert.match(r.stdout, /~\/\.maestro\/tests/);
-    assert.match(r.stdout, /3 sessions · 30 flow runs/);
+    assert.match(r.stdout, /3 sessions · 30 runs/);
+    assert.match(r.stdout, /Maestro deletes session folders older than 14 days/);
+    assert.match(r.stdout, /HTML report: ~\/work\/maestro-triage-report\.html\n/);
+    assert.ok(readFileSync(join(work, "maestro-triage-report.html"), "utf8").startsWith("<!DOCTYPE html>"));
     assert.ok(!r.stdout.includes(t.dir), "the home path is shown as ~");
+    const again = run([], { env: {}, home: t.dir, isTTY: false });
+    assert.match(again.stdout, /maestro-triage-report\.html \(replaced the existing file\)/);
+    rmSync(join(work, "maestro-triage-report.html"));
+    const none = run(["--no-html"], { env: {}, home: t.dir, isTTY: false });
+    assert.ok(!none.stdout.includes("HTML report"));
+    assert.throws(() => readFileSync(join(work, "maestro-triage-report.html")));
 
     const xdg = join(t.dir, "state");
     mkdirSync(join(xdg, "maestro"), { recursive: true });
     cpSync(fixture("corpus", "android-api34-maestro-2.7.0", "test-output-dir"), join(xdg, "maestro", "tests"), { recursive: true });
-    const x = run([], { env: { XDG_STATE_HOME: xdg }, home: t.dir, isTTY: false });
+    const x = run(["--no-html", "--verbose"], { env: { XDG_STATE_HOME: xdg }, home: t.dir, isTTY: false });
     assert.equal(x.code, 0);
-    assert.match(x.stdout, /~\/state\/maestro\/tests/);
+    assert.match(x.stdout, /input: ~\/state\/maestro\/tests/);
   } finally {
+    process.chdir(cwd);
     t.done();
   }
+});
+
+test("the default terminal output is short: no zero values, no evidence paths without --verbose", () => {
+  const dir = fixture("corpus", "android-api34-maestro-2.13.0", "test-output-dir");
+  const r = run([dir], { env: {}, home: "/nonexistent-home", isTTY: false });
+  assert.ok(r.stdout.split("\n").length <= 32, `${r.stdout.split("\n").length} lines`);
+  assert.ok(!/\b0 (flaky|failed|signatures|warned)/.test(r.stdout));
+  assert.ok(!r.stdout.includes("evidence:"));
+  assert.match(run([dir, "--verbose"], { env: {}, home: "/nonexistent-home", isTTY: false }).stdout, /evidence: /);
 });
 
 test("a default folder with only session logs points to --test-output-dir", () => {
@@ -130,15 +153,20 @@ test("--platform filters every view", () => {
   const dir = fixture("corpus", "android-api34-maestro-2.13.0", "test-output-dir");
   const ios = outputs([dir], ["--platform", "ios"]);
   assert.match(ios.terminal, /No Maestro sessions with per-flow output/);
+  assert.equal(ios.html, "", "no HTML without sessions");
   const android = JSON.parse(outputs([dir], ["--platform", "android"]).json) as { analysis: { totals: { executions: number } } };
   assert.equal(android.analysis.totals.executions, 30);
 });
 
 test("the report wording follows the brief", () => {
   const o = outputs([fixture("corpus", "android-api34-maestro-2.13.0", "test-output-dir")]);
-  assert.match(o.terminal, /3 failures share this signature/);
-  assert.match(o.terminal, /These 3 signatures account for 75% of failures/);
-  assert.match(o.terminal, /matched by name and file name/);
+  assert.match(o.html, /3 failures share this signature/);
+  for (const text of [o.terminal, o.html]) {
+    assert.match(text, /These 3 signatures account for 75% of failures/);
+    assert.match(text, /matched (across sessions )?by name and file name/);
+    assert.match(text, /Failure signatures/);
+    assert.ok(!text.includes("Recurring failure signatures"));
+  }
   for (const text of [o.terminal, o.html]) {
     assert.ok(!/regression|resolves|root cause of/i.test(text.replace(/not a shared root cause/g, "")));
   }

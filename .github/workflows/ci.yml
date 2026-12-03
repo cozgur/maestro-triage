@@ -65,8 +65,8 @@ jobs:
           start=$(date +%s)
           npm ci
           npm pack
-          HOME="$home" npm_config_cache="$RUNNER_TEMP/npm-cache" npx --yes ./maestro-triage-*.tgz | tee "$RUNNER_TEMP/out.txt"
+          HOME="$home" npm_config_cache="$RUNNER_TEMP/npm-cache" npx --yes ./maestro-triage-*.tgz --no-html | tee "$RUNNER_TEMP/out.txt"
           elapsed=$(( $(date +%s) - start ))
           echo "npx gate: ${elapsed} s (limit 60 s)" | tee -a "$GITHUB_STEP_SUMMARY"
-          grep -q "3 sessions · 30 flow runs" "$RUNNER_TEMP/out.txt"
+          grep -q "3 sessions · 30 runs" "$RUNNER_TEMP/out.txt"
           test "$elapsed" -lt 60

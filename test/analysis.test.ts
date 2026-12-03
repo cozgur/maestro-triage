@@ -11,19 +11,19 @@ const run = (...roots: string[]) => analyze(load(roots));
 
 test("failure classes need stated evidence; otherwise unknown", () => {
   const a = run(fixture("synthetic", "classes"));
-  const byFlow = Object.fromEntries(a.signatures.map((s) => [s.flows[0]!, s]));
+  const nameOf = new Map(a.flows.map((f) => [f.id, f.identity.flowName]));
   const cls = (name: string) => {
-    const key = Object.keys(byFlow).find((k) => JSON.parse(k)[2] === name)!;
-    const c = byFlow[key]!.classes;
-    assert.equal(c.length, 1);
-    return [c[0]!.class, c[0]!.evidence];
+    const sig = a.signatures.find((s) => nameOf.get(s.flows[0]!) === name)!;
+    assert.equal(sig.classes.length, 1);
+    const c = sig.classes[0]!.class;
+    return [c, a.classRules[c]];
   };
   assert.deepEqual(cls("crash"), ["app-crash", "the flow has a CRASH_REPORT artifact"]);
   assert.deepEqual(cls("anr"), ["anr", "the flow has an ANR_REPORT artifact"]);
   assert.equal(cls("timeout")[0], "timeout");
   assert.equal(cls("infra")[0], "driver-or-infrastructure");
   assert.deepEqual(cls("unknown"), ["unknown", "no rule matched the failing step's message or the flow's artifacts"]);
-  for (const s of a.signatures) for (const c of s.classes) assert.ok(c.evidence.length > 0);
+  for (const s of a.signatures) for (const c of s.classes) assert.ok((a.classRules[c.class] ?? "").length > 0);
 });
 
 test("a generated id in the message does not split a signature", () => {
@@ -38,7 +38,7 @@ test("a generated id in the message does not split a signature", () => {
 
 test("an identity that is ambiguous in one session is never aggregated, in any session", () => {
   const a = run(fixture("synthetic", "history-ambiguous"));
-  assert.ok(a.flows.every((f) => f.flowName !== "login"));
+  assert.ok(a.flows.every((f) => f.identity.flowName !== "login"));
   assert.deepEqual(
     a.ambiguous.map((x) => [x.session, x.folder.split("/").pop(), x.outcome]),
     [
@@ -49,8 +49,9 @@ test("an identity that is ambiguous in one session is never aggregated, in any s
     ],
   );
   // The failure of an ambiguous execution is not in any signature.
-  assert.ok(a.signatures.every((s) => s.flows.every((k) => JSON.parse(k)[2] !== "login")));
-  const home = a.flows.find((f) => f.flowName === "home")!;
+  assert.ok(a.ambiguous.every((x) => x.identity.flowName === "login" && x.id.length === 10));
+  assert.ok(a.signatures.every((s) => s.flows.every((id) => a.flows.some((f) => f.id === id && f.identity.flowName !== "login"))));
+  const home = a.flows.find((f) => f.identity.flowName === "home")!;
   assert.equal(home.health, "mixed-outcomes");
   assert.match(home.healthEvidence, /no build id \(run-meta\.json\), so flakiness cannot be claimed/);
   assert.equal(home.matchedBy, "name+file");
@@ -59,9 +60,9 @@ test("an identity that is ambiguous in one session is never aggregated, in any s
 test("WARNED steps are warnings, never failures or signatures", () => {
   const dir = fixture("corpus", "android-api34-maestro-2.13.0", "test-output-dir");
   const a = run(dir);
-  const repeat = a.flows.find((f) => f.flowName === "repeat-loop")!;
+  const repeat = a.flows.find((f) => f.identity.flowName === "repeat-loop")!;
   assert.equal(repeat.failed, 0);
-  assert.equal(a.warnings.filter((w) => w.flow === repeat.key).length, 6);
+  assert.equal(a.warnings.filter((w) => w.flow === repeat.id).length, 6);
   assert.ok(a.signatures.every((s) => !s.target.includes("Seeded optional miss")));
   assert.equal(a.totals.warnedSteps, 6);
   assert.equal(a.totals.failed, a.signatures.reduce((n, s) => n + s.count, 0));
@@ -69,19 +70,19 @@ test("WARNED steps are warnings, never failures or signatures", () => {
 
 test("an exhausted retry fails at its last attempt; the step identity folds attempts", () => {
   const a = run(join(fixture("corpus", "android-api34-maestro-2.13.0"), "test-output-dir"));
-  const f = a.flows.find((x) => x.flowName === "retry-exhausted")!;
+  const f = a.flows.find((x) => x.identity.flowName === "retry-exhausted")!;
   for (const e of f.executions) assert.equal(e.failingStep, 'retry:#1/assertCondition:visible text="Seeded retry miss"#1');
   // Each execution failed in 2 attempts; the folded step counts once per execution.
   const h = f.hotspots.find((x) => x.failed > 0)!;
   assert.deepEqual([h.reached, h.failed], [3, 3]);
   // A repeat runs its body twice per execution; reached still counts once per execution.
-  const repeat = a.flows.find((x) => x.flowName === "repeat-loop")!;
+  const repeat = a.flows.find((x) => x.identity.flowName === "repeat-loop")!;
   assert.ok(repeat.hotspots.every((x) => x.reached === 3));
 });
 
 test("recovered on retry is reported per execution, not as flaky", () => {
   const a = run(join(fixture("corpus", "android-api34-maestro-2.13.0"), "test-output-dir"));
-  const f = a.flows.find((x) => x.flowName === "passes-on-retry")!;
+  const f = a.flows.find((x) => x.identity.flowName === "passes-on-retry")!;
   assert.equal(f.health, "consistent");
   assert.equal(f.recoveredOnRetry, 3);
   assert.ok(f.executions.every((e) => e.recoveredOnRetry && e.outcome === "passed"));
@@ -106,7 +107,7 @@ test("failure classes are decided per execution; a signature can hold two classe
 
 test("different assertTrue scripts are different targets", () => {
   const a = run(join(fixture("corpus", "android-api34-maestro-2.13.0"), "test-output-dir"));
-  const f = a.flows.find((x) => x.flowName === "passes-on-retry")!;
+  const f = a.flows.find((x) => x.identity.flowName === "passes-on-retry")!;
   assert.ok(f.hotspots.some((h) => h.step.includes("assertCondition:scriptCondition ${output.attempts >= 2}")));
 });
 

@@ -19,7 +19,8 @@ Kept strictly apart:
 |------|-----------|------|
 | **recovered on retry** | one execution | The flow passed and a `retry` block recovered: an earlier attempt failed and the last attempt passed. Inferred from command order ([docs/model.md](model.md)); always labelled as inferred. |
 | **flaky flow** | a flow identity | Both outcomes within one comparable group: same `buildId`, same platform, same `deviceModel` and `osVersion` (run-meta.json). Requires a `buildId`. The evidence names the build and the sessions. |
-| **mixed outcomes** | a flow identity | Both outcomes, but no comparable group shows both: either some executions have no build info, or each build had a single outcome. |
+| **changed with build** | a flow identity | Every run has a build id, each comparable group has one outcome, and the outcome differs between builds. Named by the build since which the latest outcome holds ("failing since build-b"). |
+| **mixed outcomes** | a flow identity | Both outcomes, but some runs have no build id, so neither flaky nor changed-with-build can be claimed. |
 | **consistent** | a flow identity | One outcome in every execution. |
 
 A flow that recovered on retry is not flaky by that fact alone; the report

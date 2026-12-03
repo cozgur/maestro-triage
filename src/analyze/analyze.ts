@@ -5,6 +5,7 @@ import type { FlowExecution, LoadResult, Session } from "../model.ts";
 import { classify, type FailureClass } from "./classify.ts";
 import { normalize, normalizeTarget } from "./normalize.ts";
 import { definitionPrefix, failureLeaf, stepIdentities } from "./stepIds.ts";
+import type { Platform } from "../model.ts";
 import type {
   AmbiguousExecution,
   AnalysedSession,
@@ -13,6 +14,7 @@ import type {
   DefinitionChange,
   Evidence,
   FlowHealth,
+  FlowIdentityFields,
   Health,
   Hotspot,
   Signature,
@@ -59,13 +61,20 @@ function groupOf(e: Exec): string | null {
 
 const sessionsText = (list: number[]): string => `${list.length === 1 ? "session" : "sessions"} ${list.join(", ")}`;
 
-function health(execs: Exec[]): { health: Health; evidence: string } {
+interface HealthResult {
+  health: Health;
+  evidence: string;
+  changedWithBuild: { since: string; outcome: "passed" | "failed" } | null;
+}
+
+function health(execs: Exec[]): HealthResult {
   const passed = execs.filter((e) => e.flow.outcome === "passed");
   const failed = execs.filter((e) => e.flow.outcome === "failed");
   if (passed.length === 0 || failed.length === 0) {
     return {
       health: "consistent",
       evidence: `${failed.length === 0 ? "passed" : "failed"} in all ${execs.length} runs`,
+      changedWithBuild: null,
     };
   }
   const groups = new Map<string, Exec[]>();
@@ -81,6 +90,7 @@ function health(execs: Exec[]): { health: Health; evidence: string } {
       return {
         health: "flaky",
         evidence: `both outcomes on build ${build} (${platform}, ${model ?? "device model unknown"}, OS ${os ?? "unknown"}): failed in ${sessionsText(f)}, passed in ${sessionsText(p)}`,
+        changedWithBuild: null,
       };
     }
   }
@@ -89,24 +99,39 @@ function health(execs: Exec[]): { health: Health; evidence: string } {
     return {
       health: "mixed-outcomes",
       evidence: `${withoutBuild} of ${execs.length} runs have no build id (run-meta.json), so flakiness cannot be claimed`,
+      changedWithBuild: null,
     };
   }
-  const perBuild = [...groups.values()].map((list) => {
-    const m = list[0]!.run.runMeta!;
-    const outcome = list[0]!.flow.outcome;
-    return `${m.buildId} ${outcome} ${list.length}/${list.length}`;
-  });
-  return { health: "mixed-outcomes", evidence: `the outcome follows the build: ${perBuild.join(", ")}` };
+  // Every run has a build id and each comparable group has one outcome: the outcome changed with the build.
+  // Builds in order of their first run; "since" is the first build of the final stretch with the latest outcome.
+  const builds: { build: string; outcome: "passed" | "failed"; runs: number }[] = [];
+  for (const e of execs) {
+    const id = e.run.runMeta!.buildId!;
+    const last = builds.find((b) => b.build === id);
+    if (last) last.runs++;
+    else builds.push({ build: id, outcome: e.flow.outcome, runs: 1 });
+  }
+  const latest = builds[builds.length - 1]!.outcome;
+  let since = builds.length - 1;
+  while (since > 0 && builds[since - 1]!.outcome === latest) since--;
+  const word = latest === "failed" ? "failing" : "passing";
+  return {
+    health: "changed-with-build",
+    evidence: `${word} since build ${builds[since]!.build}: ${builds.map((b) => `${b.build} ${b.outcome} ${b.runs}/${b.runs}`).join(", ")}`,
+    changedWithBuild: { since: builds[since]!.build, outcome: latest },
+  };
 }
 
 function hotspots(execs: Exec[]): Hotspot[] {
   const reached = new Map<string, number>();
   const failed = new Map<string, number>();
+  const info = new Map<string, { commandType: string; definitionTarget: string; failedTargets: string[] }>();
   for (const e of execs) {
     const seen = new Set<string>();
     for (const s of e.flow.steps) {
       if (s.status === "SKIPPED") continue;
       const id = e.ids.get(s.seq)!;
+      if (!info.has(id)) info.set(id, { commandType: s.commandType, definitionTarget: normalizeTarget(s.commandType, s.definitionTarget), failedTargets: [] });
       if (!seen.has(id)) {
         seen.add(id);
         reached.set(id, (reached.get(id) ?? 0) + 1);
@@ -116,10 +141,13 @@ function hotspots(execs: Exec[]): Hotspot[] {
     if (leaf) {
       const id = e.ids.get(leaf.seq)!;
       failed.set(id, (failed.get(id) ?? 0) + 1);
+      const t = normalizeTarget(leaf.commandType, leaf.target);
+      const targets = info.get(id)!.failedTargets;
+      if (!targets.includes(t)) targets.push(t);
     }
   }
   return [...reached.entries()]
-    .map(([step, r]) => ({ step, reached: r, failed: failed.get(step) ?? 0, rate: (failed.get(step) ?? 0) / r }))
+    .map(([step, r]) => ({ step, ...info.get(step)!, reached: r, failed: failed.get(step) ?? 0, rate: (failed.get(step) ?? 0) / r }))
     .sort((a, b) => b.rate - a.rate || b.failed - a.failed || (a.step < b.step ? -1 : 1));
 }
 
@@ -193,6 +221,14 @@ export function signatureStatus(
   return { status, absentBefore, absentSince };
 }
 
+function identityOf(e: Exec): { id: string; identity: FlowIdentityFields } {
+  const [suiteLabel, platform, flowName, fileName] = JSON.parse(e.flow.identity.key) as [string, Platform, string, string];
+  return {
+    id: shortId(e.flow.identity.key),
+    identity: { suiteLabel: suiteLabel || null, platform, flowName, fileName: fileName || null },
+  };
+}
+
 export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPTIONS): Analysis {
   const ordered = orderSessions(load.sessions);
   const sessions: AnalysedSession[] = ordered.map((s, i) => ({
@@ -210,14 +246,14 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
   const ambiguousKeys = new Set(all.filter((e) => e.flow.identity.ambiguous).map((e) => e.flow.identity.key));
   const ambiguous: AmbiguousExecution[] = all
     .filter((e) => ambiguousKeys.has(e.flow.identity.key))
-    .map((e) => ({ key: e.flow.identity.key, session: e.session, folder: e.flow.folder, outcome: e.flow.outcome }));
+    .map((e) => ({ ...identityOf(e), session: e.session, folder: e.flow.folder, outcome: e.flow.outcome }));
   const execs = all.filter((e) => !ambiguousKeys.has(e.flow.identity.key));
 
   const warnings: Warning[] = execs.flatMap((e) =>
     e.flow.steps
       .filter((s) => s.status === "WARNED")
       .map((s) => ({
-        flow: e.flow.identity.key,
+        flow: shortId(e.flow.identity.key),
         session: e.session,
         folder: e.flow.folder,
         seq: s.seq,
@@ -243,15 +279,18 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
     sigs.set(key, entry);
     sigOf.set(e, shortId(key));
   }
+  const classRules: Partial<Record<FailureClass, string>> = {};
   const signatures: Signature[] = [...sigs.entries()].map(([key, s]) => {
-    const flows = [...new Set(s.execs.map((e) => e.flow.identity.key))].sort();
+    const keys = [...new Set(s.execs.map((e) => e.flow.identity.key))];
+    const flows = keys.map(shortId).sort();
     const sessionsWith = [...new Set(s.execs.map((e) => e.session))].sort((a, b) => a - b);
-    const ranIn = [...new Set(execs.filter((e) => flows.includes(e.flow.identity.key)).map((e) => e.session))].sort((a, b) => a - b);
+    const ranIn = [...new Set(execs.filter((e) => keys.includes(e.flow.identity.key)).map((e) => e.session))].sort((a, b) => a - b);
     const { status, absentBefore, absentSince } = signatureStatus(sessionsWith, ranIn, options.statusWindowSessions);
-    const byClass = new Map<string, { class: FailureClass; count: number; evidence: string }>();
+    const byClass = new Map<string, { class: FailureClass; count: number }>();
     s.execs.forEach((e, i) => {
       const c = classify(e.flow, e.flow.steps.find((st) => st.seq === s.leafSeqs[i])!);
-      const entry = byClass.get(c.class) ?? { class: c.class, count: 0, evidence: c.evidence };
+      classRules[c.class] = c.evidence;
+      const entry = byClass.get(c.class) ?? { class: c.class, count: 0 };
       entry.count++;
       byClass.set(c.class, entry);
     });
@@ -287,18 +326,15 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
   // Flow health.
   const byKey = new Map<string, Exec[]>();
   for (const e of execs) byKey.set(e.flow.identity.key, [...(byKey.get(e.flow.identity.key) ?? []), e]);
-  const flows: FlowHealth[] = [...byKey.entries()].map(([key, list]) => {
+  const flows: FlowHealth[] = [...byKey.values()].map((list) => {
     const f = list[0]!.flow;
     const h = health(list);
     return {
-      key,
-      flowName: f.flowName,
-      fileName: f.fileName,
-      platform: f.platform,
-      suiteLabel: list[0]!.run.runMeta?.suiteLabel ?? null,
+      ...identityOf(list[0]!),
       matchedBy: f.identity.matchedBy,
       health: h.health,
       healthEvidence: h.evidence,
+      changedWithBuild: h.changedWithBuild,
       executions: list.map((e) => {
         const leaf = failureLeaf(e.flow);
         const c = leaf ? classify(e.flow, leaf) : null;
@@ -311,7 +347,6 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
           signature: sigOf.get(e) ?? null,
           failingStep: leaf ? e.ids.get(leaf.seq)! : null,
           failureClass: c?.class ?? null,
-          classEvidence: c?.evidence ?? null,
         };
       }),
       passed: list.filter((e) => e.flow.outcome === "passed").length,
@@ -321,13 +356,14 @@ export function analyze(load: LoadResult, options: AnalysisOptions = DEFAULT_OPT
       definitionChanges: definitionChanges(list),
     };
   });
-  flows.sort((a, b) => (a.key < b.key ? -1 : 1));
+  flows.sort((a, b) => (a.id < b.id ? -1 : 1));
 
   return {
     sessions,
     flows,
     signatures,
     warnings,
+    classRules,
     ambiguous,
     totals: {
       executions: execs.length,

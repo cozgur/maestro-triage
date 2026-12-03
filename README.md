@@ -10,8 +10,8 @@ recurring, and at which step they break, with links to the evidence.
 
 ## Status
 
-Early development, not yet published to npm. It works from a checkout (see
-Usage).
+**Early preview (0.0.1).** Expect rough edges; the JSON output shape is
+unstable until 0.1.0.
 
 What exists:
 
@@ -44,20 +44,24 @@ Android.
 
 ## Usage
 
-From a checkout (Node 22 or later):
+Node 22 or later:
 
 ```sh
-npm ci && npm run build
-node dist/src/cli.js                       # reads ~/.maestro/tests
-node dist/src/cli.js path/to/test-output-dir --html report.html --json report.json
+npx maestro-triage                          # reads ~/.maestro/tests, writes maestro-triage-report.html
+npx maestro-triage path/to/test-output-dir --html report.html --json report.json
 ```
 
 With no folder it reads Maestro's default output folder
-(`$XDG_STATE_HOME/maestro/tests` if set, else `~/.maestro/tests`). Maestro
+(`$XDG_STATE_HOME/maestro/tests` if set, else `~/.maestro/tests`) and writes
+`maestro-triage-report.html` to the current folder (it says so when it
+replaces an existing file; `--no-html` skips it). Maestro
 deletes folders older than 14 days there, so for history across weeks keep
 `--test-output-dir` output from CI. Options: `--platform android|ios`,
-`--label <suite>`, `--no-screenshots`, `--no-logs`, `--no-color`; see
-`--help`. Input folders are only read.
+`--label <suite>`, `--no-screenshots`, `--no-logs`, `--no-color`,
+`--verbose`; see `--help`. Input folders are only read.
+
+JSON (`--json <file>`) carries the full analysis. **Its shape is unstable
+until 0.1.0.**
 
 For better results, drop a [run-meta.json](docs/run-meta.md) into each session
 folder in CI (build id, device): without a build id the tool reports "mixed

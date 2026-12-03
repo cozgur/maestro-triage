@@ -1,19 +1,39 @@
-// Report view model shared by the terminal, HTML and JSON outputs. All
-// wording rules live here (docs/brief.md): "N failures share this signature",
+// Report view model shared by the terminal and HTML outputs. All wording
+// rules live here (docs/brief.md): "N failures share this signature",
 // "these signatures account for X% of failures", "matched by name and file
-// name", and the terms recovered on retry / flaky flow / mixed outcomes.
+// name", and the terms recovered on retry / flaky flow / changed with build /
+// mixed outcomes.
 import type { Analysis, FlowHealth, LoadResult, Platform, Signature } from "../index.ts";
 
-export const STRIP_LENGTH = 10;
+/** Sessions shown in the HTML grids (flow stability, signature presence). */
+export const GRID_SESSIONS = 20;
+/** Runs shown per flow in the terminal strip. */
+export const TERMINAL_STRIP = 10;
+/** Maestro deletes output folders older than this (docs/facts.md §6.3). */
+export const MAESTRO_RETENTION_DAYS = 14;
 
 export interface ReportOptions {
   screenshots: boolean;
   logs: boolean;
 }
 
-export type StripCell = "passed" | "failed" | "recovered";
+export type RunCell = "passed" | "failed" | "recovered" | "not-run";
+export type PresenceCell = "seen" | "absent" | "not-run";
+
+export interface GridSession {
+  index: number;
+  id: string;
+  label: string;
+  buildId: string | null;
+  /** A different build id than the previous session in the grid. */
+  buildBoundary: boolean;
+}
 
 export interface EvidenceView {
+  rank: number;
+  signatureId: string;
+  command: string;
+  target: string;
   /** Index of the input root the paths below are relative to. */
   root: number;
   session: string;
@@ -29,37 +49,60 @@ export interface SignatureView {
   rank: number;
   command: string;
   target: string;
-  message: string;
-  classes: { class: string; count: number; evidence: string }[];
+  /** Null when the message says nothing beyond command and target. */
+  message: string | null;
+  classes: { class: string; count: number }[];
   count: number;
   sharePercent: number;
   countText: string;
   status: Signature["status"];
-  statusText: string;
+  statusTitle: string;
+  active: boolean;
   flows: string[];
   platforms: Platform[];
   sessions: number[];
+  presence: PresenceCell[];
   evidence: EvidenceView;
 }
 
 export interface FlowView {
+  id: string;
   name: string;
   /** Name for display: adds the file name when another flow shares the name. */
   displayName: string;
   fileName: string | null;
   platform: Platform;
   suiteLabel: string | null;
-  matchedBy: string;
   health: FlowHealth["health"];
-  healthText: string;
-  healthEvidence: string;
+  allPassed: boolean;
+  /** Short label: "flaky", "failing since build-b", "mixed outcomes", "failed every run", "passed every run". */
+  label: string;
+  /** Why the label: the rule's evidence (full text). */
+  detail: string;
+  /** The same in a few words, for compact layouts; null when the label says it all. */
+  detailShort: string | null;
   runs: number;
   failed: number;
-  recoveredText: string | null;
-  strip: { session: number; cell: StripCell }[];
-  hotspots: { step: string; reached: number; failed: number; ratePercent: number }[];
+  recovered: number;
+  /** One cell per grid session. */
+  cells: RunCell[];
+  /** Last runs of this flow, oldest first (terminal). */
+  recent: Exclude<RunCell, "not-run">[];
   definitionChanges: string[];
   warnings: number;
+}
+
+export interface HotspotView {
+  flow: string;
+  platform: Platform;
+  command: string;
+  /** What the failing runs acted on (resolved), as in the signatures. */
+  target: string;
+  /** The step as written in the flow, for the title attribute. */
+  definition: string;
+  failed: number;
+  reached: number;
+  ratePercent: number;
 }
 
 export interface ReportView {
@@ -67,92 +110,147 @@ export interface ReportView {
   inputs: string[];
   platformFilter: Platform | null;
   platforms: Platform[];
-  summary: {
+  range: {
+    from: string | null;
+    to: string | null;
+    /** "2026-12-03 08:35 → 09:06" (same day) or "… → 2026-12-05 10:00"; null without sessions. */
+    text: string | null;
     sessions: number;
-    executions: number;
-    passed: number;
-    failed: number;
-    recoveredOnRetry: number;
-    warnedSteps: number;
-    flows: number;
-    flaky: number;
-    mixedOutcomes: number;
-    signatures: number;
-    topShareText: string | null;
+    runs: number;
+    /** Set when older sessions may have been deleted by Maestro. */
+    retentionWarning: string | null;
   };
+  lead: string | null;
+  tiles: { label: string; value: string; failure: boolean }[];
+  minor: string | null;
+  grid: GridSession[];
   signatures: SignatureView[];
   flows: FlowView[];
-  ambiguous: { key: string; session: number; folder: string; outcome: string }[];
+  hotspots: HotspotView[];
+  evidence: EvidenceView[];
+  ambiguous: { flow: string; session: number; folder: string; outcome: string }[];
   notices: string[];
   terms: { term: string; meaning: string }[];
 }
 
 const pct = (x: number): number => Math.round(x * 1000) / 10;
+const plural = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
 
-/** A step identity for display: occurrence #1 is implied. */
-export function stepLabel(id: string): string {
-  return id.replace(/#1(?=\/|$)/g, "");
-}
-
-const STATUS_TEXT: Record<Signature["status"], string> = {
-  new: "new: first seen within the last 3 sessions",
-  recurring: "recurring: seen before and within the last 3 sessions",
-  resurfaced: "resurfaced: back after at least 3 sessions without it",
-  inactive: "inactive: not seen in the last 3 sessions",
+export const STATUS_TITLE: Record<Signature["status"], string> = {
+  new: "first seen within the last 3 sessions in which its flows ran",
+  recurring: "seen in two or more sessions, last seen within the last 3",
+  resurfaced: "back within the last 3 sessions after at least 3 without it",
+  inactive: "not seen in the last 3 sessions in which its flows ran",
 };
 
 export const TERMS = [
-  { term: "recovered on retry", meaning: "the run passed after a retry block recovered; inferred from command order" },
-  { term: "flaky flow", meaning: "both outcomes on the same build, platform and device (needs run-meta.json)" },
-  { term: "mixed outcomes", meaning: "both outcomes, but no build info shows them on the same build" },
-  { term: "signature", meaning: "failing command + target + normalized message; a shared signature is not a shared root cause" },
+  { term: "signature", meaning: "failing command + target + normalized message. A shared signature is not a shared root cause." },
+  { term: "new / recurring / resurfaced / inactive", meaning: "signature status over the last 3 sessions in which its flows ran." },
+  { term: "recovered on retry", meaning: "the run passed after a retry block recovered; inferred from command order." },
+  { term: "flaky flow", meaning: "both outcomes on the same build, platform and device (needs run-meta.json)." },
+  { term: "changed with build", meaning: "one outcome within each build, a different one after a build change; named by the build since which it holds." },
+  { term: "mixed outcomes", meaning: "both outcomes, but runs without a build id, so nothing more can be said." },
+  { term: "matched by name and file name", meaning: "runs are grouped across sessions by flow name and file name, not by path." },
 ];
 
-function healthText(f: FlowHealth): string {
-  const n = f.executions.length;
-  if (f.health === "consistent") return f.failed === 0 ? `passed in all ${n} runs` : `failed in all ${n} runs`;
-  if (f.health === "flaky") return "flaky flow";
-  return `mixed outcomes across ${n} runs`;
+/** "2026-12-03T08:42:06" → "2026-12-03 08:42". */
+function short(local: string | null): string | null {
+  return local === null ? null : `${local.slice(0, 10)} ${local.slice(11, 16)}`;
+}
+
+function rangeText(from: string | null, to: string | null): string | null {
+  if (from === null || to === null) return null;
+  if (from === to) return from;
+  return `${from} → ${to.slice(0, 10) === from.slice(0, 10) ? to.slice(11) : to}`;
+}
+
+/** True when the message only restates command and target (Maestro's standard wording). */
+export function messageIsRedundant(target: string, message: string): boolean {
+  const values = [...target.matchAll(/(?:text|id)="((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`) as string);
+  if (values.length === 0) return false;
+  const standard = /^(Element not found: |Assertion is false: )/.test(message);
+  return standard && values.every((v) => message.includes(v));
+}
+
+function flowDetailShort(f: FlowHealth): string | null {
+  if (f.health === "flaky") {
+    const m = /^both outcomes on build (\S+) \([^)]*\): (.*)$/.exec(f.healthEvidence);
+    return m ? `on ${m[1]}: ${m[2]}` : null;
+  }
+  if (f.health === "changed-with-build") return f.healthEvidence.replace(/^\w+ since build \S+: /, "");
+  if (f.health === "mixed-outcomes") return "runs without a build id";
+  return null;
+}
+
+function flowLabel(f: FlowHealth): string {
+  if (f.health === "flaky") return "flaky";
+  if (f.health === "changed-with-build" && f.changedWithBuild) {
+    return `${f.changedWithBuild.outcome === "failed" ? "failing" : "passing"} since ${f.changedWithBuild.since}`;
+  }
+  if (f.health === "mixed-outcomes") return "mixed outcomes";
+  return f.failed === 0 ? "passed every run" : "failed every run";
 }
 
 export function buildView(
   load: LoadResult,
   analysis: Analysis,
-  meta: { version: string; inputs: string[]; platformFilter: Platform | null },
+  meta: { version: string; inputs: string[]; platformFilter: Platform | null; defaultFolder: boolean },
   options: ReportOptions,
 ): ReportView {
-  const sessionId = new Map(analysis.sessions.map((s) => [s.index, s.id]));
+  const sessionById = new Map(analysis.sessions.map((s) => [s.index, s]));
   const flowByFolder = new Map<string, LoadResult["sessions"][number]["flows"][number]>(
     load.sessions.flatMap((s) => s.flows.map((f) => [`${s.root}:${f.folder}`, f] as const)),
   );
-  const sessionRoot = new Map(analysis.sessions.map((s) => [s.index, s.root]));
-  const flowsByKey = new Map(analysis.flows.map((f) => [f.key, f]));
+  const flowsById = new Map(analysis.flows.map((f) => [f.id, f]));
 
-  const signatures: SignatureView[] = analysis.signatures.map((s, i) => {
+  // Grid: the last GRID_SESSIONS sessions, with build boundaries.
+  const gridSessions = analysis.sessions.slice(-GRID_SESSIONS);
+  const grid: GridSession[] = gridSessions.map((s, i) => ({
+    index: s.index,
+    id: s.id,
+    label: short(s.startedAtLocal) ?? s.id,
+    buildId: s.buildId,
+    buildBoundary: i > 0 && s.buildId !== null && gridSessions[i - 1]!.buildId !== null && s.buildId !== gridSessions[i - 1]!.buildId,
+  }));
+  const ranIn = (flowIds: string[]): Set<number> =>
+    new Set(analysis.flows.filter((f) => flowIds.includes(f.id)).flatMap((f) => f.executions.map((e) => e.session)));
+
+  const ordered = [...analysis.signatures].sort(
+    (a, b) => Number(a.status === "inactive") - Number(b.status === "inactive") || b.count - a.count || (a.id < b.id ? -1 : 1),
+  );
+  const signatures: SignatureView[] = ordered.map((s, i) => {
     const latest = s.evidence[s.evidence.length - 1]!;
-    const flow = flowByFolder.get(`${sessionRoot.get(latest.session)}:${latest.folder}`);
+    const root = sessionById.get(latest.session)?.root ?? 0;
+    const flow = flowByFolder.get(`${root}:${latest.folder}`);
     const logs = options.logs
       ? (flow?.artifacts ?? []).filter((a) => (a.kind === "MAESTRO_LOG" || a.kind === "DEVICE_LOG") && a.path !== null).map((a) => a.path!)
       : [];
-    const platforms = [...new Set(s.flows.map((k) => flowsByKey.get(k)?.platform ?? "unknown"))].sort() as Platform[];
+    const ran = ranIn(s.flows);
+    const rank = i + 1;
     return {
       id: s.id,
-      rank: i + 1,
+      rank,
       command: s.commandType,
       target: s.target,
-      message: s.message,
+      message: messageIsRedundant(s.target, s.message) ? null : s.message,
       classes: s.classes,
       count: s.count,
       sharePercent: pct(s.shareOfFailures),
       countText: s.count === 1 ? "1 failure has this signature" : `${s.count} failures share this signature`,
       status: s.status,
-      statusText: STATUS_TEXT[s.status],
-      flows: s.flows.map((k) => flowsByKey.get(k)?.flowName ?? k),
-      platforms,
+      statusTitle: STATUS_TITLE[s.status],
+      active: s.status !== "inactive",
+      flows: s.flows.map((id) => flowsById.get(id)?.identity.flowName ?? id),
+      platforms: [...new Set(s.flows.map((id) => flowsById.get(id)?.identity.platform ?? "unknown"))].sort() as Platform[],
       sessions: s.sessions,
+      presence: grid.map((g) => (s.sessions.includes(g.index) ? "seen" : ran.has(g.index) ? "absent" : "not-run")),
       evidence: {
-        root: sessionRoot.get(latest.session) ?? 0,
-        session: sessionId.get(latest.session) ?? String(latest.session),
+        rank,
+        signatureId: s.id,
+        command: s.commandType,
+        target: s.target,
+        root,
+        session: sessionById.get(latest.session)?.id ?? String(latest.session),
         flowFolder: latest.folder,
         step: latest.seq + 1,
         screenshot: options.screenshots ? latest.screenshot : null,
@@ -162,48 +260,101 @@ export function buildView(
     };
   });
 
-  const top = signatures.slice(0, 3);
-  const topShare = top.reduce((n, s) => n + s.sharePercent, 0);
+  const nameCount = new Map<string, number>();
+  for (const f of analysis.flows) nameCount.set(f.identity.flowName, (nameCount.get(f.identity.flowName) ?? 0) + 1);
   const flows: FlowView[] = analysis.flows.map((f) => {
-    const runs = f.executions.length;
-    const strip = f.executions.slice(-STRIP_LENGTH).map((e) => ({
-      session: e.session,
-      cell: (e.outcome === "failed" ? "failed" : e.recoveredOnRetry ? "recovered" : "passed") as StripCell,
-    }));
-    const shared = analysis.flows.filter((x) => x.flowName === f.flowName).length > 1;
+    const bySession = new Map(f.executions.map((e) => [e.session, e]));
+    const cell = (e: { outcome: string; recoveredOnRetry: boolean }): Exclude<RunCell, "not-run"> =>
+      e.outcome === "failed" ? "failed" : e.recoveredOnRetry ? "recovered" : "passed";
     return {
-      name: f.flowName,
-      displayName: shared && f.fileName ? `${f.flowName} (${f.fileName}.yaml)` : f.flowName,
-      fileName: f.fileName,
-      platform: f.platform,
-      suiteLabel: f.suiteLabel,
-      matchedBy: f.matchedBy === "name+file" ? "matched by name and file name" : "matched by name",
+      id: f.id,
+      name: f.identity.flowName,
+      displayName:
+        (nameCount.get(f.identity.flowName) ?? 0) > 1 && f.identity.fileName
+          ? `${f.identity.flowName} (${f.identity.fileName}.yaml)`
+          : f.identity.flowName,
+      fileName: f.identity.fileName,
+      platform: f.identity.platform,
+      suiteLabel: f.identity.suiteLabel,
       health: f.health,
-      healthText: healthText(f),
-      healthEvidence: f.healthEvidence,
-      runs,
+      allPassed: f.failed === 0,
+      label: flowLabel(f),
+      detail: f.healthEvidence,
+      detailShort: flowDetailShort(f),
+      runs: f.executions.length,
       failed: f.failed,
-      recoveredText: f.recoveredOnRetry > 0 ? `recovered on retry in ${f.recoveredOnRetry} of ${runs} runs (inferred)` : null,
-      strip,
-      hotspots: f.hotspots
-        .filter((h) => h.failed > 0)
-        .map((h) => ({ step: stepLabel(h.step), reached: h.reached, failed: h.failed, ratePercent: pct(h.rate) })),
+      recovered: f.recoveredOnRetry,
+      cells: grid.map((g) => {
+        const e = bySession.get(g.index);
+        return e ? cell(e) : "not-run";
+      }),
+      recent: f.executions.slice(-TERMINAL_STRIP).map(cell),
       definitionChanges: f.definitionChanges.map(
-        (c) =>
-          `definition changed at session ${c.session} (after ${c.previousSession}): ${c.added.length} step(s) added, ${c.removed.length} removed`,
+        (c) => `definition changed at session ${c.session}: ${plural(c.added.length, "step")} added, ${c.removed.length} removed`,
       ),
-      warnings: analysis.warnings.filter((w) => w.flow === f.key).length,
+      warnings: analysis.warnings.filter((w) => w.flow === f.id).length,
     };
   });
-  // Unstable first, then by failures.
-  const order = { flaky: 0, "mixed-outcomes": 1, consistent: 2 } as const;
+  const order: Record<FlowHealth["health"], number> = { flaky: 0, "changed-with-build": 1, "mixed-outcomes": 2, consistent: 3 };
   flows.sort(
-    (a, b) => order[a.health] - order[b.health] || b.failed - a.failed || (a.displayName < b.displayName ? -1 : a.displayName > b.displayName ? 1 : 0),
+    (a, b) =>
+      Number(a.allPassed) - Number(b.allPassed) ||
+      order[a.health] - order[b.health] ||
+      b.failed - a.failed ||
+      (a.displayName < b.displayName ? -1 : a.displayName > b.displayName ? 1 : 0),
   );
+
+  const hotspots: HotspotView[] = flows
+    .flatMap((fv) => {
+      const f = flowsById.get(fv.id)!;
+      return f.hotspots
+        .filter((h) => h.failed > 0)
+        .map((h) => ({
+          flow: fv.displayName,
+          platform: fv.platform,
+          command: h.commandType,
+          target: h.failedTargets.length > 0 ? h.failedTargets.join(" | ") : h.definitionTarget,
+          definition: h.definitionTarget,
+          failed: h.failed,
+          reached: h.reached,
+          ratePercent: pct(h.rate),
+        }));
+    })
+    .sort((a, b) => b.ratePercent - a.ratePercent || b.failed - a.failed || (a.flow < b.flow ? -1 : 1));
+
+  const t = analysis.totals;
+  const top = signatures.filter((s) => s.active).slice(0, 3);
+  const topShare = top.reduce((n, s) => n + s.sharePercent, 0);
+  const lead =
+    top.length === 0
+      ? t.executions > 0
+        ? `All ${plural(t.executions, "run")} passed.`
+        : null
+      : `${top.length === 1 ? "This signature accounts" : `These ${top.length} signatures account`} for ${pct(topShare / 100)}% of failures.`;
+  const flaky = analysis.flows.filter((f) => f.health === "flaky").length;
+  const tiles: ReportView["tiles"] = [
+    { label: "flow runs", value: String(t.executions), failure: false },
+    { label: "passed", value: t.executions === 0 ? "–" : `${pct(t.passed / t.executions)}%`, failure: false },
+    ...(t.failed > 0 ? [{ label: "failed", value: String(t.failed), failure: true }] : []),
+    ...(flaky > 0 ? [{ label: "flaky flows", value: String(flaky), failure: true }] : []),
+    ...(analysis.signatures.length > 0 ? [{ label: "signatures", value: String(analysis.signatures.length), failure: false }] : []),
+  ];
+  const minorParts = [
+    t.recoveredOnRetry > 0 ? `${plural(t.recoveredOnRetry, "run")} recovered on retry (inferred)` : null,
+    t.warnedSteps > 0 ? `${plural(t.warnedSteps, "warned step")} (optional steps that failed)` : null,
+  ].filter((x): x is string => x !== null);
+
+  const first = analysis.sessions[0]?.startedAtLocal ?? null;
+  const last = analysis.sessions[analysis.sessions.length - 1]?.startedAtLocal ?? null;
+  const spanDays = first && last ? (Date.parse(`${last}Z`) - Date.parse(`${first}Z`)) / 86_400_000 : 0;
+  const retentionWarning =
+    analysis.sessions.length > 0 && (meta.defaultFolder || spanDays >= MAESTRO_RETENTION_DAYS - 1)
+      ? `Maestro deletes session folders older than ${MAESTRO_RETENTION_DAYS} days from its output folder on every run, so older sessions may be gone.`
+      : null;
 
   const notices: string[] = [
     ...load.errors.map((e) => `error: ${e}`),
-    ...load.incomplete.map((i) => `incomplete session ${i.id} (not counted): ${i.reasons.length} problem(s)`),
+    ...load.incomplete.map((i) => `incomplete session ${i.id} (not counted): ${plural(i.reasons.length, "problem")}`),
     ...load.duplicates.map((d) => `duplicate session ${d.id} analysed once`),
     ...load.skipped.filter((s) => !s.reason.startsWith("session log only")).map((s) => `skipped ${s.folder}: ${s.reason}`),
   ];
@@ -216,26 +367,17 @@ export function buildView(
     tool: { name: "maestro-triage", version: meta.version },
     inputs: meta.inputs,
     platformFilter: meta.platformFilter,
-    platforms: [...new Set(analysis.flows.map((f) => f.platform))].sort() as Platform[],
-    summary: {
-      sessions: analysis.sessions.length,
-      executions: analysis.totals.executions,
-      passed: analysis.totals.passed,
-      failed: analysis.totals.failed,
-      recoveredOnRetry: analysis.totals.recoveredOnRetry,
-      warnedSteps: analysis.totals.warnedSteps,
-      flows: analysis.flows.length,
-      flaky: analysis.flows.filter((f) => f.health === "flaky").length,
-      mixedOutcomes: analysis.flows.filter((f) => f.health === "mixed-outcomes").length,
-      signatures: analysis.signatures.length,
-      topShareText:
-        top.length === 0
-          ? null
-          : `${top.length === 1 ? "This signature accounts" : `These ${top.length} signatures account`} for ${pct(topShare / 100)}% of failures`,
-    },
+    platforms: [...new Set(analysis.flows.map((f) => f.identity.platform))].sort() as Platform[],
+    range: { from: short(first), to: short(last), text: rangeText(short(first), short(last)), sessions: analysis.sessions.length, runs: t.executions, retentionWarning },
+    lead,
+    tiles,
+    minor: minorParts.length > 0 ? minorParts.join(" · ") : null,
+    grid,
     signatures,
     flows,
-    ambiguous: analysis.ambiguous,
+    hotspots,
+    evidence: signatures.map((s) => s.evidence),
+    ambiguous: analysis.ambiguous.map((a) => ({ flow: a.identity.flowName, session: a.session, folder: a.folder, outcome: a.outcome })),
     notices,
     terms: TERMS,
   };

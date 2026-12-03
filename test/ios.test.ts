@@ -37,11 +37,11 @@ test("the iOS corpus parses: platform from the simulator/xctest device logs, exp
 test("Android and iOS together: platform is part of identity, and --platform filters", () => {
   const android = fixture("corpus", "android-api34-maestro-2.13.0", "test-output-dir");
   const a = analyze(load([dir(), android]));
-  const wrongSelector = a.flows.filter((f) => f.fileName === "wrong-selector");
-  assert.deepEqual(wrongSelector.map((f) => f.platform).sort(), ["android", "ios"]);
+  const wrongSelector = a.flows.filter((f) => f.identity.fileName === "wrong-selector");
+  assert.deepEqual(wrongSelector.map((f) => f.identity.platform).sort(), ["android", "ios"]);
   const env = { env: {}, home: "/nonexistent-home", isTTY: false };
   const ios = run([dir(), android, "--platform", "ios", "--json", "-"], env);
-  const parsed = JSON.parse(ios.stdout) as { analysis: { totals: { executions: number }; flows: { platform: string }[] } };
+  const parsed = JSON.parse(ios.stdout) as { analysis: { totals: { executions: number }; flows: { identity: { platform: string } }[] } };
   assert.equal(parsed.analysis.totals.executions, 12);
-  assert.ok(parsed.analysis.flows.every((f) => f.platform === "ios"));
+  assert.ok(parsed.analysis.flows.every((f) => f.identity.platform === "ios"));
 });

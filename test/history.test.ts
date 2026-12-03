@@ -41,9 +41,9 @@ for (const variant of variants) {
   });
 }
 
-const flow = (a: Analysis, name: string) => a.flows.find((f) => f.flowName === name)!;
+const flow = (a: Analysis, name: string) => a.flows.find((f) => f.identity.flowName === name)!;
 const sig = (a: Analysis, name: string, target: string) =>
-  a.signatures.find((s) => s.target.includes(target) && s.flows.some((k) => JSON.parse(k)[2] === name))!;
+  a.signatures.find((s) => s.target.includes(target) && s.flows.some((id) => a.flows.find((f) => f.id === id)?.identity.flowName === name))!;
 
 test("flaky flow: both outcomes on the same build, with the build named as evidence", () => {
   const a = run("with-meta").analysis;
@@ -52,10 +52,11 @@ test("flaky flow: both outcomes on the same build, with the build named as evide
   assert.match(f.healthEvidence, /^both outcomes on build build-a \(android, sdk_gphone64_x86_64, OS 14\): failed in session 2, passed in sessions 1, 3, 4$/);
 });
 
-test("mixed outcomes: the outcome follows the build, so not flaky", () => {
+test("changed with build: one outcome per build, a different one after the change; named by the build", () => {
   const f = flow(run("with-meta").analysis, "build-break");
-  assert.equal(f.health, "mixed-outcomes");
-  assert.equal(f.healthEvidence, "the outcome follows the build: build-a passed 4/4, build-b failed 4/4");
+  assert.equal(f.health, "changed-with-build");
+  assert.deepEqual(f.changedWithBuild, { since: "build-b", outcome: "failed" });
+  assert.equal(f.healthEvidence, "failing since build build-b: build-a passed 4/4, build-b failed 4/4");
 });
 
 test("mixed outcomes: the same pattern without run-meta.json is never called flaky", () => {

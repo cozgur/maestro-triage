@@ -2,13 +2,14 @@
 //   recovered on retry - an execution passed after a retry block recovered (inferred)
 //   flaky flow         - both outcomes within one comparable group (same build,
 //                        platform and device configuration, from run-meta.json)
-//   mixed outcomes     - both outcomes, but no comparable group shows both
-//                        (no build info, or the outcome follows the build)
+//   changed with build - one outcome within each build, different between
+//                        builds (every run has a build id)
+//   mixed outcomes     - both outcomes, but no build info to tell more
 //   consistent         - one outcome in every execution
 import type { Platform } from "../model.ts";
 import type { FailureClass } from "./classify.ts";
 
-export type Health = "consistent" | "flaky" | "mixed-outcomes";
+export type Health = "consistent" | "flaky" | "changed-with-build" | "mixed-outcomes";
 export type SignatureStatus = "new" | "recurring" | "resurfaced" | "inactive";
 
 export interface AnalysedSession {
@@ -41,13 +42,18 @@ export interface ExecutionSummary {
   signature: string | null;
   /** Step identity of the failing step, when failed. */
   failingStep: string | null;
-  /** Failure class of this execution, when failed, with the rule that matched. */
+  /** Failure class of this execution, when failed; the rule is in Analysis.classRules. */
   failureClass: FailureClass | null;
-  classEvidence: string | null;
 }
 
 export interface Hotspot {
+  /** Step identity (stable across runs; built from the flow definition). */
   step: string;
+  commandType: string;
+  /** The step's target as written in the flow (may be a ${...} expression). */
+  definitionTarget: string;
+  /** Targets the failing executions actually acted on (evaluated), distinct, in order of first failure. */
+  failedTargets: string[];
   /** Executions in which the step ran (not SKIPPED). */
   reached: number;
   /** Executions that failed at this step. */
@@ -64,12 +70,19 @@ export interface DefinitionChange {
   removed: string[];
 }
 
-export interface FlowHealth {
-  key: string;
+export interface FlowIdentityFields {
+  suiteLabel: string | null;
+  platform: Platform;
   flowName: string;
   fileName: string | null;
-  platform: Platform;
-  suiteLabel: string | null;
+}
+
+export interface FlowHealth {
+  /** Short stable id of the identity (hash of the identity fields). */
+  id: string;
+  identity: FlowIdentityFields;
+  /** For "changed-with-build": the build since which the latest outcome holds, and that outcome. */
+  changedWithBuild: { since: string; outcome: "passed" | "failed" } | null;
   /** Always shown with aggregated results: identities are matched by name (and file name), not by path. */
   matchedBy: "name+file" | "name";
   health: Health;
@@ -94,10 +107,11 @@ export interface Signature {
    * Classes are decided per execution (a crash report belongs to one run), so
    * one signature can hold more than one class.
    */
-  classes: { class: FailureClass; count: number; evidence: string }[];
+  classes: { class: FailureClass; count: number }[];
   count: number;
   /** count / all failures in the analysed executions. */
   shareOfFailures: number;
+  /** Flow ids (FlowHealth.id). */
   flows: string[];
   /** Session indexes with this signature. */
   sessions: number[];
@@ -112,6 +126,7 @@ export interface Signature {
 }
 
 export interface Warning {
+  /** Flow id (FlowHealth.id). */
   flow: string;
   session: number;
   folder: string;
@@ -122,7 +137,8 @@ export interface Warning {
 }
 
 export interface AmbiguousExecution {
-  key: string;
+  id: string;
+  identity: FlowIdentityFields;
   session: number;
   folder: string;
   outcome: "passed" | "failed";
@@ -137,6 +153,8 @@ export interface Analysis {
   /** Not aggregated into history (docs/model.md, Identity). */
   ambiguous: AmbiguousExecution[];
   totals: { executions: number; passed: number; failed: number; recoveredOnRetry: number; warnedSteps: number };
+  /** The rule behind each failure class that occurs (docs/analysis.md). */
+  classRules: Partial<Record<FailureClass, string>>;
   options: AnalysisOptions;
 }
 

@@ -55,7 +55,7 @@ export function compare(gt: GroundTruth, variant: string, analysis: Analysis, lo
   };
   add("execution outcome", "sessions analysed", gt.sessions, analysis.sessions.length);
 
-  const flowByName = (name: string): FlowHealth | undefined => analysis.flows.find((f) => f.flowName === name);
+  const flowByName = (name: string): FlowHealth | undefined => analysis.flows.find((f) => f.identity.flowName === name);
   const sigById = new Map(analysis.signatures.map((s) => [s.id, s]));
 
   for (const [name, exp] of Object.entries(gt.flows)) {
