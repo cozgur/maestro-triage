@@ -26,10 +26,20 @@ LoadResult
 | Recovered on retry | Inferred. Claimed only for a retry block whose executed children replay its declared `commands` list attempt by attempt, where every non-final attempt ends with a FAILED step and the last attempt has none. A `repeat` loop is never a retry. | §3a |
 | Identity | `suiteLabel` (run-meta.json) + platform + flow name + `MAESTRO_FILENAME`. The flow name is the folder name; a `-N` suffix is removed only when the base name and all lower numbers exist in the same session. Two flows in one session with the same key are `ambiguous` and must never be aggregated into history. | §8 |
 | Platform | From existing, path-checked DEVICE_LOG entries (`emulator` → android, `simulator`/`xctest` → ios), else run-meta.json, else `unknown`. | §9.1 |
-| Secrets | Raw commands and env values are dropped. Only `MAESTRO_FILENAME` is kept from env. inputText is shown as `[redacted input]`. Other env values and typed text are replaced by `[redacted]` in every kept string; an artifact path that contains one is dropped. Values shorter than 4 characters and `true`/`false`/`null` are not treated as secrets. | §7 |
+| Secrets | Raw commands and env values are dropped. Only `MAESTRO_FILENAME` is kept from env. inputText is shown as `[redacted input]`. Other env values and typed text are replaced by `[redacted]` in every kept string; an artifact path that contains one is dropped. See the threshold and limit below. | §7 |
 | Incomplete | A flow without manifest.json, with unreadable or empty commands.json, or with a step still RUNNING/PENDING makes its session incomplete. | §2.6 |
 | Duplicates | Same session folder name and identical manifest.json and commands.json bytes in every flow. | — |
 | Size mismatch | Tolerated; noted on the flow. | — |
 
-Values from `maestro.log` (Maestro version, host, device id) are not read in
-CP1; when they are, they are display-only hints labelled "from log".
+`maestro.log` is never parsed in v1.
+
+## Secret scrubbing: threshold and limit
+
+- The env map from `defineVariablesCommand` is always dropped, whatever the
+  value length. Allowlisted keys (`MAESTRO_FILENAME`) are kept and never
+  scrubbed.
+- Values shorter than 4 characters and `true`/`false`/`null` are not
+  scrubbed from text, because doing so would corrupt unrelated text (a value
+  of `1` would remove every "1").
+- Only values that came from env or inputText can be scrubbed. A secret from
+  any other source, such as a literal in a flow file, cannot be detected.

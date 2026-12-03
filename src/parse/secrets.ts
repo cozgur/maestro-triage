@@ -7,6 +7,11 @@
 //   - All other env values, and every inputText value, are collected as
 //     secrets and scrubbed from any string that does reach the model.
 //   - inputText values are never shown (REDACTED_INPUT).
+// Threshold: values shorter than MIN_SECRET_LENGTH and true/false/null are not
+// scrubbed from text (the env map itself is always dropped). Allowlisted keys
+// are never scrubbed.
+// Limit: only values that came from env or inputText are known here; a secret
+// from any other source (e.g. a literal in a flow file) cannot be detected.
 
 export const ENV_ALLOWLIST: ReadonlySet<string> = new Set(["MAESTRO_FILENAME"]);
 export const REDACTED = "[redacted]";

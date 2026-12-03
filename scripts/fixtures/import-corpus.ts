@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 
-const KEEP_LINES = 200;
+const KEEP_LINES = 50;
 const NEWLINE = 0x0a;
 const [src, dest, description] = process.argv.slice(2);
 if (!src || !dest || !description) {

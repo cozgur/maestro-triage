@@ -1,10 +1,12 @@
-# maestro-triage: brief (v1.4)
+# maestro-triage: brief (v1.5)
 
 v1 plus the CP0 decisions (name, repo, publishing), the v1.1 amendments and
 the v1.2 fact-driven corrections (flow identity, platform and device,
 wording, tested versions) and the v1.3 CP0 decisions (identity with
 MAESTRO_FILENAME, corpus storage) and the v1.4 CP1 decisions (secrets,
-retry inference, robustness, compatibility).
+retry inference, robustness, compatibility) and the v1.5 decisions at
+the CP1 gate (trim size, secret threshold, no maestro.log parsing, WARNED
+category, CP3 secret test).
 
 ## Goal
 An open-source, local-first CLI that reads Maestro test output folders from
@@ -77,7 +79,11 @@ If a fact fails, stop and report before building on it.
   (MAESTRO_FILENAME) reach the model. inputText values are redacted by
   default (an explicit flag may show them later). All other env values and
   typed text are scrubbed from every kept string; an artifact path that
-  contains one is dropped. A test plants marker secrets in env and inputText
+  contains one is dropped. Threshold: values shorter than 4 characters and
+  true/false/null are not scrubbed from text (the env map itself is always
+  dropped, whatever the length); allowlisted keys are never scrubbed.
+  Limit: only values that came from env or inputText can be scrubbed;
+  secrets from other sources (e.g. hard-coded in a flow) cannot be detected. A test plants marker secrets in env and inputText
   and asserts they appear nowhere in the model or any output.
 - Retry (CP1): "recovered on retry" is inferred from command order and
   labelled as inferred. It is claimed only when the retry block splits into
@@ -104,8 +110,7 @@ If a fact fails, stop and report before building on it.
   device-log artifacts when present (logcat vs simulator/xctest logs), else
   from run-meta.json, else "unknown". Never guessed.
 - Device model and OS version come only from run-meta.json.
-- Values parsed from maestro.log (Maestro version, host, device id) are
-  display-only hints, labelled "from log". They never feed a verdict.
+- maestro.log is not parsed in v1 (no version, host or device hints).
 - run-meta.json (CP1): define its schema (commit, branch, build id, suite
   label, platform, device model, OS version) and include it in fixtures.
 - Every finding links to its evidence: flow, step, screenshot, log excerpt.
@@ -128,6 +133,9 @@ If a fact fails, stop and report before building on it.
   that step.
 - Failure classes: element not found, assertion failed, timeout, app crash,
   ANR, driver or infrastructure error, unknown.
+- WARNED steps (a failed `optional: true` step) are their own category:
+  reported separately, never counted as failures, never part of a failure
+  signature.
 - Outputs: terminal summary, one self-contained HTML file, JSON;
   --format markdown for $GITHUB_STEP_SUMMARY (CP4).
 - Report layout (CP3), in this order: summary numbers; recurring failure
@@ -144,7 +152,8 @@ If a fact fails, stop and report before building on it.
 
 ## Fixture corpus
 Committed under fixtures/corpus/ with device logs trimmed (head and tail
-kept, a marker line in between, every trimmed file listed in NOTES.md);
+kept: 200 lines each up to CP1, 50 lines each for corpora added later; a
+marker line in between, every trimmed file listed in NOTES.md);
 manifest.json and commands.json stay byte-exact. The full corpus is a
 compressed release asset with a SHA-256 checksum.
 Real Maestro output, generated in GitHub Actions on an Android emulator
@@ -168,7 +177,8 @@ iOS untested".
   step hotspots, classification. ground-truth.json labels the corpus; CI
   publishes expected vs actual as an accuracy table.
 - CP3: terminal summary, HTML report, JSON, zero-argument default path,
-  report safety, real iOS corpus. Gates: works via npx from a clean checkout
+  report safety, real iOS corpus. Gates: the secret-marker test passes
+  against the terminal, HTML and JSON outputs; works via npx from a clean checkout
   in under 60 seconds; analysing the fixture corpus scaled to 500 flow
   executions finishes in under 5 seconds after install, measured in CI.
   First npm publish.
