@@ -1,0 +1,7 @@
+# Version 2 of grows-a-step.yaml, used from session 5 on: one step added.
+appId: com.android.settings
+name: grows-a-step
+---
+- launchApp
+- assertVisible: "Network & internet"
+- assertVisible: "${SESSION == '7' ? 'Seeded new step miss' : 'Notifications'}"

@@ -1,0 +1,7 @@
+appId: com.android.settings
+name: hotspot
+---
+- launchApp
+- assertVisible: "${['2','4'].includes(SESSION) ? 'Seeded hotspot A' : 'Network & internet'}"
+- assertVisible: "${SESSION == '6' ? 'Seeded hotspot B' : 'Connected devices'}"
+- assertVisible: "Apps"

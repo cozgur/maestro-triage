@@ -1,0 +1,5 @@
+appId: com.android.settings
+name: new-failure
+---
+- launchApp
+- assertVisible: "${SESSION == '8' ? 'Seeded new failure' : 'Network & internet'}"

@@ -1,0 +1,78 @@
+# History corpus (CP2): 8 sessions with outcomes controlled by SESSION, so
+# every execution's result is known by design (ci/flows/history/ground-truth.json).
+# Two variants: with-meta (run-meta.json per session) and no-meta.
+name: history
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ci/flows/history/**
+      - scripts/ci/run-history.sh
+      - .github/workflows/history.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MAESTRO_CLI_NO_ANALYTICS: "1"
+  MAESTRO_DISABLE_UPDATE_CHECK: "true"
+  MAESTRO_VERSION: "2.13.0"
+  MAESTRO_ZIP_SHA256: "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff"
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [with-meta, no-meta]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Maestro (pinned, checksum verified)
+        run: |
+          curl --fail --location --silent --show-error \
+            -o "$RUNNER_TEMP/maestro.zip" \
+            "https://github.com/mobile-dev-inc/Maestro/releases/download/cli-${MAESTRO_VERSION}/maestro.zip"
+          echo "${MAESTRO_ZIP_SHA256}  $RUNNER_TEMP/maestro.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/maestro-dist"
+          mkdir -p "$HOME/.maestro"
+          cp -R "$RUNNER_TEMP/maestro-dist/maestro/." "$HOME/.maestro/"
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run history sessions on the emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        env:
+          MAESTRO_OUT: ${{ runner.temp }}/maestro-output
+          SESSIONS: "8"
+          VARIANT: ${{ matrix.variant }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash scripts/ci/run-history.sh
+
+      - name: Upload history corpus (--test-output-dir)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: history-android-maestro-2.13.0-${{ matrix.variant }}
+          path: ${{ runner.temp }}/maestro-output
+          if-no-files-found: error

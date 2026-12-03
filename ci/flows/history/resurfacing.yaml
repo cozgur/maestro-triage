@@ -1,0 +1,5 @@
+appId: com.android.settings
+name: resurfacing
+---
+- launchApp
+- tapOn: "${['1','2','8'].includes(SESSION) ? 'Seeded resurfacing element' : 'Network & internet'}"

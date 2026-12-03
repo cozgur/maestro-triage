@@ -1,0 +1,5 @@
+appId: com.android.settings
+name: build-break
+---
+- launchApp
+- assertVisible: "${Number(SESSION) >= 5 ? 'Seeded build regression' : 'Network & internet'}"

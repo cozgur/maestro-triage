@@ -1,0 +1,11 @@
+appId: com.android.settings
+name: recovers-on-retry
+---
+- launchApp
+- evalScript: ${output.attempts = 0}
+- retry:
+    maxRetries: 2
+    commands:
+      - evalScript: ${output.attempts = output.attempts + 1}
+      - assertTrue: ${output.attempts >= (['3','6'].includes(SESSION) ? 2 : 1)}
+      - assertVisible: "Network & internet"

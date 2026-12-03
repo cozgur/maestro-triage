@@ -1,0 +1,5 @@
+appId: com.android.settings
+name: grows-a-step
+---
+- launchApp
+- assertVisible: "Network & internet"
