@@ -1,6 +1,0 @@
-# Trial flow: expected to fail on a wrong selector. No `name:`, so the
-# folder name should come from the file name.
-appId: com.android.settings
----
-- launchApp
-- tapOn: "This element does not exist"

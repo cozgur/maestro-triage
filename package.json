@@ -1,0 +1,15 @@
+{
+  "name": "maestro-triage",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Find unstable flows, recurring failures and failing steps across Maestro test runs. A local-first CLI for Maestro.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cozgur/maestro-triage.git"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\""
+  }
+}

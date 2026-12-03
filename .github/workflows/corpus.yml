@@ -1,10 +1,16 @@
-# Trial: produce real Maestro output on an Android emulator and upload it,
-# so docs/facts.md can be checked against real artifacts.
-name: trial-output
+# Fixture corpus: real Maestro output from an Android emulator.
+# Runs the corpus flows several times (one session per run), checks that the
+# corpus has a passing, a failing and a passed-on-retry flow, and uploads it.
+name: corpus
 
 on:
   push:
     branches: [main]
+    paths:
+      - ci/flows/corpus/**
+      - scripts/ci/run-corpus.sh
+      - scripts/ci/check-corpus.ts
+      - .github/workflows/corpus.yml
   workflow_dispatch:
 
 permissions:
@@ -17,9 +23,9 @@ env:
   MAESTRO_DISABLE_UPDATE_CHECK: "1"
 
 jobs:
-  trial:
+  android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -27,6 +33,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
 
       - name: Install Maestro (pinned, checksum verified)
         run: |
@@ -45,29 +55,33 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run trial flows on the emulator
+      - name: Run corpus flows on the emulator
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           MAESTRO_OUT: ${{ runner.temp }}/maestro-output
+          RUNS: "3"
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
           disable-animations: true
-          script: bash scripts/ci/run-trial.sh
+          script: bash scripts/ci/run-corpus.sh
 
-      - name: Upload --test-output-dir
+      - name: Check corpus (CP0 gate)
+        run: node scripts/ci/check-corpus.ts "$RUNNER_TEMP/maestro-output"
+
+      - name: Upload corpus (--test-output-dir)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: trial-test-output-dir
+          name: corpus-android-maestro-2.13.0
           path: ${{ runner.temp }}/maestro-output
-          if-no-files-found: warn
+          if-no-files-found: error
 
-      - name: Upload ~/.maestro/tests
+      - name: Upload session logs (~/.maestro/tests)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: trial-default-dir
+          name: corpus-android-maestro-2.13.0-session-logs
           path: ~/.maestro/tests
-          if-no-files-found: warn
+          if-no-files-found: error

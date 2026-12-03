@@ -1,0 +1,15 @@
+# Expected: passes after one retry. Simulated race: the first attempt of the
+# retry block fails and the second passes. A JS counter makes this
+# deterministic, so the corpus is reproducible; a real timing race would be
+# flaky by nature.
+appId: com.android.settings
+name: passes-on-retry
+---
+- launchApp
+- evalScript: ${output.attempts = 0}
+- retry:
+    maxRetries: 2
+    commands:
+      - evalScript: ${output.attempts = output.attempts + 1}
+      - assertTrue: ${output.attempts >= 2}
+      - assertVisible: "Network & internet"

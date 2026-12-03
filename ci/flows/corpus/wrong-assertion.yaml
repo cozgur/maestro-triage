@@ -1,0 +1,8 @@
+# Expected: fails. Seeded failure: the screen is right, the assertion is
+# wrong (failure class: assertion failed).
+appId: com.android.settings
+name: wrong-assertion
+---
+- launchApp
+- assertVisible: "Network & internet"
+- assertNotVisible: "Network & internet"

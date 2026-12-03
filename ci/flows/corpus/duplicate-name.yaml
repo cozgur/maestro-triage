@@ -1,0 +1,7 @@
+# Expected: passes. Shares `name: settings-opens` with settings-opens.yaml on
+# purpose, to capture how Maestro names colliding flow folders ("-2").
+appId: com.android.settings
+name: settings-opens
+---
+- launchApp
+- assertVisible: "Network & internet"

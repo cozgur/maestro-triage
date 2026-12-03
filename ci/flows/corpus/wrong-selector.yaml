@@ -1,0 +1,7 @@
+# Expected: fails. Seeded failure: a selector that matches nothing
+# (failure class: element not found).
+appId: com.android.settings
+name: wrong-selector
+---
+- launchApp
+- tapOn: "Seeded missing element"
