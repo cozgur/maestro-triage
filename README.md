@@ -17,8 +17,9 @@ What exists:
 - [docs/brief.md](docs/brief.md): scope and design rules.
 - [docs/facts.md](docs/facts.md): what Maestro's output contains, checked
   against Maestro's source code and real output.
-- A CI job that runs Maestro on an Android emulator and keeps the output as a
-  fixture corpus.
+- A CI job that runs Maestro on an Android emulator and checks its output.
+- A fixture corpus of real Maestro output in
+  [fixtures/corpus](fixtures/corpus), imported from that job.
 
 Planned:
 
@@ -28,13 +29,19 @@ Planned:
 - `npx maestro-triage` with no arguments reads `~/.maestro/tests`.
 
 Supported Maestro versions will be the versions tested in CI, listed in
-[docs/facts.md](docs/facts.md). Today: output format checked for Maestro
-2.13.0 on Android; iOS untested.
+[docs/facts.md](docs/facts.md). Android verified, iOS untested (output
+format of Maestro 2.13.0).
+
+## Tip for Maestro users
+
+Give every flow a unique `name:`. Results are matched across runs by flow
+name and file name; flows that share both cannot be told apart.
 
 ## Privacy
 
-Analysis makes no network calls and has no telemetry. Installing through npm
-needs network.
+By design, analysis makes no network calls and has no telemetry. Installing
+through npm needs network. (Nothing is implemented yet; this is the rule the
+code will follow.)
 
 ## License
 

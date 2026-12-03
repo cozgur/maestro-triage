@@ -198,7 +198,8 @@
 12-03 01:16:43.126 D/CompatibilityChangeReporter(12463): Compat change id reported: 242716250; UID 1000; state: ENABLED
 12-03 01:16:43.128 V/WindowManagerShell(  834): Transition animation finished (aborted=false), notifying core (#19)android.os.BinderProxy@cc5e700@0
 12-03 01:16:43.129 D/CompatibilityChangeReporter(12463): Compat change id reported: 3400644; UID 1000; state: ENABLED
-[maestro-triage fixture: 373 lines trimmed, see NOTES.md]
+[maestro-triage fixture: 372 lines trimmed, see NOTES.md]
+12-03 01:16:43.216 W/ResourcesCompat(12463): 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1835)
 12-03 01:16:43.216 W/ResourcesCompat(12463): 	at androidx.fragment.app.FragmentManager.execPendingActions(FragmentManager.java:1778)
 12-03 01:16:43.216 W/ResourcesCompat(12463): 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3037)
 12-03 01:16:43.216 W/ResourcesCompat(12463): 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2947)

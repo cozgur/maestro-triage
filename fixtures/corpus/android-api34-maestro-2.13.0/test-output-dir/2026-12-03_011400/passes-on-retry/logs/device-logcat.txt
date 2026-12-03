@@ -198,7 +198,8 @@
 12-03 01:15:36.962 W/PhenotypeConfigurationU( 6513): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
 12-03 01:15:36.962 W/PhenotypeConfigurationU( 6513): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
 12-03 01:15:36.962 W/PhenotypeConfigurationU( 6513): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-[maestro-triage fixture: 7013 lines trimmed, see NOTES.md]
+[maestro-triage fixture: 7012 lines trimmed, see NOTES.md]
+12-03 01:15:42.621 D/HighlightableMenu( 9744): add menu key: top_level_wellbeing
 12-03 01:15:42.622 D/HighlightableMenu( 9744): add menu key: top_level_google
 12-03 01:15:42.623 D/ActivityEmbeddingUtils( 9744): isEmbeddingActivityEnabled = true
 12-03 01:15:42.623 D/ActivityEmbeddingUtils( 9744): isEmbeddingActivityEnabled = true

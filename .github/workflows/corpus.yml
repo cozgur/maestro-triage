@@ -20,7 +20,7 @@ env:
   MAESTRO_VERSION: "2.13.0"
   MAESTRO_ZIP_SHA256: "ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff"
   MAESTRO_CLI_NO_ANALYTICS: "1"
-  MAESTRO_DISABLE_UPDATE_CHECK: "1"
+  MAESTRO_DISABLE_UPDATE_CHECK: "true"
 
 jobs:
   android:
@@ -28,6 +28,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -68,7 +70,7 @@ jobs:
           script: bash scripts/ci/run-corpus.sh
 
       - name: Check corpus (CP0 gate)
-        run: node scripts/ci/check-corpus.ts "$RUNNER_TEMP/maestro-output"
+        run: node scripts/ci/check-corpus.ts "$RUNNER_TEMP/maestro-output" ci/flows/corpus/expected.json --runs 3
 
       - name: Upload corpus (--test-output-dir)
         if: always()

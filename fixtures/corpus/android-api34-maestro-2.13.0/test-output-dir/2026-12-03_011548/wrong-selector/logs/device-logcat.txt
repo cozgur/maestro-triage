@@ -198,7 +198,8 @@
 12-03 01:15:58.782 V/WindowManagerShell(  834):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@8c79227
 12-03 01:15:58.782 V/WindowManagerShell(  834):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@cab4cd4
 12-03 01:15:58.782 V/ShellRecents(  834): RecentsTransitionHandler.startAnimation: no controller found
-[maestro-triage fixture: 6767 lines trimmed, see NOTES.md]
+[maestro-triage fixture: 6766 lines trimmed, see NOTES.md]
+12-03 01:16:15.137 D/Maestro ( 9980): View hierarchy received in 31 ms
 12-03 01:16:15.229 D/Maestro ( 9980): Requesting view hierarchy
 12-03 01:16:15.230 W/QueryController( 9980): Could not detect idle state.
 12-03 01:16:15.230 W/QueryController( 9980): Could not detect idle state.

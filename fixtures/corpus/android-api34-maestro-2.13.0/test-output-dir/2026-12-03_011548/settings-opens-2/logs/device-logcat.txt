@@ -198,7 +198,8 @@
 12-03 01:16:47.365 V/BatteryUsageContentProvider(13202): initialize provider
 12-03 01:16:47.367 D/SpaSearchProvider(13202): onCreate
 12-03 01:16:47.367 D/CompatibilityChangeReporter(13202): Compat change id reported: 183155436; UID 1000; state: ENABLED
-[maestro-triage fixture: 358 lines trimmed, see NOTES.md]
+[maestro-triage fixture: 357 lines trimmed, see NOTES.md]
+12-03 01:16:47.418 W/ResourcesCompat(13202): 	at androidx.fragment.app.FragmentManager.execPendingActions(FragmentManager.java:1778)
 12-03 01:16:47.418 W/ResourcesCompat(13202): 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3037)
 12-03 01:16:47.418 W/ResourcesCompat(13202): 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2947)
 12-03 01:16:47.418 W/ResourcesCompat(13202): 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:263)

@@ -198,7 +198,8 @@
 12-03 01:14:18.915 D/ControlsListingControllerImpl(  834): ServiceConfig reloaded, count: 0
 12-03 01:14:18.920 D/ControlsListingControllerImpl(  834): ServiceConfig reloaded, count: 0
 12-03 01:14:18.922 W/ChimeraUtils( 1410): Module com.google.android.gms.nearby_en missing resource null(0)
-[maestro-triage fixture: 13941 lines trimmed, see NOTES.md]
+[maestro-triage fixture: 13940 lines trimmed, see NOTES.md]
+12-03 01:14:48.527 I/SP      ( 1472): Scheduling job with delay of 0s for {m:b:u:l, bg}, 2 candidates
 12-03 01:14:48.531 I/SP      ( 1472): Scheduling: download registered, 0 started, 0 paused, 2 scheduled, 2 pending: content_cache:e9a5a2de48a4f8b9a658b411bcfb375d * {m:b:u:l, bg}, content_cache:8722425f4121ffdea802b1066df73991 * {m:b:u:l, bg}
 12-03 01:14:48.536 I/MediaProvider( 1552): Scanned external_primary due to REASON_DEMAND, found 0 items in 5ms, 0 inserts 0 updates 0 deletes
 12-03 01:14:48.543 I/SP      ( 1472): Scheduling job with delay of 0s for {m:b:u:l, bg}, 3 candidates

@@ -198,7 +198,8 @@
 12-03 01:17:54.284 V/GraphicsEnvironment(17111): Currently set values for:
 12-03 01:17:54.284 V/GraphicsEnvironment(17111):   angle_gl_driver_selection_pkgs=[]
 12-03 01:17:54.287 V/GraphicsEnvironment(17111):   angle_gl_driver_selection_values=[]
-[maestro-triage fixture: 363 lines trimmed, see NOTES.md]
+[maestro-triage fixture: 362 lines trimmed, see NOTES.md]
+12-03 01:17:54.341 W/ResourcesCompat(17111): 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1835)
 12-03 01:17:54.341 W/ResourcesCompat(17111): 	at androidx.fragment.app.FragmentManager.execPendingActions(FragmentManager.java:1778)
 12-03 01:17:54.341 W/ResourcesCompat(17111): 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:3037)
 12-03 01:17:54.341 W/ResourcesCompat(17111): 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2947)

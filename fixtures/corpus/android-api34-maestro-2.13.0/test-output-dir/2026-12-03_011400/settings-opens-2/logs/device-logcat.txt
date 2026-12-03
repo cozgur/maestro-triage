@@ -198,7 +198,8 @@
 12-03 01:15:33.217 I/NamespaceManager( 6513): Package com.android.neuralnetworks name not found! Using module version.
 12-03 01:15:33.217 I/NamespaceManager( 6513): Package com.android.media name not found! Using module version.
 12-03 01:15:33.217 I/NamespaceManager( 6513): Package 1 name not found! Using module version.
-[maestro-triage fixture: 4062 lines trimmed, see NOTES.md]
+[maestro-triage fixture: 4061 lines trimmed, see NOTES.md]
+12-03 01:15:36.642 I/NamespaceManager( 6513): Package com.google.android.apps.pixel.psi name not found! Using module version.
 12-03 01:15:36.642 I/NamespaceManager( 6513): Package com.google.android.apps.safetycore name not found! Using module version.
 12-03 01:15:36.642 I/NamespaceManager( 6513): Package com.google.android.crashrecovery name not found! Using module version.
 12-03 01:15:36.643 I/NamespaceManager( 6513): Package com.google.android.profiling name not found! Using module version.

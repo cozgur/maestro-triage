@@ -198,7 +198,8 @@
 12-03 01:17:58.517 V/GraphicsEnvironment(17849): com.android.settings is not listed in per-application setting
 12-03 01:17:58.517 V/GraphicsEnvironment(17849): Neither updatable production driver nor prerelease driver is supported.
 12-03 01:17:58.522 V/BatteryUsageContentProvider(17849): initialize provider
-[maestro-triage fixture: 416 lines trimmed, see NOTES.md]
+[maestro-triage fixture: 415 lines trimmed, see NOTES.md]
+12-03 01:17:58.590 W/ResourcesCompat(17849): 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:3807)
 12-03 01:17:58.591 W/ResourcesCompat(17849): 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:225)
 12-03 01:17:58.591 W/ResourcesCompat(17849): 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:205)
 12-03 01:17:58.591 W/ResourcesCompat(17849): 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:177)

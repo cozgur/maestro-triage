@@ -13,7 +13,9 @@ real output generated in this repo's CI.
 2.13.0 from the release zip with its SHA-256 verified, `maestro --version`
 printed `2.13.0`):
 
-- Trial run [47008904335](https://github.com/cozgur/maestro-triage/actions/runs/47008904335):
+- Trial run [47008904335](https://github.com/cozgur/maestro-triage/actions/runs/47008904335)
+  (flows and workflow at commit
+  [b59e6fa](https://github.com/cozgur/maestro-triage/tree/b59e6fa/ci/flows/trial)):
   1 session, 2 flows (1 passed, 1 failed). Uploaded `--test-output-dir` and
   `~/.maestro/tests`.
 - Corpus run [47009559426](https://github.com/cozgur/maestro-triage/actions/runs/47009559426):
@@ -43,6 +45,7 @@ to the `cp0` GitHub release. CI artifacts expire after 90 days.
 - `ID`  = [IOSDriver.kt](https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-client/src/main/java/maestro/drivers/IOSDriver.kt)
 - `DAF` = [DeviceArtifactFiles.kt](https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/maestro-client/src/main/java/maestro/device/DeviceArtifactFiles.kt)
 - `CL`  = [CHANGELOG.md](https://github.com/mobile-dev-inc/Maestro/blob/cli-2.13.0/CHANGELOG.md)
+- `REL` = [cli-2.7.0 release](https://github.com/mobile-dev-inc/Maestro/releases/tag/cli-2.7.0) (published 2026-07-20)
 
 **Legend:**
 
@@ -54,10 +57,10 @@ to the `cp0` GitHub release. CI artifacts expire after 90 days.
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 1.1 | The per-flow bundle with `manifest.json` arrived in 2.7.0 (2026-07-20). | 📄 | `CL` 2.7.0 |
-| 1.2 | Session folder `yyyy-MM-dd_HHmmss`, local time of the host, no time zone. In CI (UTC) the corpus session `2026-12-03_011400` started at 01:14:00 UTC; its first command timestamp is 01:15:19 UTC. | ✅ | `TDR` |
+| 1.1 | The per-flow bundle with `manifest.json` arrived in 2.7.0 (released 2026-07-20). | 📄 | `CL` 2.7.0, `REL` |
+| 1.2 | Session folder `yyyy-MM-dd_HHmmss`, no time zone. Seen in UTC only: the corpus session `2026-12-03_011400` has its earliest command at 01:14:18 UTC. That it is the host's local time is from source (`LocalDateTime.now()`). | ✅ / 📄 local time | `TDR` |
 | 1.3 | `--test-output-dir <d>` gives `<d>/<session>/<flow>/…`. The session-level `maestro.log` stays in `~/.maestro/tests/<session>/maestro.log`, under the **same session folder name**. Nothing else is written there. | ✅ | `TDR` `install`, `getDebugOutputPath` |
-| 1.4 | Flow folder contents seen: `manifest.json`, `commands.json`, `logs/maestro.log`, `logs/device-logcat.txt`, and on failure `screenshots/` and `screen-hierarchy/`. Also possible (from source): `takeScreenshot/`, `startRecording/`, `assert-screenshot/`, `ai-analysis/`, `screenshots/final.png` (`--analyze`), `screen-recording.mp4` (cloud). | ✅ / 📄 | `BL` |
+| 1.4 | Flow folder contents seen: `manifest.json`, `commands.json`, `logs/maestro.log`, `logs/device-logcat.txt`, and on failure `screenshots/` and `screen-hierarchy/`. Also possible (from source): `takeScreenshot/`, `startRecording/`, `assert-screenshot/`, `ai-analysis/`, and with `maestro test --analyze` (local CLI too) or on Maestro Cloud `screenshots/final.png` and `screen-recording.mp4`. | ✅ / 📄 | `BL` |
 | 1.5 | Flow folder name: see §8. | ✅ | — |
 
 ## 2. manifest.json
@@ -84,7 +87,7 @@ Real sample (failed flow, trial run):
 | 2.2 | `$schema` is `…/artifact-manifest/v1.schema.json`. The `vN` path is the only version signal; no `schemaVersion` field. | ✅ | `AM` |
 | 2.3 | Additive changes overwrite v1 in place; new `kind` values are additive. Rule for us: unknown `vN` → error; unknown `kind` or field → skip. | 📄 | `AM` KDoc |
 | 2.4 | Directories are listed as one entry with `count` (no per-file list). Per-file paths for screenshots/hierarchy come from `commands.json` `artifacts`. | ✅ | — |
-| 2.5 | **No run metadata**: no flow name, status, timestamps, device, platform or version. | ✅ ⚠️ | — |
+| 2.5 | **No run-level fields**: no flow name, status, timestamps, device or Maestro version. The only platform hint is indirect: the DEVICE_LOG entry's `metadata.source` (§9.1). | ✅ ⚠️ | — |
 | 2.6 | Written at flow end; a killed run leaves no manifest. | 📄 | `AG` `onFlowEnd` |
 
 ## 3. commands.json
@@ -134,16 +137,16 @@ seq depth command                 status
 |---|------|--------|
 | 3a.1 | Each attempt's steps get new sequence numbers; a failed attempt keeps its FAILED entry and its screenshot/hierarchy (`step-007-assertCondition`). | ✅ |
 | 3a.2 | **No attempt number or attempt boundary is recorded.** Attempts can only be inferred: the children that follow a `retryCommand` at depth+1, restarting when the first child command repeats. | ✅ ⚠️ |
-| 3a.3 | The `retryCommand` entry comes before its children and carries the final status (COMPLETED here). | ✅ |
+| 3a.3 | The `retryCommand` entry comes before its children. Seen: COMPLETED after a successful retry. Its status when all retries are exhausted was not observed. | ✅ / 📄 |
 | 3a.4 | Flow-level retries (whole-flow reruns) were not tested. | — |
 
 ## 4. Screenshots and hierarchy
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 4.1 | In a normal run only FAILED (and, from source, WARNED) steps get a screenshot + hierarchy pair. Passing flows have neither folder. | ✅ ⚠️ WARNED not in brief | `AG` |
-| 4.2 | `--analyze` / cloud: every step gets a pre-step screenshot, plus `screenshots/final.png`. | 📄 | `AG`, `TC` |
-| 4.3 | Stem `step-<NNN>[-<type>[-<arg>]]`, NNN = seq + 1, zero-padded to 3. Seen: `step-004-tapOnElement-This_element_does_not_exist`, `step-005-assertCondition-Network_&_internet`, `step-007-assertCondition` (no arg). Spaces become `_`; `&` is kept. | ✅ | `SAN` |
+| 4.1 | In a normal run only FAILED (and, from source, WARNED) steps get a screenshot + hierarchy pair. Flows with no FAILED/WARNED step have neither folder; a flow that passed on retry keeps the failed attempt's pair. | ✅ ⚠️ WARNED not in brief | `AG` |
+| 4.2 | With `maestro test --analyze` (local CLI) and on Maestro Cloud, every visible step and composite gets a pre-step screenshot, plus `screenshots/final.png` and a full-run `screen-recording.mp4`. The 2.7.0 changelog says "capture a screenshot before every step"; 2.7.0 may differ from 2.13.0 here (checked in CP1). | 📄 | `AG` `captureFullArtifacts`, `TC` line 622 |
+| 4.3 | Stem `step-<NNN>[-<type>[-<arg>]]`, NNN = seq + 1, zero-padded to 3. Seen: `step-004-tapOnElement-This_element_does_not_exist`, `step-005-assertCondition-Network_&_internet`, `step-007-assertCondition` (no arg). Spaces and path separators become `_`; `&` is kept; `<>:"\|?*` and control characters are removed; the slug is cut at 40 characters. | ✅ / 📄 removals and cut | `SAN` |
 | 4.4 | Screenshot and hierarchy share the stem (`.png` / `.json`). The schema text's `step-<N>.json` is wrong; the code is right. | ✅ | `SAN`, `SCH` |
 | 4.5 | Hierarchy JSON: a tree with a top-level `children` key, 66 KB for one settings screen. | ✅ | — |
 | 4.6 | Composite commands get a screenshot but no hierarchy. | 📄 | `SAN` |
@@ -154,7 +157,7 @@ seq depth command                 status
 |---|------|--------|--------|
 | 5.1 | `logs/maestro.log` is per flow (~32 KB). | ✅ | `AG` |
 | 5.2 | **The local CLI writes device logs** (the "worker/cloud only" comments in `BL`/`SCH` are out of date). Android: `logs/device-logcat.txt`, DEVICE_LOG, `metadata.source = "emulator"`. | ✅ | `AD` |
-| 5.3 | Android logcat is device-wide (all processes), cleared at flow start and dumped at flow end (`logcat -v time -d`). Size seen: 0.6–3.4 MB per flow; about 22 MB for 15 flows. Lines have no year. | ✅ | `AD` |
+| 5.3 | Android logcat is device-wide (all processes), cleared at flow start and dumped at flow end (`logcat -v time -d`). Size seen: 0.14–3.5 MB per flow; about 22 MB for 15 flows. Lines have no year. | ✅ | `AD` |
 | 5.4 | `source = "emulator"` is hard-coded for every Android device, physical ones included. | 📄 ⚠️ | `AD` |
 | 5.5 | iOS: `device-simulator.log` (`source = "simulator"`) and `device-xctest.log` (`source = "xctest"`). | 📄 | `ID`, `DAF` |
 | 5.6 | Crash and ANR: `logs/crash-report.txt` (CRASH_REPORT), `logs/anr-report.txt` (ANR_REPORT), with `metadata.message`. Not observed. | 📄 | `AG`, `DAF` |
@@ -171,7 +174,7 @@ seq depth command                 status
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 7.1 | **`commands.json` contains environment values in plain text.** The first `defineVariablesCommand` holds every `--env` value and every shell variable whose name starts with `MAESTRO_`. `evaluatedCommand` holds interpolated values (e.g. a typed password). In CI this included our `MAESTRO_OUT`, `MAESTRO_VERSION` and `MAESTRO_ZIP_SHA256`. | ✅ ⚠️ | `ENVK` `withInjectedShellEnvVars` |
+| 7.1 | **`commands.json` contains environment values in plain text.** The first `defineVariablesCommand` holds every `--env` value and every shell variable whose name starts with `MAESTRO_`. `evaluatedCommand` holds interpolated values (e.g. a typed password). In the corpus this was `MAESTRO_OUT`, `MAESTRO_VERSION`, `MAESTRO_ZIP_SHA256`, `MAESTRO_CLI_NO_ANALYTICS` and `MAESTRO_DISABLE_UPDATE_CHECK` from the workflow, plus Maestro's own `MAESTRO_FILENAME`, `MAESTRO_DEVICE_UDID`, `MAESTRO_SHARD_ID` and `MAESTRO_SHARD_INDEX`. No secrets. | ✅ ⚠️ | `ENVK` `withInjectedShellEnvVars` |
 | 7.2 | Device logcat is device-wide, so on a real phone it holds other apps' logs. | ✅ (emulator) | `AD` |
 | 7.3 | The session `maestro.log` holds absolute paths of the flow files and of the output folder. | ✅ | — |
 
@@ -179,10 +182,10 @@ seq depth command                 status
 
 | # | Fact | Status | Source |
 |---|------|--------|--------|
-| 8.1 | Flow name = config `name:` if set, else the file name without extension. Confirmed both ways: `settings-opens` (from `name:`), `wrong-selector` (from file name, trial run). | ✅ | `TSI`, TestRunner.kt |
-| 8.2 | The flow folder is that name, sanitized: `/` → `_`, `-shard-N` when sharded, `-2`, `-3`… on collision, a hash suffix over 255 bytes. | ✅ `-2`; rest 📄 | `TDR` |
+| 8.1 | Flow name = config `name:` if set, else the file name without extension. Confirmed both ways: `settings-opens` (from `name:`), `wrong-selector` (from file name; trial run only, its artifacts expire 2027-03-03; the committed corpus has no flow without `name:`). | ✅ | `TSI`, TestRunner.kt |
+| 8.2 | The flow folder is that name, sanitized: `/` → `_`, `-shard-N` when sharded, `-2`, `-3`… on collision; names over 234 bytes (255 minus room for hash, shard and collision suffixes) are cut and get `-<8 hex chars>`. | ✅ `-2`; rest 📄 | `TDR` |
 | 8.3 | **`-2` depends on run order, not file order.** In every corpus session, `settings-opens.yaml` got `settings-opens` and `duplicate-name.yaml` (same `name:`) got `settings-opens-2`. Execution order was wrong-selector, wrong-assertion, settings-opens, duplicate-name, passes-on-retry (not alphabetical). | ✅ | corpus run |
-| 8.4 | **`commands.json` carries `MAESTRO_FILENAME`** (the flow file's base name, no extension, no directory) in the `defineVariablesCommand` env. It is set by Maestro and overrides user values. It distinguished the two `settings-opens*` folders in every session. | ✅ ⚠️ new | `ENVK` `withDefaultEnvVars` |
+| 8.4 | **`commands.json` carries `MAESTRO_FILENAME`** (the flow file's base name, no extension, no directory) in the `defineVariablesCommand` env. From source, Maestro sets it after user values, so it overrides them. It distinguished the two `settings-opens*` folders in every session. | ✅ / 📄 override; ⚠️ new | `ENVK` `withDefaultEnvVars` |
 | 8.5 | No source path or workspace in the bundle. The session `maestro.log` lists full flow paths in its `ExecutionPlan(...)` line (log text, not a contract). | ✅ | `TC` |
 
 ## 9. Device, platform, OS and configuration metadata
@@ -210,5 +213,13 @@ Support claims cover only these rows.
 ## 11. Open points (not blocking CP0)
 
 - iOS output: source only until the CP3 macOS corpus.
-- Crash, ANR, WARNED steps, `--analyze`, sharding, flow-level retries: not
-  observed yet.
+- Crash, ANR, WARNED steps, `--analyze`, sharding, flow-level retries,
+  exhausted retries: not observed yet.
+- Maestro 2.7.0 may differ (its changelog mentions a screenshot before every
+  step); checked when 2.7.0 is added in CP1.
+- The emulator and system image revisions are not pinned, so a regenerated
+  corpus can differ in logcat and hierarchy bytes.
+- Workflow env values named `MAESTRO_*` end up in `commands.json` (§7.1), so
+  changing them changes the corpus bytes. The committed corpus has
+  `MAESTRO_DISABLE_UPDATE_CHECK=1`, which Maestro ignores (it expects
+  `true`); the workflow now sets `true`.
