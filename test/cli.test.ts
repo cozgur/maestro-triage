@@ -7,16 +7,25 @@ import { run } from "../src/cli.ts";
 // Runs from test/ (.ts) or dist/test/ (.js).
 const ext = import.meta.url.endsWith(".ts") ? "ts" : "js";
 const cliPath = fileURLToPath(new URL(`../src/cli.${ext}`, import.meta.url));
+const ENV = { env: {}, home: "/nonexistent-home", isTTY: false };
+const VERSION = "0.0.0";
 
-test("--version prints the version", () => {
-  assert.deepEqual(run(["--version"]), { code: 0, stdout: "0.0.0\n" });
+test("--version prints the package version", () => {
+  assert.deepEqual(run(["--version"], ENV), { code: 0, stdout: `${VERSION}\n`, stderr: "" });
 });
 
-test("unknown arguments exit with code 2", () => {
-  assert.equal(run(["--nope"]).code, 2);
+test("bad usage exits with code 2", () => {
+  assert.equal(run(["--nope"], ENV).code, 2);
+  assert.equal(run(["--platform", "web"], ENV).code, 2);
+});
+
+test("no folder and no default output explains what to do", () => {
+  const r = run([], ENV);
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /No Maestro output at ~\/\.maestro\/tests/);
 });
 
 test("the CLI runs as a script", () => {
   const out = execFileSync(process.execPath, [cliPath, "--version"], { encoding: "utf8" });
-  assert.equal(out, "0.0.0\n");
+  assert.equal(out, `${VERSION}\n`);
 });

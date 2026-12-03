@@ -35,6 +35,8 @@ jobs:
       - run: npm run fixtures
       - run: npm run typecheck
       - run: npm test
+      - name: Performance (corpus scaled to 500+ flow runs, < 5 s end to end)
+        run: node scripts/ci/perf.ts
       - name: Accuracy table (README up to date, no mismatches)
         run: node scripts/ci/accuracy.ts --check
       - name: Check committed corpora
@@ -42,3 +44,29 @@ jobs:
           for c in fixtures/corpus/*/; do
             node scripts/ci/check-corpus.ts "${c}test-output-dir" "${c}expected.json" --runs 3
           done
+
+  npx:
+    # Gate: works via npx from a clean checkout in under 60 seconds, with no
+    # arguments (default ~/.maestro/tests). Lowest supported Node, cold npm cache.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.23.5"
+      - name: Clean checkout → npm ci → npm pack → npx with no arguments
+        run: |
+          home="$RUNNER_TEMP/home"
+          mkdir -p "$home/.maestro"
+          cp -R fixtures/corpus/android-api34-maestro-2.13.0/test-output-dir "$home/.maestro/tests"
+          start=$(date +%s)
+          npm ci
+          npm pack
+          HOME="$home" npm_config_cache="$RUNNER_TEMP/npm-cache" npx --yes ./maestro-triage-*.tgz | tee "$RUNNER_TEMP/out.txt"
+          elapsed=$(( $(date +%s) - start ))
+          echo "npx gate: ${elapsed} s (limit 60 s)" | tee -a "$GITHUB_STEP_SUMMARY"
+          grep -q "3 sessions · 30 flow runs" "$RUNNER_TEMP/out.txt"
+          test "$elapsed" -lt 60

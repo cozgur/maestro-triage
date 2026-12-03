@@ -174,7 +174,12 @@ function startedAtLocal(id: string): string | null {
   return m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}` : null;
 }
 
-export function load(roots: readonly string[]): LoadResult {
+export interface LoadOptions {
+  /** Suite label for sessions whose run-meta.json has none (CLI --label). */
+  label?: string;
+}
+
+export function load(roots: readonly string[], options: LoadOptions = {}): LoadResult {
   const result: LoadResult = { sessions: [], incomplete: [], duplicates: [], skipped: [], errors: [] };
   const seen = new Map<string, string>();
 
@@ -240,7 +245,7 @@ export function load(roots: readonly string[]): LoadResult {
         }
 
         const flows = loads.map((l) => l.flow!);
-        assignIdentities(flows, runMeta?.suiteLabel ?? null);
+        assignIdentities(flows, runMeta?.suiteLabel ?? options.label ?? null);
         result.sessions.push({
           root: rootIndex,
           id,
