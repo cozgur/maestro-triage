@@ -2,81 +2,91 @@
 
 **Stop debugging the same Maestro failures over and over.**
 
-A local-first command-line tool for Maestro. It reads the test output
-folders of many runs and shows which flows are unstable, which failures keep
-recurring, and at which step they break, with links to the evidence.
+maestro-triage reads the output of many [Maestro](https://maestro.dev) test
+runs and shows which flows are unstable, which failures keep coming back, and
+at which step they break, with the evidence for each.
 
-> Not affiliated with mobile.dev. Maestro is a product of mobile.dev.
-
-## Status
-
-**Early preview (0.0.1).** Expect rough edges; the JSON output shape is
-unstable until 0.1.0.
-
-What exists:
-
-- [docs/brief.md](docs/brief.md): scope and design rules.
-- [docs/facts.md](docs/facts.md): what Maestro's output contains, checked
-  against Maestro's source code and real output.
-- A parser that reads Maestro's per-flow output (`manifest.json`,
-  `commands.json`, `run-meta.json`) into a run model
-  ([docs/model.md](docs/model.md)).
-- Cross-run analysis on that model ([docs/analysis.md](docs/analysis.md)):
-  flow health (recovered on retry, flaky flow, changed with build, mixed
-  outcomes), failure
-  signatures with status (new, recurring, resurfaced, inactive), failure
-  classes,
-  step hotspots, flow definition changes.
-- A command line with a terminal summary, a self-contained HTML report and
-  JSON.
-- A CI job that runs Maestro on an Android emulator and checks its output.
-- A fixture corpus of real Maestro output in
-  [fixtures/corpus](fixtures/corpus), imported from that job.
-
-Planned:
-
-- A demo report and a GitHub Actions example.
-
-Supported Maestro versions will be the versions tested in CI, listed in
-[docs/facts.md](docs/facts.md). Android and iOS verified: Maestro 2.13.0 on
-an Android API 34 emulator and an iOS 18.5 simulator, Maestro 2.7.0 on
-Android.
-
-## Usage
-
-Node 22 or later. Until 0.0.1 is on npm, run it from a checkout with
-`npm ci && npm run build && node dist/src/cli.js` instead of `npx maestro-triage`.
+- **No account.** Nothing to sign up for.
+- **No upload.** Your screenshots and logs stay on your machine.
+- **No network calls during analysis, and no telemetry.** (Installing through
+  npm needs the network.)
 
 ```sh
-npx maestro-triage                          # reads ~/.maestro/tests, writes maestro-triage-report.html
-npx maestro-triage path/to/test-output-dir --html report.html --json report.json
+npx maestro-triage
 ```
 
-With no folder it reads Maestro's default output folder
-(`$XDG_STATE_HOME/maestro/tests` if set, else `~/.maestro/tests`) and writes
-`maestro-triage-report.html` to the current folder (it says so when it
-replaces an existing file; `--no-html` skips it). Maestro
-deletes folders older than 14 days there, so for history across weeks keep
-`--test-output-dir` output from CI. Options: `--platform android|ios`,
-`--label <suite>`, `--no-screenshots`, `--no-logs`, `--no-color`,
-`--verbose`; see `--help`. Input folders are only read: a report path inside
+With no arguments it reads Maestro's own output folder (`~/.maestro/tests`)
+and writes `maestro-triage-report.html`.
+
+[![The HTML report for the demo corpus](https://cozgur.github.io/maestro-triage/report.png)](https://cozgur.github.io/maestro-triage/)
+
+[Open the live demo report](https://cozgur.github.io/maestro-triage/) · the
+same run in the terminal:
+
+![Terminal output for the demo corpus](https://cozgur.github.io/maestro-triage/terminal.svg)
+
+Both images and the demo are generated in CI from a
+[demo corpus](ci/flows/demo) of real Maestro output (Android and iOS, the
+system Settings app). Try it without Maestro: `npx maestro-triage demo`.
+
+> **Early preview (0.0.1).** Expect rough edges. The JSON output shape is
+> unstable until 0.1.0. Not affiliated with mobile.dev. Maestro is a product
+> of mobile.dev.
+
+## Install and run
+
+Node 22 or later.
+
+```sh
+npx maestro-triage                                   # ~/.maestro/tests → maestro-triage-report.html
+npx maestro-triage path/to/test-output-dir --html report.html --json report.json
+npx maestro-triage path/to/test-output-dir --format markdown >> "$GITHUB_STEP_SUMMARY"
+npx maestro-triage demo                              # bundled demo corpus
+```
+
+A folder can hold session folders (like `~/.maestro/tests` or a
+`--test-output-dir`) or be one session folder. Options: `--platform
+android|ios`, `--label <suite>`, `--no-screenshots`, `--no-logs`, `--no-html`,
+`--verbose`; see `--help`. Input folders are only read; a report path inside
 an input folder is refused.
 
-JSON (`--json <file>`) carries the full analysis. **Its shape is unstable
-until 0.1.0.**
+Maestro deletes output folders older than 14 days on every run, so for
+history across weeks keep `--test-output-dir` output from CI (see
+[GitHub Actions](docs/github-actions.md)).
 
-For better results, drop a [run-meta.json](docs/run-meta.md) into each session
-folder in CI (build id, device): without a build id the tool reports "mixed
-outcomes", never "flaky".
+## What it reports
 
-### Before you share a report
+- **Failure signatures:** the failing command, its target and the normalized
+  message ([docs/normalization.md](docs/normalization.md)), ranked by count,
+  with the share of failures and a status: new, recurring, resurfaced,
+  inactive, or since first run. N failures share a signature; a shared
+  signature is not a shared root cause.
+- **Flow health across runs:** flaky flow, changed with build ("failing since
+  build 2.4.0-431"), mixed outcomes, recovered on retry, failed or passed every
+  run. Flows are matched across sessions by name and file name.
+- **Failure classes** with the rule that matched: element not found,
+  assertion failed, timeout, app crash, ANR, driver or infrastructure, or
+  unknown.
+- **Step hotspots:** failure rate per step among the runs that reached it,
+  and flows whose definition changed.
 
-The HTML report embeds a screenshot of each signature's latest failing step,
-and lists log file paths. Screenshots can show personal data from the app
-under test. Use `--no-screenshots` and `--no-logs` for reports you share.
-Values that came from `--env`, `MAESTRO_*` variables and `inputText` are
-redacted from all text; a secret written literally in a flow file cannot be
-detected.
+The rules are in [docs/analysis.md](docs/analysis.md).
+
+## Flaky needs a build id: run-meta.json
+
+Maestro's output does not say which app build was tested, so a flow that
+passes and fails is reported as **mixed outcomes**. To call it **flaky** (both
+outcomes on the same build and device), add a `run-meta.json` to each
+session folder in CI:
+
+```json
+{ "version": 1, "buildId": "2.4.0-431", "commit": "1e993e2", "branch": "main",
+  "platform": "android", "deviceModel": "Pixel 7 (emulator)", "osVersion": "14" }
+```
+
+[docs/run-meta.md](docs/run-meta.md) has the schema;
+[examples/github-actions.yml](examples/github-actions.yml) writes it in a
+workflow and keeps sessions between runs.
 
 ## Conformance on the designed corpus
 
@@ -115,15 +125,68 @@ Failure class coverage (failed executions per class; real = Maestro output from 
 | unknown | 0 | 1 | **synthetic only** |
 <!-- accuracy:end -->
 
+## Limits
+
+What maestro-triage cannot know from Maestro's output
+([docs/facts.md](docs/facts.md)):
+
+- **Which file a flow came from.** Only the flow name and the file name are
+  recorded, not the path. Two flows with the same name and file name in one
+  session are shown per session and never aggregated.
+- **Which build or device ran.** Without run-meta.json there is no build id,
+  device model or OS version, so no flaky claim.
+- **Retry attempts.** Maestro records no attempt numbers; "recovered on retry"
+  is inferred from the order of commands.
+- **Root causes.** A signature groups failures that look alike. It does not
+  say why they happened.
+- **Secrets it was not told about.** Values from `--env`, `MAESTRO_*`
+  variables and `inputText` are redacted; a secret written literally in a
+  flow file, or visible on a screenshot, is not detected.
+- **Tested versions only:** Maestro 2.7.0 and 2.13.0 on Android, 2.13.0 on
+  iOS. App crash, ANR, timeout and infrastructure classes are tested on
+  hand-built fixtures only (see the coverage table above).
+
+## Compared with Maestro's reports and Allure Report
+
+| | maestro-triage | Maestro CLI reports | Allure Report |
+|---|---|---|---|
+| Input | Maestro's per-flow output folders ([facts](docs/facts.md)) | written by `maestro test --format junit\|html\|html-detailed` ([docs][m]) | its own results directory, from framework adapters ([docs][ag]) |
+| Across many runs | yes: every session in the folder ([analysis](docs/analysis.md)) | – ([docs][m]) | history, when the history file or folder is kept ([docs][ah]) |
+| Flaky | both outcomes on the same build and device, needs run-meta.json ([analysis](docs/analysis.md)) | – ([docs][m]) | status changed back and forth over recent results ([docs][as]) |
+| Retries | "recovered on retry", inferred from command order ([analysis](docs/analysis.md)) | – ([docs][m]) | Retried mark ([docs][as]) |
+| Grouping failures | automatic signatures ([normalization](docs/normalization.md)) | – ([docs][m]) | categories from rules you write (message or trace regex) ([docs][ac]) |
+| Steps | failure rate per step across runs ([analysis](docs/analysis.md)) | steps of one run, `html-detailed` ([docs][m]) | – ([docs][ag]) |
+| Screenshots | of each signature's latest failure ([this README](#before-you-share-a-report)) | of failed steps ([docs][m]) | – ([docs][ag]) |
+
+– means the linked documentation page does not describe it (checked
+2026-12-03); it may exist elsewhere.
+
+[m]: https://docs.maestro.dev/maestro-flows/workspace-management/test-reports-and-artifacts
+[ag]: https://allurereport.org/docs/v3/generate-report/
+[ah]: https://allurereport.org/docs/history-and-retries/
+[as]: https://allurereport.org/docs/test-stability/
+[ac]: https://allurereport.org/docs/categories/
+
+## Before you share a report
+
+The HTML report embeds a screenshot of each signature's latest failing step
+and lists log file paths. Screenshots can show personal data from the app
+under test. Use `--no-screenshots` and `--no-logs` for reports you share.
+Values that came from `--env`, `MAESTRO_*` variables and `inputText` are
+redacted from all text; a secret written literally in a flow file cannot be
+detected.
+
 ## Tip for Maestro users
 
 Give every flow a unique `name:`. Results are matched across runs by flow
 name and file name; flows that share both cannot be told apart.
 
-## Privacy
+## More
 
-Analysis makes no network calls and has no telemetry. Installing through npm
-needs network.
+- [docs/facts.md](docs/facts.md): what Maestro's output contains, checked
+  against its source code and real output.
+- [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) ·
+  [SECURITY.md](SECURITY.md)
 
 ## License
 

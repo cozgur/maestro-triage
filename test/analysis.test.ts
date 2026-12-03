@@ -32,8 +32,8 @@ test("a generated id in the message does not split a signature", () => {
   assert.equal(a.signatures[0]!.count, 2);
   assert.equal(a.signatures[0]!.message, 'Assertion is false: "Order <uuid>" is visible');
   assert.deepEqual(a.signatures[0]!.sessions, [1, 2]);
-  // Both sessions are within the last W = 3, so it is still "new" (new wins over recurring).
-  assert.equal(a.signatures[0]!.status, "new");
+  // The flow ran in 2 sessions (≤ W) and failed in both: too little history to say new or recurring.
+  assert.equal(a.signatures[0]!.status, "since-first-run");
 });
 
 test("an identity that is ambiguous in one session is never aggregated, in any session", () => {

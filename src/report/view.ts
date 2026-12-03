@@ -58,6 +58,8 @@ export interface SignatureView {
   sharePercent: number;
   countText: string;
   status: Signature["status"];
+  /** Short tag: "new", "recurring", "resurfaced", "inactive", "since first run". */
+  statusLabel: string;
   statusTitle: string;
   active: boolean;
   flows: string[];
@@ -147,11 +149,13 @@ export const STATUS_TITLE: Record<Signature["status"], string> = {
   recurring: "seen in two or more sessions, last seen within the last 3",
   resurfaced: "back within the last 3 sessions after at least 3 without it",
   inactive: "not seen in the last 3 sessions in which its flows ran",
+  "since-first-run": "there since the first session; 3 sessions or fewer are too little history to tell new from recurring",
 };
 
 export const TERMS = [
   { term: "signature", meaning: "failing command + target + normalized message. A shared signature is not a shared root cause." },
   { term: "new / recurring / resurfaced / inactive", meaning: "signature status over the last 3 sessions in which its flows ran." },
+  { term: "since first run", meaning: "the flows ran in 3 sessions or fewer and the signature is there since the first: too little history to say more." },
   { term: "recovered on retry", meaning: "the run passed after a retry block recovered; inferred from command order." },
   { term: "flaky flow", meaning: "both outcomes on the same build, platform and device (needs run-meta.json)." },
   { term: "changed with build", meaning: "one outcome within each build, a different one after a build change; named by the build since which it holds." },
@@ -294,6 +298,7 @@ export function buildView(
       sharePercent: pct(s.shareOfFailures),
       countText: s.count === 1 ? "1 failure has this signature" : `${s.count} failures share this signature`,
       status: s.status,
+      statusLabel: s.status.replace(/-/g, " "),
       statusTitle: STATUS_TITLE[s.status],
       active: s.status !== "inactive",
       flows: s.flows.map((id) => flowsById.get(id)?.identity.flowName ?? id),
@@ -317,7 +322,9 @@ export function buildView(
   });
 
   const nameCount = new Map<string, number>();
-  for (const f of analysis.flows) nameCount.set(f.identity.flowName, (nameCount.get(f.identity.flowName) ?? 0) + 1);
+  // The file name is shown only when another flow on the same platform shares the name.
+  const nameKey = (f: FlowHealth): string => `${f.identity.platform}\u0000${f.identity.flowName}`;
+  for (const f of analysis.flows) nameCount.set(nameKey(f), (nameCount.get(nameKey(f)) ?? 0) + 1);
   const flows: FlowView[] = analysis.flows.map((f) => {
     const bySession = new Map(f.executions.map((e) => [e.session, e]));
     const cell = (e: { outcome: string; recoveredOnRetry: boolean }): Exclude<RunCell, "not-run"> =>
@@ -326,7 +333,7 @@ export function buildView(
       id: f.id,
       name: f.identity.flowName,
       displayName:
-        (nameCount.get(f.identity.flowName) ?? 0) > 1 && f.identity.fileName
+        (nameCount.get(nameKey(f)) ?? 0) > 1 && f.identity.fileName
           ? `${f.identity.flowName} (${f.identity.fileName}.yaml)`
           : f.identity.flowName,
       fileName: f.identity.fileName,

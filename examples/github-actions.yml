@@ -1,0 +1,55 @@
+# Example: run Maestro in GitHub Actions, describe each session with
+# run-meta.json, keep a history of sessions between workflow runs, and put a
+# maestro-triage summary in the job summary. Adapt the Maestro and device
+# steps to your setup.
+name: e2e
+
+on: [push, workflow_dispatch]
+
+jobs:
+  maestro:
+    runs-on: ubuntu-24.04
+    env:
+      APP_BUILD: ${{ github.run_number }}   # your app's build id
+    steps:
+      - uses: actions/checkout@v4
+
+      # Sessions from earlier workflow runs (maestro-triage looks across runs).
+      - uses: actions/cache@v4
+        with:
+          path: maestro-history
+          key: maestro-history-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: maestro-history-${{ github.ref_name }}-
+
+      # ... install Maestro, start an emulator or simulator, install the app ...
+
+      - name: Run Maestro
+        run: maestro test --test-output-dir maestro-out .maestro/
+
+      - name: Describe the session (run-meta.json)
+        if: always()
+        run: |
+          session=$(ls -1d maestro-out/*/ | sort | tail -1)
+          cat > "${session}run-meta.json" <<JSON
+          {
+            "version": 1,
+            "commit": "$GITHUB_SHA",
+            "branch": "$GITHUB_REF_NAME",
+            "buildId": "$APP_BUILD",
+            "platform": "android",
+            "deviceModel": "Pixel 7 (emulator)",
+            "osVersion": "14"
+          }
+          JSON
+          mkdir -p maestro-history
+          cp -R "$session" maestro-history/
+
+      - name: Triage across runs
+        if: always()
+        run: npx --yes maestro-triage maestro-history --format markdown --html triage.html >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maestro-triage-report
+          path: triage.html

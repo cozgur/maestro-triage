@@ -211,6 +211,9 @@ function definitionChanges(execs: Exec[]): DefinitionChange[] {
  * Signature status relative to the end of the analysed range. `ranIn` are the
  * sessions in which an affected flow ran (in order); `seen` those with the
  * signature. With W = window, checked in this order:
+ *   since-first-run - the flows ran in W sessions or fewer and the signature
+ *                     is there since their first one: too little history to
+ *                     tell new from recurring
  *   inactive   - last seen more than W sessions ago
  *   resurfaced - last seen within the last W, after a gap of at least W
  *   new        - first seen within the last W
@@ -228,7 +231,8 @@ export function signatureStatus(
   const previous = seen.length >= 2 ? seen[seen.length - 2]! : null;
   const absentBefore = previous === null ? 0 : ranIn.filter((s) => s > previous && s < last).length;
   let status: SignatureStatus;
-  if (!recent.has(last)) status = "inactive";
+  if (ranIn.length <= window && first === ranIn[0]) status = "since-first-run";
+  else if (!recent.has(last)) status = "inactive";
   else if (previous !== null && absentBefore >= window) status = "resurfaced";
   else if (recent.has(first)) status = "new";
   else status = "recurring";

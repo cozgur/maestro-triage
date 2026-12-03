@@ -1,5 +1,9 @@
 node_modules/
 dist/
 .cache/
+demo/
 .DS_Store
 /tmp/
+*.tgz
+maestro-triage-report.html
+maestro-triage-demo.html

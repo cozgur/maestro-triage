@@ -72,7 +72,7 @@ export function renderTerminal(v: ReportView, o: TerminalOptions): string {
       out.push(s.active ? head : dim(head));
       const classes = s.classes.map((x) => (s.classes.length > 1 ? `${x.class} ×${x.count}` : x.class)).join(", ");
       const flows = s.flows.length === 1 ? safe(s.flows[0]!) : `${s.flows.length} flows`;
-      const second = [classes, s.status, flows, `${s.sessions.length === 1 ? "session" : "sessions"} ${ranges(s.sessions)}`, ...(s.message ? [safe(s.message)] : [])].join(" · ");
+      const second = [classes, s.statusLabel, flows, `${s.sessions.length === 1 ? "session" : "sessions"} ${ranges(s.sessions)}`, ...(s.message ? [safe(s.message)] : [])].join(" · ");
       out.push(dim(`                  ${cut(second, 100)}`));
       if (o.verbose) {
         const e = s.evidence;

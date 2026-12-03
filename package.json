@@ -29,17 +29,19 @@
     ".": "./dist/src/index.js"
   },
   "files": [
-    "dist/src"
+    "dist/src",
+    "demo"
   ],
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "npm run clean && tsc -p tsconfig.build.json",
-    "prepack": "npm run build",
+    "prepack": "npm run build && npm run fixtures && npm run demo:build",
     "typecheck": "tsc -p tsconfig.json",
     "fixtures": "node scripts/fixtures/fetch.ts",
     "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
     "test:update-snapshots": "npm run build && UPDATE_SNAPSHOTS=1 node --test \"dist/test/**/*.test.js\"",
-    "pretest": "npm run fixtures"
+    "pretest": "npm run fixtures && npm run demo:build",
+    "demo:build": "node scripts/fixtures/build-demo.ts"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

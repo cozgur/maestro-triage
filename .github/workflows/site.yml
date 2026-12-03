@@ -1,0 +1,74 @@
+# Hosted demo (GitHub Pages) and the README images, generated from the demo
+# corpus (fixtures/remote.json "demo") by the code of this commit:
+#   index.html    the HTML report
+#   report.png    a screenshot of its first screen (headless Chrome)
+#   terminal.svg  the terminal output, in colour
+#   report.json, terminal.txt, SHA256SUMS
+name: site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - name: Cache remote fixtures
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/fixtures
+          key: fixtures-${{ hashFiles('fixtures/remote.json') }}
+      - run: npm run fixtures
+      - run: npm run build
+      - name: Generate the demo report and README images
+        run: |
+          set -euo pipefail
+          demo=$(node -e 'const f=require("./fixtures/remote.json").fixtures.find(x=>x.name==="demo"); console.log(`.cache/fixtures/${f.sha256}/${f.root}`)')
+          site="$GITHUB_WORKSPACE/site"
+          cli="$GITHUB_WORKSPACE/dist/src/cli.js"
+          mkdir -p "$site"
+          cd "$demo"
+          # Relative input names, so the report shows "android, ios" and no runner paths.
+          node "$cli" android ios --html "$site/index.html" --json "$site/report.json" --no-color > /dev/null
+          node "$cli" android ios --no-html --color > "$site/terminal.ansi"
+          node "$cli" android ios --no-html --no-color > "$site/terminal.txt"
+          cd "$GITHUB_WORKSPACE"
+          node scripts/site/terminal-svg.ts site/terminal.ansi site/terminal.svg
+          rm site/terminal.ansi
+          google-chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+            --window-size=1280,1400 --screenshot="$site/report.png" "file://$site/index.html"
+          (cd site && sha256sum index.html report.json terminal.txt > SHA256SUMS && cat SHA256SUMS)
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

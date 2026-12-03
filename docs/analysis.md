@@ -61,6 +61,7 @@ Checked in this order; the first that applies wins:
 
 | Status | Rule |
 |--------|------|
+| since first run | the affected flows ran in W sessions or fewer and the signature is there since their first session: too little history to tell new from recurring |
 | inactive | last seen more than W sessions ago |
 | resurfaced | last seen within the last W sessions, after a gap of at least W sessions without it |
 | new | first seen within the last W sessions |

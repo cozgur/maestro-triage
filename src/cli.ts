@@ -2,7 +2,7 @@
 // maestro-triage command line. Reads Maestro output folders (never writes to
 // them), prints a terminal summary and optionally writes HTML and JSON.
 // Analysis makes no network calls.
-import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +11,7 @@ import { analyze, load } from "./index.ts";
 import type { Analysis, LoadResult, Platform } from "./index.ts";
 import { renderHtml } from "./report/html.ts";
 import { renderJson } from "./report/json.ts";
+import { renderMarkdown } from "./report/markdown.ts";
 import { renderTerminal } from "./report/terminal.ts";
 import { buildView } from "./report/view.ts";
 
@@ -29,6 +30,7 @@ const HELP = `maestro-triage ${VERSION}: find unstable Maestro flows, recurring 
 
 Usage:
   maestro-triage [folder ...] [options]
+  maestro-triage demo [options]        Report on a small bundled demo corpus
 
 With no folder, reads Maestro's default output folder
 ($XDG_STATE_HOME/maestro/tests if set, else ~/.maestro/tests).
@@ -39,6 +41,7 @@ With no folder it also writes maestro-triage-report.html to the current
 folder (--no-html skips it).
 
 Options:
+  --format <name>     terminal (default) or markdown (for $GITHUB_STEP_SUMMARY)
   --html <file>       Write a self-contained HTML report
   --no-html           Do not write the default HTML report (zero-argument run)
   --json <file>       Write JSON ("-" for stdout; the terminal summary is then skipped)
@@ -47,6 +50,7 @@ Options:
   --no-screenshots    Leave screenshots out of the HTML report
   --no-logs           Leave log file references out of the reports
   --no-color          Plain terminal output (also when NO_COLOR is set)
+  --color             Colour even when the output is not a terminal
   --verbose           Inputs, evidence paths and every unstable flow in the terminal
   --version           Print the version
   --help              Print this help
@@ -57,6 +61,23 @@ unsupported input, 2 bad usage (including an output inside an input folder),
 `;
 
 export const DEFAULT_HTML = "maestro-triage-report.html";
+export const DEMO_HTML = "maestro-triage-demo.html";
+
+/** One input per platform folder of the bundled demo corpus. */
+function demoRoots(): string[] {
+  return readdirSync(DEMO_CORPUS, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => join(DEMO_CORPUS, d.name))
+    .sort();
+}
+/** The bundled demo corpus: demo/corpus in the package (next to src/ and dist/). */
+export const DEMO_CORPUS = ((): string => {
+  for (const rel of ["../demo/corpus", "../../demo/corpus"]) {
+    const url = new URL(rel, import.meta.url);
+    if (existsSync(url)) return fileURLToPath(url);
+  }
+  return fileURLToPath(new URL("../../demo/corpus", import.meta.url));
+})();
 
 export interface RunResult {
   code: number;
@@ -98,12 +119,14 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
       allowPositionals: true,
       options: {
         html: { type: "string" },
+        format: { type: "string" },
         json: { type: "string" },
         platform: { type: "string" },
         label: { type: "string" },
         "no-screenshots": { type: "boolean" },
         "no-logs": { type: "boolean" },
         "no-color": { type: "boolean" },
+        color: { type: "boolean" },
         "no-html": { type: "boolean" },
         verbose: { type: "boolean" },
         version: { type: "boolean" },
@@ -121,10 +144,15 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
     return { code: 2, stdout: "", stderr: `--platform must be android or ios, not ${JSON.stringify(platform)}\n` };
   }
 
+  const format = o.format ?? "terminal";
+  if (format !== "terminal" && format !== "markdown") return { code: 2, stdout: "", stderr: `--format must be terminal or markdown, not ${JSON.stringify(format)}\n` };
   if (o.html === "" || o.json === "") return { code: 2, stdout: "", stderr: `--html and --json need a file name ("-" for JSON on stdout)\n` };
 
+  const demo = parsed.positionals[0] === "demo";
+  if (demo && parsed.positionals.length > 1) return { code: 2, stdout: "", stderr: "demo takes no folders\n" };
+  if (demo && !existsSync(DEMO_CORPUS)) return { code: 1, stdout: "", stderr: "the bundled demo corpus is missing from this installation\n" };
   const usedDefault = parsed.positionals.length === 0;
-  const inputs = usedDefault ? [defaultInput(runEnv.env, runEnv.home)] : parsed.positionals;
+  const inputs = demo ? demoRoots() : usedDefault ? [defaultInput(runEnv.env, runEnv.home)] : parsed.positionals;
   const shown = inputs.map((i) => display(i, runEnv.home));
   if (usedDefault && !existsSync(inputs[0]!)) {
     return {
@@ -136,7 +164,7 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
   const roots = inputs.map(realOrResolved);
 
   // Reports are never written into an input folder (input folders are only read).
-  const htmlPath = o.html ?? (usedDefault && !o["no-html"] ? DEFAULT_HTML : null);
+  const htmlPath = o.html ?? ((usedDefault || demo) && !o["no-html"] ? (demo ? DEMO_HTML : DEFAULT_HTML) : null);
   const outputs = [o.html, o.json && o.json !== "-" ? o.json : undefined].filter((x): x is string => x !== undefined);
   for (const out of outputs) {
     if (insideAny(out, roots)) {
@@ -151,7 +179,7 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
       ? loaded
       : { ...loaded, sessions: loaded.sessions.map((s) => ({ ...s, flows: s.flows.filter((f) => f.platform === platform) })).filter((s) => s.flows.length > 0) };
   const analysis: Analysis = analyze(filtered);
-  const view = buildView(filtered, analysis, { version: VERSION, inputs: shown, platformFilter: platform as Platform | null, defaultFolder: usedDefault }, {
+  const view = buildView(filtered, analysis, { version: VERSION, inputs: demo ? ["bundled demo corpus"] : shown, platformFilter: platform as Platform | null, defaultFolder: usedDefault }, {
     screenshots: !o["no-screenshots"],
     logs: !o["no-logs"],
   });
@@ -191,7 +219,11 @@ export function run(args: readonly string[], runEnv: RunEnv): RunResult {
     const problems = [...loaded.errors.map((e) => `error: ${shortenHome(e, runEnv.home)}`), ...(analysis.sessions.length === 0 ? ["no sessions analysed"] : [])];
     return { code, stdout, stderr: [...problems, ...lines].map((l) => `${l}\n`).join("") };
   }
-  const colour = runEnv.isTTY && !o["no-color"] && !runEnv.env["NO_COLOR"];
+  if (format === "markdown") {
+    // stdout is the Markdown (redirect it to $GITHUB_STEP_SUMMARY); file lines go to stderr.
+    return { code, stdout: renderMarkdown(view), stderr: lines.map((l) => `${l}\n`).join("") };
+  }
+  const colour = Boolean(o.color) || (runEnv.isTTY && !o["no-color"] && !runEnv.env["NO_COLOR"]);
   stdout = renderTerminal(view, { colour, verbose: Boolean(o.verbose) }) + (lines.length > 0 ? `\n${lines.join("\n")}\n` : "");
   return { code, stdout, stderr: "" };
 }

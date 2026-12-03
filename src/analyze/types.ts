@@ -10,7 +10,7 @@ import type { Platform } from "../model.ts";
 import type { FailureClass } from "./classify.ts";
 
 export type Health = "passing" | "failing" | "flaky" | "changed-with-build" | "mixed-outcomes";
-export type SignatureStatus = "new" | "recurring" | "resurfaced" | "inactive";
+export type SignatureStatus = "new" | "recurring" | "resurfaced" | "inactive" | "since-first-run";
 
 export interface AnalysedSession {
   /** 1-based position in time order. */

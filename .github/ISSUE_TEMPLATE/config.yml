@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Maestro itself
+    url: https://github.com/mobile-dev-inc/Maestro/issues
+    about: Problems with Maestro (not this tool) belong in Maestro's tracker.

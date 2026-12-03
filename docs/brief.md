@@ -1,4 +1,4 @@
-# maestro-triage: brief (v1.8)
+# maestro-triage: brief (v1.9)
 
 v1 plus the CP0 decisions (name, repo, publishing), the v1.1 amendments and
 the v1.2 fact-driven corrections (flow identity, platform and device,
@@ -139,7 +139,9 @@ If a fact fails, stop and report before building on it.
   seen within the last W), recurring (seen in two or more sessions, last seen
   within the last W), resurfaced (last seen within the last W after a gap of
   at least W), inactive (last seen more than W sessions ago). Do not call it
-  "regression".
+  "regression". When the affected flows ran in W sessions or fewer and the
+  signature is there since their first session, the status is "since first
+  run" (too little history to tell new from recurring).
 - Step hotspot (CP2): failure rate per step among executions that reached
   that step.
 - Failure classes: element not found, assertion failed, timeout, app crash,
@@ -218,6 +220,13 @@ iOS untested".
   in under 60 seconds; analysing the fixture corpus scaled to 500 flow
   executions finishes in under 5 seconds after install, measured in CI.
   First npm publish.
+- CP4 decisions (v1.9): a separate demo corpus (ci/flows/demo; realistic
+  Settings flows on Android and iOS, same build ids on both, no seeding in
+  names) is a pinned release asset; README images and the hosted demo are
+  generated from it by CI (site.yml) and served from GitHub Pages;
+  `maestro-triage demo` uses a small derived copy (commands.json and
+  manifests only) built at pack time; `--format markdown`; releases after
+  0.0.1 are published from CI with provenance (publish.yml, tag v<version>).
 - CP4: launch pack: README with a screenshot at the top, demo report on
   GitHub Pages, `maestro-triage demo` rendering a small bundled corpus
   (works without Maestro; keep the package small), --format markdown with a

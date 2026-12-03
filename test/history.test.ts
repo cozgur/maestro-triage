@@ -107,6 +107,14 @@ test("signature status rule, each case and the order of checks (W = 3)", () => {
   assert.equal(st([2], [1, 2, 9, 10]), "new");
 });
 
+test("since first run: a flow with W sessions or fewer, failing since its first", () => {
+  const st = (seen: number[], ranIn: number[]) => signatureStatus(seen, ranIn, STATUS_WINDOW_SESSIONS).status;
+  assert.equal(st([1, 2, 3], [1, 2, 3]), "since-first-run");
+  assert.equal(st([1], [1, 2]), "since-first-run");
+  assert.equal(st([2, 3], [1, 2, 3]), "new"); // the flow ran once without it
+  assert.equal(st([1, 2, 3, 4], [1, 2, 3, 4]), "recurring"); // enough history
+});
+
 test("changed flow definition: reported at session 5, hotspot counts only executions that reached the new step", () => {
   const f = flow(run("no-meta").analysis, "grows-a-step");
   assert.equal(f.definitionChanges.length, 1);

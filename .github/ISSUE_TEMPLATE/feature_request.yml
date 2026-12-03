@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an analysis or an output.
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Use case
+      description: What do you want to find out from your Maestro runs?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Evidence
+      description: Which part of Maestro's output would show it? (see docs/facts.md)

@@ -1,0 +1,27 @@
+name: Bug report
+description: Something maestro-triage reports or does is wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Please do not paste screenshots, logs or commands.json from private
+        apps here; describe the shape instead, or share a minimal folder you
+        made for the report. Security issues: see SECURITY.md.
+  - type: textarea
+    attributes:
+      label: What happened
+      description: The command you ran and what you saw.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      description: maestro-triage --version, Maestro version, Node version, Android or iOS.
+    validations:
+      required: true

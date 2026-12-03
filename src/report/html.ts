@@ -137,7 +137,7 @@ function signatureRow(s: SignatureView, grid: GridSession[], maxShare: number): 
 <span class="rank">${s.rank}</span><span class="count">${s.count}×</span>
 <span class="share" title="${e(`${s.sharePercent}% of failures`)}"><i style="width:${Math.max(4, Math.round((s.sharePercent / maxShare) * 100))}%"></i>${s.sharePercent}%</span>
 <div class="main"><code>${e(s.command)}</code> ${e(s.target)}${s.message ? `<div class="small muted"><code>${e(s.message)}</code></div>` : ""}
-<div class="small">${classes}<span class="tag" title="${e(s.statusTitle)}">${e(s.status)}</span><span class="muted">${flows}</span> · <a href="#ev-${e(s.id)}">evidence</a></div></div>
+<div class="small">${classes}<span class="tag" title="${e(s.statusTitle)}">${e(s.statusLabel)}</span><span class="muted">${flows}</span> · <a href="#ev-${e(s.id)}">evidence</a></div></div>
 <div class="presence">${presenceCells(grid, s.presence)}</div>
 </div>`;
 }
